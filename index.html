@@ -29,7 +29,7 @@
     display:flex;align-items:center;justify-content:center;padding:6px;}
   .slide img{display:block;max-width:100%;max-height:100%;border-radius:6px;
     box-shadow:0 6px 22px rgba(59,33,96,.16);}
-  /* 15번 카드(온라인 채널)만: 이미지 위에 배너 클릭 영역을 얹는다 */
+  /* 11·16번 카드만: 이미지 위에 배너·계좌 박스 클릭 영역을 얹는다 */
   .slide .shot{position:relative;width:100%;
     max-width:calc((100svh - var(--hdr) - 12px) * 9 / 16);
     aspect-ratio:9/16;}
@@ -135,27 +135,40 @@
 
 <script>
 /* 이번 주 주보 */
-var CURRENT = { dir: "assets/2026-12-06", count: 16, hot: {
-  page: 16,
-  spots: [
-    { t: "교회 홈페이지", u: "http://smileman.info/xe", x: 5.333, y: 12.798, w: 89.333, h: 15.067 },
-    { t: "유튜브", u: "https://www.youtube.com/@gysarangch", x: 5.333, y: 29.510, w: 43.333, h: 10.982 },
-    { t: "네이버 밴드", u: "https://band.us/band/449229", x: 51.333, y: 29.510, w: 43.333, h: 10.982 },
-    { t: "페이스북 페이지", u: "https://www.facebook.com/gysarangch", x: 5.333, y: 42.135, w: 43.333, h: 10.982 },
-    { t: "페이스북 그룹", u: "https://www.facebook.com/groups/175117155948579", x: 51.333, y: 42.135, w: 43.333, h: 10.982 },
-    { t: "인스타그램", u: "https://www.instagram.com/gysarangch3927/", x: 5.333, y: 54.760, w: 43.333, h: 11.000 },
-    { t: "브런치", u: "https://brunch.co.kr/@smileman", x: 51.333, y: 54.760, w: 43.333, h: 11.000 },
-    { t: "네이버 블로그", u: "https://blog.naver.com/pilgrimofpeace", x: 5.333, y: 67.404, w: 43.333, h: 10.982 },
-    { t: "티스토리", u: "https://book-love-pl.tistory.com", x: 51.333, y: 67.404, w: 43.333, h: 10.982 },
-    { t: "카카오 스토리채널", u: "https://story.kakao.com/ch/daily-bible365", x: 5.333, y: 80.030, w: 43.333, h: 10.982 },
-    { t: "팟빵", u: "https://www.podbbang.com/channels/1775681", x: 51.333, y: 80.030, w: 43.333, h: 10.982 }
+var CURRENT = { dir: "assets/2026-12-06", count: 16, hots: [
+    /* 11번 카드(교회 소식) — 맨 아래 헌금 계좌 박스(QR 포함)를 탭하면 계좌 복사 페이지로 */
+    { page: 11, spots: [
+      { t: "헌금 계좌 안내", u: "https://rjonglyeol.github.io/jubo/giving/", x: 5.333, y: 82.94, w: 89.333, h: 11.5 }
+    ]},
+    /* 16번 카드(온라인 채널) — 배너마다 탭하면 해당 채널로 */
+    { page: 16, spots: [
+      { t: "교회 홈페이지", u: "http://smileman.info/xe", x: 5.333, y: 12.798, w: 89.333, h: 15.067 },
+      { t: "유튜브", u: "https://www.youtube.com/@gysarangch", x: 5.333, y: 29.51, w: 43.333, h: 10.982 },
+      { t: "네이버 밴드", u: "https://band.us/band/449229", x: 51.333, y: 29.51, w: 43.333, h: 10.982 },
+      { t: "페이스북 페이지", u: "https://www.facebook.com/gysarangch", x: 5.333, y: 42.135, w: 43.333, h: 10.982 },
+      { t: "페이스북 그룹", u: "https://www.facebook.com/groups/175117155948579", x: 51.333, y: 42.135, w: 43.333, h: 10.982 },
+      { t: "인스타그램", u: "https://www.instagram.com/gysarangch3927/", x: 5.333, y: 54.76, w: 43.333, h: 11.0 },
+      { t: "브런치", u: "https://brunch.co.kr/@smileman", x: 51.333, y: 54.76, w: 43.333, h: 11.0 },
+      { t: "네이버 블로그", u: "https://blog.naver.com/pilgrimofpeace", x: 5.333, y: 67.404, w: 43.333, h: 10.982 },
+      { t: "티스토리", u: "https://book-love-pl.tistory.com", x: 51.333, y: 67.404, w: 43.333, h: 10.982 },
+      { t: "카카오 스토리채널", u: "https://story.kakao.com/ch/daily-bible365", x: 5.333, y: 80.03, w: 43.333, h: 10.982 },
+      { t: "팟빵", u: "https://www.podbbang.com/channels/1775681", x: 51.333, y: 80.03, w: 43.333, h: 10.982 }
+    ]}
   ]
-}};
+};
 
 /* 지난 주보 — 새 주차가 쌓이면 맨 위에 한 줄만 추가하면 됩니다 (최신순) */
 var weekList = [
   { id: "2026-12-06-first", label: "2026-12-06 첫 시안", dir: "assets/archives/2026-12-06-first", count: 8 }
 ];
+
+function hotOf(set, i){
+  var list = set.hots || (set.hot ? [set.hot] : []);
+  for (var k = 0; k < list.length; k++){
+    if (list[k].page === i) return list[k];
+  }
+  return null;
+}
 
 function fillViewer(el, set){
   el.innerHTML = "";
@@ -168,12 +181,13 @@ function fillViewer(el, set){
     img.src = set.dir + "/" + i + ".png";
     img.alt = "주보 " + i + "장";
     img.loading = i <= 2 ? "eager" : "lazy";
-    if (set.hot && set.hot.page === i){
-      // 15번 카드: 배너마다 탭하면 해당 채널로 바로 열리는 영역
+    var hs = hotOf(set, i);
+    if (hs){
+      // 11번: 헌금 계좌 박스 / 16번: 채널 배너 — 탭하면 해당 주소로 열린다
       var shot = document.createElement("div");
       shot.className = "shot";
       shot.appendChild(img);
-      set.hot.spots.forEach(function(s){
+      hs.spots.forEach(function(s){
         var a = document.createElement("a");
         a.className = "hs";
         a.href = s.u;
