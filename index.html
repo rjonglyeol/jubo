@@ -22,7 +22,7 @@
   header .n{margin-left:auto;font-size:11.5px;color:var(--grey);font-variant-numeric:tabular-nums;}
 
   /* ── 이번 주 주보 (한 장 = 한 화면) ── */
-  .viewer{height:calc(100svh - var(--hdr));overflow-y:auto;scroll-snap-type:y mandatory;
+  .viewer{position:sticky;top:var(--hdr);z-index:5;height:calc(100svh - var(--hdr));overflow-y:auto;scroll-snap-type:y mandatory;
     -webkit-overflow-scrolling:touch;background:#efe7f6;}
   .slide{height:calc(100svh - var(--hdr));scroll-snap-align:start;scroll-snap-stop:always;
     display:flex;align-items:center;justify-content:center;padding:6px;}
