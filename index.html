@@ -39,7 +39,7 @@
   .shot a.hs:active{background:rgba(59,33,96,.13);
     box-shadow:0 0 0 2px rgba(192,154,78,.75) inset;}
 
-  /* ── 오른편 세로 원형 페이지 바로가기 (1~14) ── */
+  /* ── 오른편 세로 원형 페이지 바로가기 (1~16) ── */
   .pager{position:fixed;right:8px;top:50%;transform:translateY(-50%);z-index:100;
     display:flex;flex-direction:column;gap:5px;padding:6px 4px;border-radius:16px;
     background:rgba(255,255,255,.52);backdrop-filter:blur(6px);
@@ -135,19 +135,20 @@
 
 <script>
 /* 이번 주 주보 */
-var CURRENT = { dir: "assets/2026-12-06", count: 15, hot: {
-  page: 15,
+var CURRENT = { dir: "assets/2026-12-06", count: 16, hot: {
+  page: 16,
   spots: [
-    { t: "교회 홈페이지", u: "http://smileman.info/xe", x: 5.333, y: 13.03, w: 89.333, h: 15.067 },
-    { t: "유튜브", u: "https://www.youtube.com/@gysarangch", x: 5.333, y: 29.972, w: 43.333, h: 10.982 },
-    { t: "네이버 밴드", u: "https://band.us/band/449229", x: 51.333, y: 29.972, w: 43.333, h: 10.982 },
-    { t: "페이스북 페이지", u: "https://www.facebook.com/gysarangch", x: 5.333, y: 42.829, w: 43.333, h: 10.982 },
-    { t: "페이스북 그룹", u: "https://www.facebook.com/groups/175117155948579", x: 51.333, y: 42.829, w: 43.333, h: 10.982 },
-    { t: "인스타그램", u: "https://www.instagram.com/gysarangch3927/", x: 5.333, y: 55.685, w: 43.333, h: 11.0 },
-    { t: "브런치", u: "https://brunch.co.kr/@smileman", x: 51.333, y: 55.685, w: 43.333, h: 11.0 },
-    { t: "네이버 블로그", u: "https://blog.naver.com/pilgrimofpeace", x: 5.333, y: 68.56, w: 43.333, h: 10.982 },
-    { t: "티스토리", u: "https://book-love-pl.tistory.com", x: 51.333, y: 68.56, w: 43.333, h: 10.982 },
-    { t: "카카오 스토리채널", u: "https://story.kakao.com/ch/daily-bible365", x: 5.333, y: 81.417, w: 89.333, h: 10.982 }
+    { t: "교회 홈페이지", u: "http://smileman.info/xe", x: 5.333, y: 12.798, w: 89.333, h: 15.067 },
+    { t: "유튜브", u: "https://www.youtube.com/@gysarangch", x: 5.333, y: 29.510, w: 43.333, h: 10.982 },
+    { t: "네이버 밴드", u: "https://band.us/band/449229", x: 51.333, y: 29.510, w: 43.333, h: 10.982 },
+    { t: "페이스북 페이지", u: "https://www.facebook.com/gysarangch", x: 5.333, y: 42.135, w: 43.333, h: 10.982 },
+    { t: "페이스북 그룹", u: "https://www.facebook.com/groups/175117155948579", x: 51.333, y: 42.135, w: 43.333, h: 10.982 },
+    { t: "인스타그램", u: "https://www.instagram.com/gysarangch3927/", x: 5.333, y: 54.760, w: 43.333, h: 11.000 },
+    { t: "브런치", u: "https://brunch.co.kr/@smileman", x: 51.333, y: 54.760, w: 43.333, h: 11.000 },
+    { t: "네이버 블로그", u: "https://blog.naver.com/pilgrimofpeace", x: 5.333, y: 67.404, w: 43.333, h: 10.982 },
+    { t: "티스토리", u: "https://book-love-pl.tistory.com", x: 51.333, y: 67.404, w: 43.333, h: 10.982 },
+    { t: "카카오 스토리채널", u: "https://story.kakao.com/ch/daily-bible365", x: 5.333, y: 80.030, w: 43.333, h: 10.982 },
+    { t: "팟빵", u: "https://www.podbbang.com/channels/1775681", x: 51.333, y: 80.030, w: 43.333, h: 10.982 }
   ]
 }};
 
