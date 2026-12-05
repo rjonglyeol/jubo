@@ -29,6 +29,27 @@
   .slide img{display:block;max-width:100%;max-height:100%;border-radius:6px;
     box-shadow:0 6px 22px rgba(59,33,96,.16);}
 
+  /* ── 오른편 세로 원형 페이지 바로가기 (1~14) ── */
+  .pager{position:fixed;right:8px;top:50%;transform:translateY(-50%);z-index:100;
+    display:flex;flex-direction:column;gap:5px;padding:6px 4px;border-radius:16px;
+    background:rgba(255,255,255,.52);backdrop-filter:blur(6px);
+    box-shadow:0 2px 12px rgba(59,33,96,.13);}
+  .pager button{width:20px;height:20px;padding:0;border-radius:50%;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    font:inherit;font-size:10px;font-weight:700;line-height:1;
+    font-variant-numeric:tabular-nums;
+    background:rgba(255,255,255,.9);color:var(--mid);border:1px solid #b9a2d6;
+    transition:background .18s,color .18s,border-color .18s,transform .18s;}
+  .pager button:active{transform:scale(.92);}
+  .pager button.on{background:var(--deep);color:#fff;border-color:var(--gold);
+    box-shadow:0 0 0 1.5px rgba(192,154,78,.45);}
+  body.sheet-open .pager{display:none;}
+  @media (max-height:600px){
+    .pager{gap:3px;padding:5px 3px;}
+    .pager button{width:17px;height:17px;font-size:9px;}
+  }
+  @media print{ .pager{display:none} }
+
   /* ── 지난 주보 ── */
   .past{max-width:620px;margin:0 auto;padding:26px 16px 48px;}
   .past h2{font-size:13px;letter-spacing:.14em;color:var(--mid);font-weight:700;margin:0 0 12px;}
@@ -73,6 +94,8 @@
 
 <div class="viewer" id="weekViewer"></div>
 
+<nav class="pager" id="pager" aria-label="주보 페이지 바로가기"></nav>
+
 <section class="past">
   <h2>지난 주보</h2>
   <ul class="weeks" id="weekList"></ul>
@@ -107,6 +130,8 @@ function fillViewer(el, set){
   for (var i = 1; i <= set.count; i++){
     var d = document.createElement("div");
     d.className = "slide";
+    d.id = "page-" + i;
+    d.dataset.page = i;
     var img = document.createElement("img");
     img.src = set.dir + "/" + i + ".png";
     img.alt = "주보 " + i + "장";
@@ -126,12 +151,52 @@ function attachCounter(viewer, counterEl){
     if (idx !== last){
       last = idx;
       counterEl.textContent = idx + " / " + slides.length;
+      if (onPageChange) onPageChange(idx);
     }
   }, { passive: true });
 }
 
 var weekViewer = document.getElementById("weekViewer");
 fillViewer(weekViewer, CURRENT);
+
+/* ── 오른편 세로 원형 페이지 바로가기 ── */
+var pager = document.getElementById("pager");
+var pagerBtns = [];
+var onPageChange = null;
+
+function buildPager(count){
+  pager.innerHTML = "";
+  pagerBtns = [];
+  for (var i = 1; i <= count; i++){
+    (function(n){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.textContent = n;
+      b.setAttribute("aria-label", n + "장으로 이동");
+      b.addEventListener("click", function(){ goPage(n); });
+      pager.appendChild(b);
+      pagerBtns.push(b);
+    })(i);
+  }
+}
+
+function markPager(idx){
+  for (var i = 0; i < pagerBtns.length; i++){
+    pagerBtns[i].classList.toggle("on", i === idx - 1);
+    pagerBtns[i].setAttribute("aria-current", i === idx - 1 ? "true" : "false");
+  }
+}
+
+function goPage(n){
+  var el = document.getElementById("page-" + n);
+  if (!el) return;
+  el.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+buildPager(CURRENT.count);
+markPager(1);
+onPageChange = markPager;
+
 attachCounter(weekViewer, document.getElementById("counter"));
 
 var listEl = document.getElementById("weekList");
@@ -156,6 +221,7 @@ function openSheet(w){
   document.getElementById("sheetTitle").textContent = w.label;
   fillViewer(sheetViewer, w);
   sheet.classList.add("open");
+  document.body.classList.add("sheet-open");
   sheetViewer.scrollTop = 0;
   sheetCount.textContent = "1 / " + w.count;
   document.body.style.overflow = "hidden";
@@ -171,6 +237,7 @@ sheetViewer.addEventListener("scroll", function(){
 
 document.getElementById("closeSheet").addEventListener("click", function(){
   sheet.classList.remove("open");
+  document.body.classList.remove("sheet-open");
   document.body.style.overflow = "";
 });
 </script>
