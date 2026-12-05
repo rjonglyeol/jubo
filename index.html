@@ -44,6 +44,12 @@
   footer{max-width:620px;margin:0 auto;padding:0 16px 40px;text-align:center;
     font-size:11.5px;color:var(--grey);line-height:1.9;}
   footer b{color:var(--mid);font-weight:600;}
+  footer .home{display:inline-flex;align-items:center;justify-content:center;gap:7px;
+    margin:11px 0 0;padding:11px 20px;border-radius:24px;background:var(--deep);color:#fff;
+    font-size:13.5px;font-weight:700;text-decoration:none;letter-spacing:.01em;
+    box-shadow:0 4px 14px rgba(59,33,96,.22);}
+  footer .home:active{transform:scale(.98);}
+  footer .home .u{font-size:11.5px;font-weight:500;color:#e8c778;letter-spacing:.02em;}
 
   /* ── 지난 주보 보기 (전체 화면) ── */
   .sheet{position:fixed;inset:0;z-index:40;background:#efe7f6;display:none;flex-direction:column;}
@@ -74,7 +80,8 @@
 
 <footer>
   <b>광양사랑의교회</b><br>
-  전남광주통합특별시 광양시 중촌길 39 · smileman.info/xe
+  전남광주통합특별시 광양시 중촌길 39<br>
+  <a class="home" href="http://smileman.info/xe" target="_blank" rel="noopener">교회 홈페이지 <span class="u">smileman.info/xe</span></a>
 </footer>
 
 <div class="sheet" id="sheet">
@@ -88,7 +95,7 @@
 
 <script>
 /* 이번 주 주보 */
-var CURRENT = { dir: "assets/2026-12-06", count: 13 };
+var CURRENT = { dir: "assets/2026-12-06", count: 14 };
 
 /* 지난 주보 — 새 주차가 쌓이면 맨 위에 한 줄만 추가하면 됩니다 (최신순) */
 var weekList = [
