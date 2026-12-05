@@ -242,6 +242,9 @@ function goPage(n){
   // 창이 아니라 주보 상자를 굴려서 머리말 아래로 카드가 밀려 들어가지 않게 한다
   window.scrollTo(0, 0);
   weekViewer.scrollTo({ top: (n - 1) * weekViewer.clientHeight, behavior: "smooth" });
+  [60, 180, 400, 700].forEach(function(ms){
+    setTimeout(function(){ if (window.scrollY !== 0) window.scrollTo(0, 0); }, ms);
+  });
 }
 
 buildPager(CURRENT.count);
