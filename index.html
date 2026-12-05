@@ -28,6 +28,15 @@
     display:flex;align-items:center;justify-content:center;padding:6px;}
   .slide img{display:block;max-width:100%;max-height:100%;border-radius:6px;
     box-shadow:0 6px 22px rgba(59,33,96,.16);}
+  /* 15번 카드(온라인 채널)만: 이미지 위에 배너 클릭 영역을 얹는다 */
+  .slide .shot{position:relative;width:100%;
+    max-width:calc((100svh - var(--hdr) - 12px) * 9 / 16);
+    aspect-ratio:9/16;}
+  .slide .shot img{width:100%;height:100%;max-width:none;max-height:none;}
+  .shot a.hs{position:absolute;display:block;border-radius:7px;
+    -webkit-tap-highlight-color:rgba(59,33,96,.16);}
+  .shot a.hs:active{background:rgba(59,33,96,.13);
+    box-shadow:0 0 0 2px rgba(192,154,78,.75) inset;}
 
   /* ── 오른편 세로 원형 페이지 바로가기 (1~14) ── */
   .pager{position:fixed;right:8px;top:50%;transform:translateY(-50%);z-index:100;
@@ -123,7 +132,21 @@
 
 <script>
 /* 이번 주 주보 */
-var CURRENT = { dir: "assets/2026-12-06", count: 14 };
+var CURRENT = { dir: "assets/2026-12-06", count: 15, hot: {
+  page: 15,
+  spots: [
+    { t: "교회 홈페이지", u: "http://smileman.info/xe", x: 5.333, y: 13.191, w: 89.333, h: 15.605 },
+    { t: "유튜브", u: "https://www.youtube.com/@gysarangch", x: 5.333, y: 30.509, w: 43.333, h: 11.008 },
+    { t: "네이버 밴드", u: "https://band.us/band/449229", x: 51.333, y: 30.509, w: 43.333, h: 11.008 },
+    { t: "페이스북 페이지", u: "https://www.facebook.com/gysarangch", x: 5.333, y: 43.229, w: 43.333, h: 11.008 },
+    { t: "페이스북 그룹", u: "https://www.facebook.com/groups/175117155948579", x: 51.333, y: 43.229, w: 43.333, h: 11.008 },
+    { t: "인스타그램", u: "https://www.instagram.com/gysarangch3927/", x: 5.333, y: 55.95, w: 43.333, h: 11.0 },
+    { t: "브런치", u: "https://brunch.co.kr/@smileman", x: 51.333, y: 55.95, w: 43.333, h: 11.008 },
+    { t: "네이버 블로그", u: "https://blog.naver.com/pilgrimofpeace", x: 5.333, y: 68.67, w: 43.333, h: 11.008 },
+    { t: "티스토리", u: "https://book-love-pl.tistory.com", x: 51.333, y: 68.67, w: 43.333, h: 11.008 },
+    { t: "카카오 스토리채널", u: "https://ch.kakao.com/channels/@daily-bible365", x: 5.333, y: 81.39, w: 89.333, h: 11.008 }
+  ]
+}};
 
 /* 지난 주보 — 새 주차가 쌓이면 맨 위에 한 줄만 추가하면 됩니다 (최신순) */
 var weekList = [
@@ -141,7 +164,28 @@ function fillViewer(el, set){
     img.src = set.dir + "/" + i + ".png";
     img.alt = "주보 " + i + "장";
     img.loading = i <= 2 ? "eager" : "lazy";
-    d.appendChild(img);
+    if (set.hot && set.hot.page === i){
+      // 15번 카드: 배너마다 탭하면 해당 채널로 바로 열리는 영역
+      var shot = document.createElement("div");
+      shot.className = "shot";
+      shot.appendChild(img);
+      set.hot.spots.forEach(function(s){
+        var a = document.createElement("a");
+        a.className = "hs";
+        a.href = s.u;
+        a.target = "_blank";
+        a.rel = "noopener";
+        a.setAttribute("aria-label", s.t + " 열기");
+        a.style.left = s.x + "%";
+        a.style.top = s.y + "%";
+        a.style.width = s.w + "%";
+        a.style.height = s.h + "%";
+        shot.appendChild(a);
+      });
+      d.appendChild(shot);
+    } else {
+      d.appendChild(img);
+    }
     el.appendChild(d);
   }
 }
