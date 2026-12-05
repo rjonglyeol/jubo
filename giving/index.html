@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>헌금 계좌 안내 · 광양사랑의교회</title>
+<meta name="theme-color" content="#3b2160">
+<meta name="description" content="광양사랑의교회 헌금·재정 계좌(NH농협 355-0033-2219-83)를 눌러 복사하고 은행 앱·카카오페이·토스에 붙여넣어 송금하세요.">
+<meta property="og:title" content="광양사랑의교회 헌금 계좌">
+<meta property="og:description" content="NH농협 355-0033-2219-83 · 예금주 광양사랑의교회 — 버튼 한 번으로 계좌번호 복사">
+<meta property="og:type" content="website">
+<style>
+  :root{
+    --deep:#3b2160; --deep2:#2b1747; --mid:#6b4a92; --gold:#c09a4e; --gold-l:#e8c778;
+    --paper:#f5effa; --ink:#2c2338; --grey:#7d7289; --line:#e3d8ef;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;}
+  body{
+    min-height:100svh;
+    background:
+      radial-gradient(120% 70% at 50% -10%, #efe4f9 0%, rgba(239,228,249,0) 60%),
+      radial-gradient(90% 60% at 50% 115%, #f3ead9 0%, rgba(243,234,217,0) 65%),
+      var(--paper);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+    -webkit-text-size-adjust:100%;
+    -webkit-font-smoothing:antialiased;
+    display:flex; align-items:center; justify-content:center;
+    padding:calc(18px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom));
+  }
+
+  .wrap{width:100%; max-width:420px;}
+
+  /* ── 교회 머리 ── */
+  .crest{text-align:center; margin-bottom:14px;}
+  .crest .seal{
+    width:74px; height:74px; margin:0 auto 10px; border-radius:50%;
+    padding:3px; background:linear-gradient(160deg,#fff 0%, #f0e6d2 100%);
+    box-shadow:0 6px 20px rgba(59,33,96,.16), 0 0 0 1px rgba(192,154,78,.45);
+  }
+  .crest .seal img{width:100%; height:100%; display:block; border-radius:50%;}
+  .crest img.wm{height:19px; width:auto; display:block; margin:0 auto;}
+
+  /* ── 카드 ── */
+  .card{
+    position:relative;
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:26px;
+    padding:24px 20px 22px;
+    box-shadow:0 18px 44px -18px rgba(59,33,96,.28), 0 2px 8px rgba(59,33,96,.06);
+    overflow:hidden;
+  }
+  .card::before{
+    content:""; position:absolute; left:0; right:0; top:0; height:4px;
+    background:linear-gradient(90deg,var(--deep) 0%, var(--mid) 45%, var(--gold) 100%);
+  }
+
+  .eyebrow{
+    text-align:center; font-size:10.5px; font-weight:700; letter-spacing:.32em;
+    color:var(--gold); margin:6px 0 14px; text-indent:.32em;
+  }
+
+  /* 은행 */
+  .bank{display:flex; align-items:center; justify-content:center; gap:7px; margin-bottom:12px;}
+  .bank .pill{
+    display:inline-flex; align-items:center; gap:6px;
+    padding:6px 13px; border-radius:999px;
+    background:#f2ecfa; border:1px solid #e0d3f3;
+    font-size:13.5px; font-weight:700; color:var(--deep); letter-spacing:.01em;
+  }
+  .bank .pill svg{width:15px; height:15px; display:block;}
+
+  /* 계좌번호 */
+  .acct{
+    font-size:clamp(25px,7.8vw,32px);
+    font-weight:800;
+    letter-spacing:.035em;
+    color:var(--deep2);
+    text-align:center;
+    font-variant-numeric:tabular-nums;
+    font-feature-settings:"tnum" 1;
+    line-height:1.18;
+    padding:2px 0 0;
+    word-break:keep-all;
+    -webkit-user-select:text; user-select:text;
+  }
+  .acct.sel{background:rgba(192,154,78,.18); border-radius:8px;}
+  .owner{
+    text-align:center; margin-top:9px;
+    font-size:14px; color:var(--grey); letter-spacing:.01em;
+  }
+  .owner b{color:var(--mid); font-weight:700; letter-spacing:.02em;}
+
+  .rule{height:1px; background:linear-gradient(90deg,rgba(227,216,239,0) 0%, var(--line) 18%, var(--line) 82%, rgba(227,216,239,0) 100%); margin:18px 0;}
+
+  /* 복사 버튼 */
+  .copy{
+    display:flex; align-items:center; justify-content:center; gap:9px;
+    width:100%; min-height:62px; padding:0 16px;
+    border:0; border-radius:18px; cursor:pointer;
+    font:inherit; font-size:17.5px; font-weight:800; letter-spacing:.005em; color:#fff;
+    background:linear-gradient(165deg,#4a2b76 0%, var(--deep) 55%, #311b52 100%);
+    box-shadow:0 10px 22px -8px rgba(59,33,96,.55), inset 0 1px 0 rgba(255,255,255,.16),
+               0 0 0 1.5px rgba(192,154,78,.55);
+    -webkit-tap-highlight-color:transparent;
+    transition:transform .12s ease, box-shadow .18s ease, background .2s ease;
+    touch-action:manipulation;
+  }
+  .copy .ic{font-size:19px; line-height:1; transform:translateY(-.5px);}
+  .copy:active{transform:scale(.975);}
+  .copy.done{
+    background:linear-gradient(165deg,#2f7a52 0%, #25643f 60%, #1d5133 100%);
+    box-shadow:0 10px 22px -8px rgba(37,100,63,.5), inset 0 1px 0 rgba(255,255,255,.16),
+               0 0 0 1.5px rgba(232,199,120,.7);
+  }
+
+  /* 복사 완료 안내 */
+  .toast{
+    display:block; overflow:hidden; max-height:0; opacity:0;
+    transition:max-height .28s ease, opacity .22s ease, margin .28s ease;
+    text-align:center; font-size:13.5px; line-height:1.55; color:#25643f; font-weight:700;
+    margin-top:0;
+  }
+  .toast.show{max-height:120px; opacity:1; margin-top:11px;}
+  .toast .sub{display:block; margin-top:3px; font-size:12.5px; font-weight:600; color:var(--grey);}
+
+  /* 직접 선택 영역 */
+  .manual{
+    margin-top:16px; padding:12px 14px;
+    border:1.5px dashed #d6c7e8; border-radius:14px;
+    background:#fbf8fe;
+    text-align:center;
+    cursor:pointer; -webkit-tap-highlight-color:transparent;
+  }
+  .manual .hint{font-size:11.5px; color:var(--grey); letter-spacing:.01em;}
+  .manual .num{
+    display:block; margin-top:5px;
+    font-size:17px; font-weight:700; color:var(--mid);
+    font-variant-numeric:tabular-nums; letter-spacing:.04em;
+    -webkit-user-select:all; user-select:all;
+  }
+
+  /* 주보로 */
+  .back{
+    display:flex; align-items:center; justify-content:center; gap:7px;
+    margin-top:16px; min-height:52px; padding:0 16px;
+    border-radius:16px; text-decoration:none;
+    background:#fff; border:1.5px solid #d9c9ee; color:var(--deep);
+    font-size:15px; font-weight:700; letter-spacing:.01em;
+    box-shadow:0 2px 8px rgba(59,33,96,.06);
+    -webkit-tap-highlight-color:transparent;
+    transition:transform .12s ease;
+    touch-action:manipulation;
+  }
+  .back:active{transform:scale(.985); background:#faf7fe;}
+  .back .arw{color:var(--gold); font-size:16px; font-weight:800;}
+
+  .foot{
+    text-align:center; margin:16px 0 0;
+    font-size:11.5px; line-height:1.85; color:var(--grey);
+  }
+  .foot b{color:var(--mid); font-weight:600;}
+  .foot .dot{display:inline-block; margin:0 6px; color:#c9bcd9;}
+
+  @media (max-height:660px){
+    .crest .seal{width:60px; height:60px;}
+    .card{padding-top:20px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="crest">
+    <div class="seal"><img src="../assets/logo.png" alt="광양사랑의교회 로고"></div>
+    <img class="wm" src="../assets/wordmark.png" alt="광양사랑의교회">
+  </div>
+
+  <div class="card">
+    <div class="eyebrow">헌금 안내 · GIVING</div>
+
+    <div class="bank">
+      <span class="pill">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#3b2160" d="M12 2.6 2.4 8.1v2.2h19.2V8.1L12 2.6Zm-7.7 9v7.1h3V11.6h-3Zm5.9 0v7.1h3.6V11.6h-3.6Zm6.5 0v7.1h3V11.6h-3ZM2.4 20v2.1h19.2V20H2.4Z"/></svg>
+        NH농협
+      </span>
+    </div>
+
+    <div class="acct" id="acct">355-0033-2219-83</div>
+    <div class="owner">예금주 <b>광양사랑의교회</b></div>
+
+    <div class="rule"></div>
+
+    <button type="button" class="copy" id="copyBtn">
+      <span class="ic" id="copyIc">📋</span>
+      <span id="copyLabel">계좌번호 복사하기</span>
+    </button>
+
+    <div class="toast" id="toast" role="status" aria-live="polite">
+      복사되었습니다! 은행 앱·카카오페이·토스에 붙여넣어 송금해 주세요.
+      <span class="sub">계좌번호를 길게 눌러 직접 복사할 수도 있습니다.</span>
+    </div>
+
+    <div class="manual" id="manual">
+      <span class="hint">계좌번호를 터치하면 통째로 선택됩니다</span>
+      <span class="num" id="manualNum">3550033221983</span>
+    </div>
+  </div>
+
+  <a class="back" href="https://rjonglyeol.github.io/jubo/">
+    <span class="arw">←</span> 이번 주 주보 보기
+  </a>
+
+  <p class="foot">
+    <b>광양사랑의교회</b> · 전남광주통합특별시 광양시 중촌길 39<span class="dot">·</span>NH농협 355-0033-2219-83
+  </p>
+
+</div>
+
+<script>
+(function(){
+  var DIGITS = "3550033221983";           // 숫자만 복사
+  var acct = document.getElementById("acct");
+  var btn = document.getElementById("copyBtn");
+  var lbl = document.getElementById("copyLabel");
+  var ic  = document.getElementById("copyIc");
+  var toast = document.getElementById("toast");
+  var manual = document.getElementById("manual");
+  var manualNum = document.getElementById("manualNum");
+  var timer = null;
+
+  /* 1) 인앱 브라우저(iOS 사파리·카카오톡·밴드)에서도 동작하는 옛 방식.
+        사용자 손가락 입력 안에서 곧바로 실행되므로 가장 확실하다. */
+  function legacyCopy(text){
+    var ok = false;
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "0";
+    ta.style.left = "0";
+    ta.style.width = "1px";
+    ta.style.height = "1px";
+    ta.style.padding = "0";
+    ta.style.border = "none";
+    ta.style.outline = "none";
+    ta.style.boxShadow = "none";
+    ta.style.background = "transparent";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+
+    var sel = document.getSelection();
+    var saved = sel && sel.rangeCount > 0 ? sel.getRangeAt(0) : null;
+
+    try{
+      ta.contentEditable = "true";
+      ta.readOnly = false;                 // iOS에서 readOnly면 키보드/선택이 안 열린다
+      var range = document.createRange();
+      range.selectNodeContents(ta);
+      sel.removeAllRanges();
+      sel.addRange(range);
+      ta.setSelectionRange(0, text.length); // iOS는 이 호출이 있어야 선택이 잡힌다
+      ta.focus();
+      ok = document.execCommand("copy");
+    }catch(e){ ok = false; }
+
+    try{ document.body.removeChild(ta); }catch(e){}
+    try{
+      if(saved && sel){ sel.removeAllRanges(); sel.addRange(saved); }
+      else if(sel){ sel.removeAllRanges(); }
+    }catch(e){}
+    return ok;
+  }
+
+  function showDone(){
+    btn.classList.add("done");
+    ic.textContent = "✅";
+    lbl.textContent = "복사되었습니다";
+    toast.classList.add("show");
+    if(timer) clearTimeout(timer);
+    timer = setTimeout(function(){
+      btn.classList.remove("done");
+      ic.textContent = "📋";
+      lbl.textContent = "계좌번호 복사하기";
+    }, 4000);
+  }
+
+  /* 2) 자동 복사가 막힌 브라우저에서는 계좌번호를 선택해 두고 직접 복사하도록 안내 */
+  function selectManual(){
+    try{
+      var r = document.createRange();
+      r.selectNodeContents(acct);
+      var sel = document.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(r);
+      acct.classList.add("sel");
+      setTimeout(function(){ acct.classList.remove("sel"); }, 1600);
+    }catch(e){}
+    toast.classList.add("show");
+    toast.innerHTML = "계좌번호를 선택해 두었습니다. 길게 눌러 <b>복사</b>를 눌러 주세요." +
+      '<span class="sub">복사가 안 되면 아래 숫자를 길게 눌러 주세요.</span>';
+  }
+
+  function copyAccount(){
+    if(legacyCopy(DIGITS)){ showDone(); return; }
+
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(DIGITS).then(showDone, function(){
+        if(legacyCopy(DIGITS)) showDone(); else selectManual();
+      });
+    }else{
+      selectManual();
+    }
+  }
+
+  btn.addEventListener("click", copyAccount);
+
+  /* 선택 영역: 터치 한 번에 계좌번호 전체 선택 */
+  manual.addEventListener("click", function(){
+    try{
+      manualNum.focus && manualNum.focus();
+      var r = document.createRange();
+      r.selectNodeContents(manualNum);
+      var sel = document.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(r);
+    }catch(e){}
+  });
+  acct.addEventListener("click", function(){
+    try{
+      var r = document.createRange();
+      r.selectNodeContents(acct);
+      var sel = document.getSelection();
+      if(sel && String(sel).replace(/[^0-9]/g,"") !== DIGITS){ sel.removeAllRanges(); sel.addRange(r); }
+    }catch(e){}
+  });
+})();
+</script>
+</body>
+</html>
