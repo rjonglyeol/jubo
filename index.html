@@ -48,6 +48,11 @@
     .pager{gap:3px;padding:5px 3px;}
     .pager button{width:17px;height:17px;font-size:9px;}
   }
+  /* 좁은 휴대폰에서 카드 오른쪽 글자에 닿지 않도록 한 단계 더 줄인다 */
+  @media (max-width:380px){
+    .pager{right:4px;gap:4px;padding:5px 3px;}
+    .pager button{width:18px;height:18px;font-size:9px;}
+  }
   @media print{ .pager{display:none} }
 
   /* ── 지난 주보 ── */
