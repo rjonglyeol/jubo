@@ -102,10 +102,17 @@
   .card{
     background:var(--card); border:1px solid var(--line); border-radius:18px;
     padding:20px 18px; box-shadow:0 4px 14px rgba(59,33,96,.05);
+    overflow:hidden; isolation:isolate;
   }
-  .card-ey{font-size:.72em; font-weight:700; letter-spacing:.08em; color:var(--gold); text-transform:uppercase;}
-  .card h2{margin:4px 0 4px; font-size:1.3em; line-height:1.3; color:var(--deep); font-weight:800;}
-  .card .sub{font-size:.86em; color:var(--muted); margin:0 0 14px;}
+  .card-head, .img-card .img-cap{
+    background:linear-gradient(135deg, var(--deep2) 0%, var(--deep) 100%);
+    border-bottom:2px solid var(--gold);
+    padding:15px 18px 13px;
+  }
+  .card-head{margin:-20px -18px 16px;}
+  .card-ey{font-size:.72em; font-weight:700; letter-spacing:.08em; color:#e7c980; text-transform:uppercase;}
+  .card-head h2, .img-card .img-cap h2{margin:3px 0 2px; font-size:1.25em; line-height:1.3; color:#fff; font-weight:800;}
+  .card-head .sub, .img-card .img-cap p{font-size:.84em; color:rgba(255,255,255,.82); margin:3px 0 0;}
   .divider{height:1px; background:var(--line); margin:14px 0;}
 
   /* ── 예배 순서 ── */
@@ -196,9 +203,6 @@
     background:var(--card); border:1px solid var(--line); border-radius:18px;
     overflow:hidden; isolation:isolate; box-shadow:0 4px 14px rgba(59,33,96,.06);
   }
-  .img-card .img-cap{padding:14px 16px 8px;}
-  .img-card .img-cap h2{margin:2px 0 2px; font-size:1.15em; color:var(--deep); font-weight:800;}
-  .img-card .img-cap p{margin:0; font-size:.86em; color:var(--muted);}
   .img-card img.full{display:block; width:100%; height:auto; border-radius:0 0 18px 18px;}
   .shot{position:relative; width:100%; border-radius:0 0 18px 18px; overflow:hidden;}
   .shot img{display:block; width:100%; height:auto; border-radius:0 0 18px 18px;}
@@ -278,9 +282,11 @@
 
   <!-- 2. 예배 순서 -->
   <section class="card" id="worship">
-    <div class="card-ey">WORSHIP</div>
-    <h2>함께드리는예배 순서</h2>
-    <p class="sub">인도 · 박다순 사모</p>
+    <div class="card-head">
+      <div class="card-ey">WORSHIP</div>
+      <h2>함께드리는예배 순서</h2>
+      <p class="sub">인도 · 박다순 사모</p>
+    </div>
     <div class="svc-badge">
       <span><b>주일낮예배 오전 10:45</b></span>
       <span>성경읽기부터 시작 · 골로새서 1–4장</span>
@@ -328,9 +334,11 @@
 
   <!-- 5~6. 성경 본문 (텍스트 기반) -->
   <section class="card" id="scripture">
-    <div class="card-ey">성경 본문 · 새번역</div>
-    <h2>이사야 45:18–25</h2>
-    <p class="sub">“땅 끝까지 흩어져 있는 사람들아”</p>
+    <div class="card-head">
+      <div class="card-ey">성경 본문 · 새번역</div>
+      <h2>이사야 45:18–25</h2>
+      <p class="sub">“땅 끝까지 흩어져 있는 사람들아”</p>
+    </div>
     <p class="verse"><span class="vn">18</span>하늘을 창조하신 주, 땅을 창조하시고 조성하신 하나님, 땅을 견고하게 하신 분이 말씀하신다. 그분은 땅을 혼돈 상태로 창조하신 것이 아니라, 사람이 살 수 있게 만드신 분이다. “나는 주다. 나 밖에 다른 신은 없다.</p>
     <p class="verse"><span class="vn">19</span>나는 어두운 곳에서 은밀하게 말하지 않았으며, 야곱의 자손에게 ‘나를 허무하게 찾아라’ 하지도 않았다. 나 주는 옳은 것을 말하고, 바른 것을 알린다.”</p>
     <p class="verse"><span class="vn">20</span>이방 나라에서 살아 남은 자들아, 모여 오너라. 다 함께 가까이 오너라. “나무 우상을 들고 다니는 자들과, 구원하지도 못하는 신에게 기도하는 자들은, 무지한 자들이다.</p>
@@ -344,9 +352,11 @@
 
   <!-- 7. 설교 요약 -->
   <section class="card" id="sermon">
-    <div class="card-ey">SERMON SUMMARY</div>
-    <h2>구원은 땅끝까지 열려 있다</h2>
-    <p class="sub">이사야 45:18–25 · 라종렬 목사</p>
+    <div class="card-head">
+      <div class="card-ey">SERMON SUMMARY</div>
+      <h2>구원은 땅끝까지 열려 있다</h2>
+      <p class="sub">이사야 45:18–25 · 라종렬 목사</p>
+    </div>
     <p class="lead">아이는 눈을 가리고 “안 보이지?” 하고 묻습니다. 하나님은 숨으신 것이 아니라, 우리 눈앞의 어둠이 그분을 가리고 있었습니다. 땅을 혼돈이 아니라 사람이 살 집으로 지으신 하나님은, 그 집을 헐어 버린 제국을 무너뜨리시고, 우상을 지고 다니던 열방까지 그 집으로 부르십니다.</p>
     <div class="point">
       <div class="p-no">첫째 대지 · 45:18–19</div>
@@ -381,9 +391,11 @@
 
   <!-- 9. 매일성경 -->
   <section class="card" id="bible">
-    <div class="card-ey">DAILY BIBLE · 2026.12.06–12.12</div>
-    <h2>모든 성도가 매일성경으로<br>묵상하는 교회</h2>
-    <p class="sub">이번 주 말씀의 길 · 이사야 45:18–49:26</p>
+    <div class="card-head">
+      <div class="card-ey">DAILY BIBLE · 2026.12.06–12.12</div>
+      <h2>모든 성도가 매일성경으로<br>묵상하는 교회</h2>
+      <p class="sub">이번 주 말씀의 길 · 이사야 45:18–49:26</p>
+    </div>
     <div class="day-box">
       <div class="day-h">12.06 주일 · 이사야 45:18–25</div>
       <p class="day-p">창조주 하나님은 우상을 의지하는 열방을 향해 부르십니다. 구원은 이스라엘 안에 갇히지 않고 땅 끝까지 열려 있습니다.</p>
@@ -417,9 +429,11 @@
 
   <!-- 10. 교회 소식 -->
   <section class="card" id="news">
-    <div class="card-ey">CHURCH NEWS</div>
-    <h2>교회 소식</h2>
-    <p class="sub">함께 기도하고, 함께 읽고, 함께 걸어갑니다</p>
+    <div class="card-head">
+      <div class="card-ey">CHURCH NEWS</div>
+      <h2>교회 소식</h2>
+      <p class="sub">함께 기도하고, 함께 읽고, 함께 걸어갑니다</p>
+    </div>
     <ul class="news-list">
       <li><span class="news-k">새가족 환영</span>우리 교회에 처음 오신 분들을 환영합니다. 예배 후 목사님과 면담이 있습니다.</li>
       <li><span class="news-k">중보기도 요청</span>가족들의 건강과 회복을 위해 중보해 주세요.</li>
@@ -441,9 +455,11 @@
 
   <!-- 11. 헌금 계좌 -->
   <section class="card" id="giving">
-    <div class="card-ey">ONLINE OFFERING</div>
-    <h2>온라인 헌금 안내</h2>
-    <p class="sub">아래 버튼을 누르면 계좌번호가 바로 복사됩니다</p>
+    <div class="card-head">
+      <div class="card-ey">ONLINE OFFERING</div>
+      <h2>온라인 헌금 안내</h2>
+      <p class="sub">아래 버튼을 누르면 계좌번호가 바로 복사됩니다</p>
+    </div>
     <div class="give-card">
       <div class="card-ey">NH농협</div>
       <div class="give-ac" id="accNum">355-0033-2219-83</div>
@@ -464,9 +480,11 @@
 
   <!-- 13~14. 책 소개 & 예배·모임 안내 -->
   <section class="card" id="books">
-    <div class="card-ey">BOOKS TOGETHER · 수요오전모임</div>
-    <h2>『묵상을 다시 생각하다』</h2>
-    <p class="sub">전성민 「묵상은 평화다」 · 180–193쪽</p>
+    <div class="card-head">
+      <div class="card-ey">BOOKS TOGETHER · 수요오전모임</div>
+      <h2>『묵상을 다시 생각하다』</h2>
+      <p class="sub">전성민 「묵상은 평화다」 · 180–193쪽</p>
+    </div>
     <p class="lead">골로새서 1장 9–20절을 따라, 묵상은 붙드시는 그리스도 안에서 평화를 짓는 걸음임을 나눕니다.</p>
     <div class="point gold">
       <div class="p-ti">앎과 삶은 순환합니다</div>
@@ -496,9 +514,11 @@
   </section>
 
   <section class="card" id="meetings">
-    <div class="card-ey">WORSHIP &amp; MEETINGS</div>
-    <h2>예배 및 모임 안내</h2>
-    <p class="sub">한 주의 리듬 · 함께 예배하고 함께 묵상합니다</p>
+    <div class="card-head">
+      <div class="card-ey">WORSHIP &amp; MEETINGS</div>
+      <h2>예배 및 모임 안내</h2>
+      <p class="sub">한 주의 리듬 · 함께 예배하고 함께 묵상합니다</p>
+    </div>
     <div class="sec-tag">주일 · SUNDAY</div>
     <div class="m-row"><span>주일낮예배 · 경배와 찬양</span><span class="m-t">오전 10:45</span></div>
     <div class="m-row"><span>어린이·청소년</span><span class="m-t">오전 11:00</span></div>
