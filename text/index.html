@@ -68,6 +68,33 @@
 
   /* ── 본문 컨테이너 ── */
   main{max-width:680px; margin:0 auto; padding:14px 14px 36px; display:grid; gap:14px;}
+  @media (max-width:740px){
+    main{padding-right:34px;}
+  }
+
+  /* ── 오른편 세로 원형 페이지 바로가기 ── */
+  .pager{position:fixed;right:6px;top:50%;transform:translateY(-50%);z-index:100;
+    display:flex;flex-direction:column;gap:5px;padding:6px 4px;border-radius:16px;
+    background:rgba(255,255,255,.58);backdrop-filter:blur(6px);
+    box-shadow:0 2px 12px rgba(59,33,96,.13);}
+  .pager button{width:20px;height:20px;padding:0;border-radius:50%;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    font:inherit;font-size:10px;font-weight:700;line-height:1;
+    font-variant-numeric:tabular-nums;
+    background:rgba(255,255,255,.92);color:var(--mid);border:1px solid #b9a2d6;
+    transition:background .18s,color .18s,border-color .18s,transform .18s;}
+  .pager button:active{transform:scale(.92);}
+  .pager button.on{background:var(--deep);color:#fff;border-color:var(--gold);
+    box-shadow:0 0 0 1.5px rgba(192,154,78,.45);}
+  @media (max-height:600px){
+    .pager{gap:3px;padding:5px 3px;}
+    .pager button{width:17px;height:17px;font-size:9px;}
+  }
+  @media (max-width:380px){
+    .pager{right:4px;gap:4px;padding:5px 3px;}
+    .pager button{width:18px;height:18px;font-size:9px;}
+  }
+  @media print{ .pager{display:none} }
 
   /* ── 표지 카드 ── */
   .cover{
@@ -209,6 +236,36 @@
   .shot a.hs{position:absolute; display:block; border-radius:8px; -webkit-tap-highlight-color:rgba(59,33,96,.16);}
   .shot a.hs:active{background:rgba(59,33,96,.13); box-shadow:0 0 0 2px rgba(192,154,78,.75) inset;}
 
+  /* ── 온라인 채널 둥근 박스 그리드 ── */
+  .ch-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px; padding:16px;}
+  .ch-box{
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; text-decoration:none; color:#fff;
+    border-radius:14px; padding:15px 10px; min-height:84px;
+    box-shadow:0 4px 12px rgba(36,28,48,.12);
+    transition:transform .14s, filter .14s;
+  }
+  .ch-box:active{transform:scale(.97); filter:brightness(.94);}
+  .ch-box.wide{grid-column:1 / -1; min-height:92px; padding:16px 14px;}
+  .ch-ico{width:26px; height:26px; margin-bottom:6px; display:flex; align-items:center; justify-content:center; flex:none;}
+  .ch-ico svg{width:24px; height:24px; display:block;}
+  .ch-ico img{width:28px; height:28px; border-radius:50%; background:#fff; display:block;}
+  .ch-name{font-size:.94em; font-weight:800; line-height:1.25;}
+  .ch-sub{font-size:.74em; opacity:.88; margin-top:2px; line-height:1.25; word-break:break-all;}
+  .ch-note{text-align:center; font-size:.8em; color:var(--muted); padding:0 16px 16px; margin:0;}
+  .ch-home{background:linear-gradient(135deg,#311b52,#4b2c75);}
+  .ch-yt{background:#ff0000;}
+  .ch-band{background:#00c73c;}
+  .ch-fbp{background:#1877f2;}
+  .ch-fbg{background:#1659b8;}
+  .ch-ig{background:linear-gradient(135deg,#f58529 0%,#dd2a7b 55%,#8134af 100%);}
+  .ch-br{background:#111111;}
+  .ch-nb{background:#03c75a;}
+  .ch-ts{background:#eb5625;}
+  .ch-ks{background:#fee500; color:#2b2100;}
+  .ch-ks .ch-sub{opacity:.78;}
+  .ch-pb{background:#1998d5;}
+
   footer{
     max-width:680px; margin:0 auto; padding:8px 16px 42px; text-align:center;
     font-size:13px; color:var(--muted); line-height:1.8;
@@ -263,8 +320,8 @@
 </header>
 
 <main>
-  <!-- 표지 -->
-  <section class="cover" aria-label="표지">
+  <!-- 1. 표지 -->
+  <section class="cover" id="cover" data-page="1" aria-label="표지">
     <div class="slogan">주님이 꿈꾸시는 교회 · 성령님이 춤추시는 교회</div>
     <div class="season">대림절 둘째 주일 · 2026년 12월 6일</div>
     <h1>구원은 땅끝까지<br>열려 있다</h1>
@@ -281,7 +338,7 @@
   </section>
 
   <!-- 2. 예배 순서 -->
-  <section class="card" id="worship">
+  <section class="card" id="worship" data-page="2">
     <div class="card-head">
       <div class="card-ey">WORSHIP</div>
       <h2>함께드리는예배 순서</h2>
@@ -314,7 +371,7 @@
   </section>
 
   <!-- 3~4. 악보 (이미지 그대로) -->
-  <section class="img-card" id="scores">
+  <section class="img-card" id="scores" data-page="3">
     <div class="img-cap">
       <div class="card-ey">OPENING HYMN</div>
       <h2>입례송 · 예배합니다</h2>
@@ -323,7 +380,7 @@
     <img class="full" src="../assets/2026-12-06/3.png" alt="입례송 예배합니다 악보">
   </section>
 
-  <section class="img-card">
+  <section class="img-card" id="hymn66" data-page="4">
     <div class="img-cap">
       <div class="card-ey">HYMN 66</div>
       <h2>찬양 · 새찬송가 66장</h2>
@@ -333,7 +390,7 @@
   </section>
 
   <!-- 5~6. 성경 본문 (텍스트 기반) -->
-  <section class="card" id="scripture">
+  <section class="card" id="scripture" data-page="5">
     <div class="card-head">
       <div class="card-ey">성경 본문 · 새번역</div>
       <h2>이사야 45:18–25</h2>
@@ -351,7 +408,7 @@
   </section>
 
   <!-- 7. 설교 요약 -->
-  <section class="card" id="sermon">
+  <section class="card" id="sermon" data-page="6">
     <div class="card-head">
       <div class="card-ey">SERMON SUMMARY</div>
       <h2>구원은 땅끝까지 열려 있다</h2>
@@ -380,7 +437,7 @@
   </section>
 
   <!-- 8. 설교 후 찬송 악보 (이미지 그대로) -->
-  <section class="img-card">
+  <section class="img-card" id="hymn105" data-page="7">
     <div class="img-cap">
       <div class="card-ey">CLOSING HYMN</div>
       <h2>설교 후 찬송 · 새찬송가 105장</h2>
@@ -390,7 +447,7 @@
   </section>
 
   <!-- 9. 매일성경 -->
-  <section class="card" id="bible">
+  <section class="card" id="bible" data-page="8">
     <div class="card-head">
       <div class="card-ey">DAILY BIBLE · 2026.12.06–12.12</div>
       <h2>모든 성도가 매일성경으로<br>묵상하는 교회</h2>
@@ -428,7 +485,7 @@
   </section>
 
   <!-- 10. 교회 소식 -->
-  <section class="card" id="news">
+  <section class="card" id="news" data-page="9">
     <div class="card-head">
       <div class="card-ey">CHURCH NEWS</div>
       <h2>교회 소식</h2>
@@ -454,7 +511,7 @@
   </section>
 
   <!-- 11. 헌금 계좌 -->
-  <section class="card" id="giving">
+  <section class="card" id="giving" data-page="10">
     <div class="card-head">
       <div class="card-ey">ONLINE OFFERING</div>
       <h2>온라인 헌금 안내</h2>
@@ -469,7 +526,7 @@
   </section>
 
   <!-- 12. 성탄 특별 후원 포스터 (이미지 그대로) -->
-  <section class="img-card" id="poster">
+  <section class="img-card" id="poster" data-page="11">
     <div class="img-cap">
       <div class="card-ey">CHRISTMAS SPECIAL MISSION</div>
       <h2>성탄 특별 후원 안내</h2>
@@ -479,7 +536,7 @@
   </section>
 
   <!-- 13~14. 책 소개 & 예배·모임 안내 -->
-  <section class="card" id="books">
+  <section class="card" id="books" data-page="12">
     <div class="card-head">
       <div class="card-ey">BOOKS TOGETHER · 수요오전모임</div>
       <h2>『묵상을 다시 생각하다』</h2>
@@ -513,7 +570,7 @@
     </div>
   </section>
 
-  <section class="card" id="meetings">
+  <section class="card" id="meetings" data-page="13">
     <div class="card-head">
       <div class="card-ey">WORSHIP &amp; MEETINGS</div>
       <h2>예배 및 모임 안내</h2>
@@ -534,29 +591,75 @@
     <div class="m-row"><span>첫시간 묵상 · 매일성경 이사야</span><span class="m-t">매일 개인별 첫시간</span></div>
   </section>
 
-  <!-- 16. 맨 마지막 페이지: 온라인 채널 (이미지 그대로 + 클릭 영역) -->
-  <section class="img-card" id="channels">
+  <!-- 14. 맨 마지막 페이지: 온라인 채널 (둥근 모서리 박스) -->
+  <section class="img-card" id="channels" data-page="14">
     <div class="img-cap">
       <div class="card-ey">ONLINE CHANNELS</div>
       <h2>광양사랑의교회 온라인 채널</h2>
-      <p>원하는 채널 배너를 누르면 바로 연결됩니다</p>
+      <p>어디서나 만나는 우리 교회 · 손끝에서 열리는 채널</p>
     </div>
-    <div class="shot">
-      <img src="../assets/2026-12-06/16.png" alt="광양사랑의교회 온라인 채널" loading="lazy">
-      <a class="hs" href="https://smileman.info/xe" target="_blank" rel="noopener" aria-label="교회 홈페이지 열기" style="left:5.333%;top:12.798%;width:89.333%;height:15.067%;"></a>
-      <a class="hs" href="https://www.youtube.com/@gysarangch" target="_blank" rel="noopener" aria-label="유튜브 열기" style="left:5.333%;top:29.51%;width:43.333%;height:10.982%;"></a>
-      <a class="hs" href="https://band.us/band/449229" target="_blank" rel="noopener" aria-label="네이버 밴드 열기" style="left:51.333%;top:29.51%;width:43.333%;height:10.982%;"></a>
-      <a class="hs" href="https://www.facebook.com/gysarangch" target="_blank" rel="noopener" aria-label="페이스북 페이지 열기" style="left:5.333%;top:42.135%;width:43.333%;height:10.982%;"></a>
-      <a class="hs" href="https://www.facebook.com/groups/175117155948579" target="_blank" rel="noopener" aria-label="페이스북 그룹 열기" style="left:51.333%;top:42.135%;width:43.333%;height:10.982%;"></a>
-      <a class="hs" href="https://www.instagram.com/gysarangch3927/" target="_blank" rel="noopener" aria-label="인스타그램 열기" style="left:5.333%;top:54.76%;width:43.333%;height:11%;"></a>
-      <a class="hs" href="https://brunch.co.kr/@smileman" target="_blank" rel="noopener" aria-label="브런치 열기" style="left:51.333%;top:54.76%;width:43.333%;height:11%;"></a>
-      <a class="hs" href="https://blog.naver.com/pilgrimofpeace" target="_blank" rel="noopener" aria-label="네이버 블로그 열기" style="left:5.333%;top:67.404%;width:43.333%;height:10.982%;"></a>
-      <a class="hs" href="https://book-love-pl.tistory.com" target="_blank" rel="noopener" aria-label="티스토리 열기" style="left:51.333%;top:67.404%;width:43.333%;height:10.982%;"></a>
-      <a class="hs" href="https://story.kakao.com/ch/daily-bible365" target="_blank" rel="noopener" aria-label="카카오 스토리채널 열기" style="left:5.333%;top:80.03%;width:43.333%;height:10.982%;"></a>
-      <a class="hs" href="https://www.podbbang.com/channels/1775681" target="_blank" rel="noopener" aria-label="팟빵 열기" style="left:51.333%;top:80.03%;width:43.333%;height:10.982%;"></a>
+    <div class="ch-grid">
+      <a class="ch-box wide ch-home" href="https://smileman.info/xe" target="_blank" rel="noopener">
+        <span class="ch-ico"><img src="../assets/logo.png" alt=""></span>
+        <span class="ch-name">광양사랑의교회</span>
+        <span class="ch-sub">홈페이지 · smileman.info/xe</span>
+      </a>
+      <a class="ch-box ch-yt" href="https://www.youtube.com/@gysarangch" target="_blank" rel="noopener">
+        <span class="ch-ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7s-.2-1.7-1-2.4c-.9-1-1.9-1-2.4-1C16.2 3.3 12 3.3 12 3.3s-4.2 0-7.6.3c-.5.1-1.5.1-2.4 1C1.2 5.3 1 7 1 7S.8 9 .8 11v1.9C.8 15 1 17 1 17s.2 1.7 1 2.4c.9 1 2.1.9 2.6 1 1.9.2 7.4.3 7.4.3s4.2 0 7.6-.3c.5-.1 1.5-.1 2.4-1 .8-.7 1-2.4 1-2.4s.2-2 .2-4.1V11c0-2-.2-4-.2-4zM9.8 14.8V8.8l6.2 3-6.2 3z"/></svg></span>
+        <span class="ch-name">유튜브</span>
+        <span class="ch-sub">@gysarangch</span>
+      </a>
+      <a class="ch-box ch-band" href="https://band.us/band/449229" target="_blank" rel="noopener">
+        <span class="ch-ico"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="18" height="18" rx="5" fill="#fff"/><text x="12" y="15" text-anchor="middle" font-size="6.2" font-weight="800" fill="#00c73c" font-family="sans-serif">BAND</text></svg></span>
+        <span class="ch-name">네이버 밴드</span>
+        <span class="ch-sub">광양사랑의교회가족</span>
+      </a>
+      <a class="ch-box ch-fbp" href="https://www.facebook.com/gysarangch" target="_blank" rel="noopener">
+        <span class="ch-ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg></span>
+        <span class="ch-name">페이스북 페이지</span>
+        <span class="ch-sub">gysarangch</span>
+      </a>
+      <a class="ch-box ch-fbg" href="https://www.facebook.com/groups/175117155948579" target="_blank" rel="noopener">
+        <span class="ch-ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg></span>
+        <span class="ch-name">페이스북 그룹</span>
+        <span class="ch-sub">광양사랑의교회</span>
+      </a>
+      <a class="ch-box ch-ig" href="https://www.instagram.com/gysarangch3927/" target="_blank" rel="noopener">
+        <span class="ch-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor" stroke="none"/></svg></span>
+        <span class="ch-name">인스타그램</span>
+        <span class="ch-sub">gysarangch3927</span>
+      </a>
+      <a class="ch-box ch-br" href="https://brunch.co.kr/@smileman" target="_blank" rel="noopener">
+        <span class="ch-ico"><svg viewBox="0 0 24 24" fill="currentColor"><text x="12" y="18" text-anchor="middle" font-size="18" font-weight="900" font-family="Georgia,serif">b</text><circle cx="17.5" cy="7" r="1.7"/></svg></span>
+        <span class="ch-name">브런치</span>
+        <span class="ch-sub">@smileman</span>
+      </a>
+      <a class="ch-box ch-nb" href="https://blog.naver.com/pilgrimofpeace" target="_blank" rel="noopener">
+        <span class="ch-ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-6l-4 3v-3H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" fill="#fff"/><path d="M9 14.5V9.5h1.6l2.4 3.1V9.5h1.5v5h-1.6L10.5 11.4v3.1H9z" fill="#03c75a"/></svg></span>
+        <span class="ch-name">네이버 블로그</span>
+        <span class="ch-sub">평화의길벗</span>
+      </a>
+      <a class="ch-box ch-ts" href="https://book-love-pl.tistory.com" target="_blank" rel="noopener">
+        <span class="ch-ico"><svg viewBox="0 0 24 24" fill="currentColor"><text x="12" y="18" text-anchor="middle" font-size="18" font-weight="900" font-family="sans-serif">T</text></svg></span>
+        <span class="ch-name">티스토리</span>
+        <span class="ch-sub">매일성경묵상</span>
+      </a>
+      <a class="ch-box ch-ks" href="https://story.kakao.com/ch/daily-bible365" target="_blank" rel="noopener">
+        <span class="ch-ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.5c-5.5 0-9.5 3.4-9.5 7.6 0 2.6 1.7 4.9 4.3 6.3l-.9 3.4c-.1.4.3.7.7.5l4-2.6c.5.1 1 .1 1.4.1 5.5 0 9.5-3.4 9.5-7.6S17.5 3.5 12 3.5z"/><circle cx="8.5" cy="11.1" r="1.2" fill="#fee500"/><circle cx="12" cy="11.1" r="1.2" fill="#fee500"/><circle cx="15.5" cy="11.1" r="1.2" fill="#fee500"/></svg></span>
+        <span class="ch-name">카카오 스토리채널</span>
+        <span class="ch-sub">매일성경 묵상 · @daily-bible365</span>
+      </a>
+      <a class="ch-box ch-pb" href="https://www.podbbang.com/channels/1775681" target="_blank" rel="noopener">
+        <span class="ch-ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"/></svg></span>
+        <span class="ch-name">팟빵</span>
+        <span class="ch-sub">매일성경 묵상 · 팟캐스트</span>
+      </a>
     </div>
+    <p class="ch-note">배너를 누르면 해당 채널이 바로 열립니다</p>
   </section>
 </main>
+
+<nav class="pager" id="pager" aria-label="주보 페이지 바로가기"></nav>
 
 <footer>
   <img class="wm" src="../assets/wordmark.png" alt="광양사랑의교회">
@@ -610,6 +713,44 @@
       document.body.removeChild(ta);
     }
   });
+
+  /* ── 오른편 세로 원형 페이지 바로가기 (1~14) ── */
+  var sections = Array.prototype.slice.call(document.querySelectorAll("main > section[data-page]"));
+  var pager = document.getElementById("pager");
+  var pageBtns = [];
+  sections.forEach(function(sec, idx){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.textContent = String(idx + 1);
+    b.setAttribute("aria-label", (idx + 1) + "번 섹션으로 이동");
+    b.addEventListener("click", function(){
+      var topbar = document.querySelector(".topbar");
+      var offset = topbar ? topbar.offsetHeight + 10 : 120;
+      var y = sec.getBoundingClientRect().top + window.pageYOffset - offset;
+      window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+    });
+    pager.appendChild(b);
+    pageBtns.push(b);
+  });
+
+  function updatePager(){
+    var topbar = document.querySelector(".topbar");
+    var anchorY = (topbar ? topbar.offsetHeight : 120) + 40;
+    var activeIdx = 0;
+    for (var i = 0; i < sections.length; i++){
+      var rect = sections[i].getBoundingClientRect();
+      if (rect.top <= anchorY) activeIdx = i;
+    }
+    if ((window.innerHeight + window.pageYOffset) >= document.documentElement.scrollHeight - 24) {
+      activeIdx = sections.length - 1;
+    }
+    pageBtns.forEach(function(b, i){
+      b.classList.toggle("on", i === activeIdx);
+    });
+  }
+  window.addEventListener("scroll", updatePager, { passive: true });
+  window.addEventListener("resize", updatePager, { passive: true });
+  updatePager();
 })();
 </script>
 </body>
