@@ -194,14 +194,14 @@
   /* ── 이미지 그대로 카드 (악보·포스터·마지막 페이지) ── */
   .img-card{
     background:var(--card); border:1px solid var(--line); border-radius:18px;
-    overflow:hidden; box-shadow:0 4px 14px rgba(59,33,96,.06);
+    overflow:hidden; isolation:isolate; box-shadow:0 4px 14px rgba(59,33,96,.06);
   }
   .img-card .img-cap{padding:14px 16px 8px;}
   .img-card .img-cap h2{margin:2px 0 2px; font-size:1.15em; color:var(--deep); font-weight:800;}
   .img-card .img-cap p{margin:0; font-size:.86em; color:var(--muted);}
-  .img-card img.full{display:block; width:100%; height:auto;}
-  .shot{position:relative; width:100%;}
-  .shot img{display:block; width:100%; height:auto;}
+  .img-card img.full{display:block; width:100%; height:auto; border-radius:0 0 18px 18px;}
+  .shot{position:relative; width:100%; border-radius:0 0 18px 18px; overflow:hidden;}
+  .shot img{display:block; width:100%; height:auto; border-radius:0 0 18px 18px;}
   .shot a.hs{position:absolute; display:block; border-radius:8px; -webkit-tap-highlight-color:rgba(59,33,96,.16);}
   .shot a.hs:active{background:rgba(59,33,96,.13); box-shadow:0 0 0 2px rgba(192,154,78,.75) inset;}
 
