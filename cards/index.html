@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>광양사랑의교회 주보</title>
+<meta name="theme-color" content="#3b2160">
+<style>
+  :root{
+    --deep:#3b2160; --mid:#6b4a92; --gold:#c09a4e; --paper:#f5effa;
+    --ink:#2c2338; --grey:#7d7289; --line:#e3d8ef; --hdr:52px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;overflow-anchor:none;background:var(--paper);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+    -webkit-text-size-adjust:100%;}
+  /* ── 머리말 ── */
+  header{position:sticky;top:0;z-index:20;height:var(--hdr);display:flex;align-items:center;gap:9px;
+    padding:0 14px;background:rgba(245,239,250,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
+  header img{width:30px;height:30px;display:block;border-radius:50%;}
+  header img.wm{width:auto;height:16px;border-radius:0;}
+  header .t{font-size:15px;font-weight:700;color:var(--deep);letter-spacing:.01em;}
+  header .n{margin-left:auto;font-size:11.5px;color:var(--grey);font-variant-numeric:tabular-nums;}
+
+  /* ── 이번 주 주보 (한 장 = 한 화면) ── */
+  .viewer{position:sticky;top:var(--hdr);z-index:5;height:calc(100svh - var(--hdr));overflow-y:auto;scroll-snap-type:y mandatory;
+    -webkit-overflow-scrolling:touch;background:#efe7f6;}
+  .slide{height:calc(100svh - var(--hdr));scroll-snap-align:start;scroll-snap-stop:always;
+    display:flex;align-items:center;justify-content:center;padding:6px;}
+  .slide img{display:block;max-width:100%;max-height:100%;border-radius:6px;
+    box-shadow:0 6px 22px rgba(59,33,96,.16);}
+  /* 11·16번 카드만: 이미지 위에 배너·계좌 박스 클릭 영역을 얹는다 */
+  .slide .shot{position:relative;width:100%;
+    max-width:calc((100svh - var(--hdr) - 12px) * 9 / 16);
+    aspect-ratio:9/16;}
+  .slide .shot img{width:100%;height:100%;max-width:none;max-height:none;}
+  .shot a.hs{position:absolute;display:block;border-radius:7px;
+    -webkit-tap-highlight-color:rgba(59,33,96,.16);}
+  .shot a.hs:active{background:rgba(59,33,96,.13);
+    box-shadow:0 0 0 2px rgba(192,154,78,.75) inset;}
+
+  /* ── 오른편 세로 원형 페이지 바로가기 (1~16) ── */
+  .pager{position:fixed;right:8px;top:50%;transform:translateY(-50%);z-index:100;
+    display:flex;flex-direction:column;gap:5px;padding:6px 4px;border-radius:16px;
+    background:rgba(255,255,255,.52);backdrop-filter:blur(6px);
+    box-shadow:0 2px 12px rgba(59,33,96,.13);}
+  .pager button{width:20px;height:20px;padding:0;border-radius:50%;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    font:inherit;font-size:10px;font-weight:700;line-height:1;
+    font-variant-numeric:tabular-nums;
+    background:rgba(255,255,255,.9);color:var(--mid);border:1px solid #b9a2d6;
+    transition:background .18s,color .18s,border-color .18s,transform .18s;}
+  .pager button:active{transform:scale(.92);}
+  .pager button.on{background:var(--deep);color:#fff;border-color:var(--gold);
+    box-shadow:0 0 0 1.5px rgba(192,154,78,.45);}
+  body.sheet-open .pager{display:none;}
+  @media (max-height:600px){
+    .pager{gap:3px;padding:5px 3px;}
+    .pager button{width:17px;height:17px;font-size:9px;}
+  }
+  /* 좁은 휴대폰에서 카드 오른쪽 글자에 닿지 않도록 한 단계 더 줄인다 */
+  @media (max-width:380px){
+    .pager{right:4px;gap:4px;padding:5px 3px;}
+    .pager button{width:18px;height:18px;font-size:9px;}
+  }
+  @media print{ .pager{display:none} }
+
+  /* ── 지난 주보 ── */
+  .past{max-width:620px;margin:0 auto;padding:26px 16px 48px;}
+  .past h2{font-size:13px;letter-spacing:.14em;color:var(--mid);font-weight:700;margin:0 0 12px;}
+  .past .note{font-size:12.5px;color:var(--grey);line-height:1.7;margin:0 0 14px;}
+  ul.weeks{list-style:none;margin:0;padding:0;display:grid;gap:9px;}
+  ul.weeks li button{width:100%;display:flex;align-items:center;gap:10px;text-align:left;
+    background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 15px;
+    font:inherit;color:var(--ink);cursor:pointer;}
+  ul.weeks li button:active{transform:scale(.995);}
+  ul.weeks .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);flex:none;}
+  ul.weeks .lab{font-size:14.5px;font-weight:600;color:var(--deep);}
+  ul.weeks .sub{margin-left:auto;font-size:11.5px;color:var(--grey);}
+  footer{max-width:620px;margin:0 auto;padding:0 16px 40px;text-align:center;
+    font-size:11.5px;color:var(--grey);line-height:1.9;}
+  footer b{color:var(--mid);font-weight:600;}
+  footer img.wm{height:15px;width:auto;display:block;margin:0 auto;opacity:.92;}
+  footer .home{display:inline-flex;align-items:center;justify-content:center;gap:7px;
+    margin:11px 0 0;padding:11px 20px;border-radius:24px;background:var(--deep);color:#fff;
+    font-size:13.5px;font-weight:700;text-decoration:none;letter-spacing:.01em;
+    box-shadow:0 4px 14px rgba(59,33,96,.22);}
+  footer .home:active{transform:scale(.98);}
+  footer .home .u{font-size:11.5px;font-weight:500;color:#e8c778;letter-spacing:.02em;}
+
+  /* ── 지난 주보 보기 (전체 화면) ── */
+  .sheet{position:fixed;inset:0;z-index:40;background:#efe7f6;display:none;flex-direction:column;}
+  .sheet.open{display:flex;}
+  .sheet .bar{height:var(--hdr);display:flex;align-items:center;gap:10px;padding:0 12px;
+    background:rgba(245,239,250,.96);border-bottom:1px solid var(--line);}
+  .sheet .bar .ttl{font-size:13.5px;font-weight:700;color:var(--deep);}
+  .sheet .bar .cnt{font-size:11.5px;color:var(--grey);font-variant-numeric:tabular-nums;}
+  .sheet .bar button{margin-left:auto;border:0;background:var(--deep);color:#fff;
+    font:inherit;font-size:12.5px;padding:7px 13px;border-radius:20px;cursor:pointer;}
+  .sheet .viewer{flex:1;height:auto;}
+</style>
+</head>
+<body>
+
+<header>
+  <img src="../assets/logo.png" alt="광양사랑의교회">
+  <img class="wm" src="../assets/wordmark.png" alt="광양사랑의교회">
+  <span class="t">주보</span>
+  <a href="../" style="margin-left:auto;font-size:11.5px;font-weight:700;color:#3b2160;text-decoration:none;padding:4px 10px;border-radius:999px;border:1px solid #d5c6e8;background:#fff;white-space:nowrap;">텍스트 보기</a><span class="n" style="margin-left:8px" id="counter"></span>
+</header>
+
+<div class="viewer" id="weekViewer"></div>
+
+<nav class="pager" id="pager" aria-label="주보 페이지 바로가기"></nav>
+
+<section class="past">
+  <h2>지난 주보</h2>
+  <ul class="weeks" id="weekList"></ul>
+</section>
+
+<footer>
+  <img class="wm" src="../assets/wordmark.png" alt="광양사랑의교회">
+  전남광주통합특별시 광양시 중촌길 39<br>
+  <a class="home" href="http://smileman.info/xe" target="_blank" rel="noopener">교회 홈페이지 <span class="u">smileman.info/xe</span></a>
+</footer>
+
+<div class="sheet" id="sheet">
+  <div class="bar">
+    <span class="ttl" id="sheetTitle"></span>
+    <span class="cnt" id="sheetCount"></span>
+    <button type="button" id="closeSheet">닫기</button>
+  </div>
+  <div class="viewer" id="sheetViewer"></div>
+</div>
+
+<script>
+/* 이번 주 주보 */
+var CURRENT = { dir: "../assets/2026-12-06", count: 16, hots: [
+    /* 11번 카드(교회 소식) — 맨 아래 헌금 계좌 박스(QR 포함)를 탭하면 계좌 복사 페이지로 */
+    { page: 11, spots: [
+      { t: "헌금 계좌 안내", u: "https://rjonglyeol.github.io/jubo/giving/", x: 5.333, y: 82.94, w: 89.333, h: 11.5 }
+    ]},
+    /* 16번 카드(온라인 채널) — 배너마다 탭하면 해당 채널로 */
+    { page: 16, spots: [
+      { t: "교회 홈페이지", u: "http://smileman.info/xe", x: 5.333, y: 12.798, w: 89.333, h: 15.067 },
+      { t: "유튜브", u: "https://www.youtube.com/@gysarangch", x: 5.333, y: 29.51, w: 43.333, h: 10.982 },
+      { t: "네이버 밴드", u: "https://band.us/band/449229", x: 51.333, y: 29.51, w: 43.333, h: 10.982 },
+      { t: "페이스북 페이지", u: "https://www.facebook.com/gysarangch", x: 5.333, y: 42.135, w: 43.333, h: 10.982 },
+      { t: "페이스북 그룹", u: "https://www.facebook.com/groups/175117155948579", x: 51.333, y: 42.135, w: 43.333, h: 10.982 },
+      { t: "인스타그램", u: "https://www.instagram.com/gysarangch3927/", x: 5.333, y: 54.76, w: 43.333, h: 11.0 },
+      { t: "브런치", u: "https://brunch.co.kr/@smileman", x: 51.333, y: 54.76, w: 43.333, h: 11.0 },
+      { t: "네이버 블로그", u: "https://blog.naver.com/pilgrimofpeace", x: 5.333, y: 67.404, w: 43.333, h: 10.982 },
+      { t: "티스토리", u: "https://book-love-pl.tistory.com", x: 51.333, y: 67.404, w: 43.333, h: 10.982 },
+      { t: "카카오 스토리채널", u: "https://story.kakao.com/ch/daily-bible365", x: 5.333, y: 80.03, w: 43.333, h: 10.982 },
+      { t: "팟빵", u: "https://www.podbbang.com/channels/1775681", x: 51.333, y: 80.03, w: 43.333, h: 10.982 }
+    ]}
+  ]
+};
+
+/* 지난 주보 — 새 주차가 쌓이면 맨 위에 한 줄만 추가하면 됩니다 (최신순) */
+var weekList = [
+  { id: "2026-12-06-first", label: "2026-12-06 첫 시안", dir: "../assets/archives/2026-12-06-first", count: 8 }
+];
+
+function hotOf(set, i){
+  var list = set.hots || (set.hot ? [set.hot] : []);
+  for (var k = 0; k < list.length; k++){
+    if (list[k].page === i) return list[k];
+  }
+  return null;
+}
+
+function fillViewer(el, set){
+  el.innerHTML = "";
+  for (var i = 1; i <= set.count; i++){
+    var d = document.createElement("div");
+    d.className = "slide";
+    d.id = "page-" + i;
+    d.dataset.page = i;
+    var img = document.createElement("img");
+    img.src = set.dir + "/" + i + ".png";
+    img.alt = "주보 " + i + "장";
+    img.loading = i <= 2 ? "eager" : "lazy";
+    var hs = hotOf(set, i);
+    if (hs){
+      // 11번: 헌금 계좌 박스 / 16번: 채널 배너 — 탭하면 해당 주소로 열린다
+      var shot = document.createElement("div");
+      shot.className = "shot";
+      shot.appendChild(img);
+      hs.spots.forEach(function(s){
+        var a = document.createElement("a");
+        a.className = "hs";
+        a.href = s.u;
+        a.target = "_blank";
+        a.rel = "noopener";
+        a.setAttribute("aria-label", s.t + " 열기");
+        a.style.left = s.x + "%";
+        a.style.top = s.y + "%";
+        a.style.width = s.w + "%";
+        a.style.height = s.h + "%";
+        shot.appendChild(a);
+      });
+      d.appendChild(shot);
+    } else {
+      d.appendChild(img);
+    }
+    el.appendChild(d);
+  }
+}
+
+function attachCounter(viewer, counterEl){
+  var last = -1;
+  viewer.addEventListener("scroll", function(){
+    var slides = viewer.children;
+    if (!slides.length) return;
+    var idx = Math.round(viewer.scrollTop / viewer.clientHeight) + 1;
+    idx = Math.min(idx, slides.length);
+    if (idx !== last){
+      last = idx;
+      counterEl.textContent = idx + " / " + slides.length;
+      if (onPageChange) onPageChange(idx);
+    }
+  }, { passive: true });
+}
+
+var weekViewer = document.getElementById("weekViewer");
+fillViewer(weekViewer, CURRENT);
+
+/* ── 오른편 세로 원형 페이지 바로가기 ── */
+var pager = document.getElementById("pager");
+var pagerBtns = [];
+var onPageChange = null;
+
+function buildPager(count){
+  pager.innerHTML = "";
+  pagerBtns = [];
+  for (var i = 1; i <= count; i++){
+    (function(n){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.textContent = n;
+      b.setAttribute("aria-label", n + "장으로 이동");
+      b.addEventListener("click", function(){ goPage(n); });
+      pager.appendChild(b);
+      pagerBtns.push(b);
+    })(i);
+  }
+}
+
+function markPager(idx){
+  for (var i = 0; i < pagerBtns.length; i++){
+    pagerBtns[i].classList.toggle("on", i === idx - 1);
+    pagerBtns[i].setAttribute("aria-current", i === idx - 1 ? "true" : "false");
+  }
+}
+
+function goPage(n){
+  var el = document.getElementById("page-" + n);
+  if (!el) return;
+  // 창이 아니라 주보 상자를 굴려서 머리말 아래로 카드가 밀려 들어가지 않게 한다
+  window.scrollTo(0, 0);
+  weekViewer.scrollTo({ top: (n - 1) * weekViewer.clientHeight, behavior: "smooth" });
+  [60, 180, 400, 700].forEach(function(ms){
+    setTimeout(function(){ if (window.scrollY !== 0) window.scrollTo(0, 0); }, ms);
+  });
+}
+
+buildPager(CURRENT.count);
+markPager(1);
+onPageChange = markPager;
+
+attachCounter(weekViewer, document.getElementById("counter"));
+
+var listEl = document.getElementById("weekList");
+weekList.forEach(function(w){
+  var li = document.createElement("li");
+  var b = document.createElement("button");
+  b.type = "button";
+  b.innerHTML = '<span class="dot"></span><span class="lab"></span><span class="sub"></span>';
+  b.querySelector(".lab").textContent = w.label;
+  b.querySelector(".sub").textContent = w.count + "장";
+  b.addEventListener("click", function(){ openSheet(w); });
+  li.appendChild(b);
+  listEl.appendChild(li);
+});
+
+var sheet = document.getElementById("sheet");
+var sheetViewer = document.getElementById("sheetViewer");
+var sheetCount = document.getElementById("sheetCount");
+var sheetLast = -1;
+
+function openSheet(w){
+  document.getElementById("sheetTitle").textContent = w.label;
+  fillViewer(sheetViewer, w);
+  sheet.classList.add("open");
+  document.body.classList.add("sheet-open");
+  sheetViewer.scrollTop = 0;
+  sheetCount.textContent = "1 / " + w.count;
+  document.body.style.overflow = "hidden";
+}
+
+sheetViewer.addEventListener("scroll", function(){
+  var n = sheetViewer.children.length;
+  if (!n) return;
+  var idx = Math.round(sheetViewer.scrollTop / sheetViewer.clientHeight) + 1;
+  idx = Math.min(idx, n);
+  if (idx !== sheetLast){ sheetLast = idx; sheetCount.textContent = idx + " / " + n; }
+}, { passive: true });
+
+document.getElementById("closeSheet").addEventListener("click", function(){
+  sheet.classList.remove("open");
+  document.body.classList.remove("sheet-open");
+  document.body.style.overflow = "";
+});
+</script>
+</body>
+</html>
