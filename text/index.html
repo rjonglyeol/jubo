@@ -74,18 +74,17 @@
 
   /* ── 오른편 세로 원형 페이지 바로가기 ── */
   .pager{position:fixed;right:6px;top:50%;transform:translateY(-50%);z-index:100;
-    display:flex;flex-direction:column;gap:5px;padding:6px 4px;border-radius:16px;
-    background:rgba(255,255,255,.58);backdrop-filter:blur(6px);
-    box-shadow:0 2px 12px rgba(59,33,96,.13);}
+    display:flex;flex-direction:column;gap:5px;padding:4px 2px;border-radius:16px;
+    background:transparent;}
   .pager button{width:20px;height:20px;padding:0;border-radius:50%;cursor:pointer;
     display:flex;align-items:center;justify-content:center;
     font:inherit;font-size:10px;font-weight:700;line-height:1;
     font-variant-numeric:tabular-nums;
-    background:rgba(255,255,255,.92);color:var(--mid);border:1px solid #b9a2d6;
+    background:rgba(255,255,255,.18);color:rgba(59,33,96,.68);border:1px solid rgba(185,162,214,.45);
     transition:background .18s,color .18s,border-color .18s,transform .18s;}
   .pager button:active{transform:scale(.92);}
-  .pager button.on{background:var(--deep);color:#fff;border-color:var(--gold);
-    box-shadow:0 0 0 1.5px rgba(192,154,78,.45);}
+  .pager button.on{background:rgba(59,33,96,.62);color:#fff;border-color:rgba(192,154,78,.72);
+    box-shadow:0 0 0 1px rgba(192,154,78,.3);}
   @media (max-height:600px){
     .pager{gap:3px;padding:5px 3px;}
     .pager button{width:17px;height:17px;font-size:9px;}
