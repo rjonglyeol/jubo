@@ -49,6 +49,13 @@
     font:inherit; font-size:14px; font-weight:700; padding:6px 14px; border-radius:999px; cursor:pointer;
   }
 
+  /* ── 교단 심벌 워터마크 ── */
+  .hero, .row, .gc{ position:relative; z-index:0; isolation:isolate }
+  .wm{ position:absolute; z-index:-1; pointer-events:none; user-select:none; height:auto }
+  .hero .wm{ right:16px; bottom:-4px; width:148px; opacity:.10; filter:brightness(0) invert(1) }
+  .row .wm{ right:13px; bottom:7px; width:44px; opacity:.055 }
+  .gc .wm{ right:8px; bottom:4px; width:38px; opacity:.05 }
+
   /* ── 표지 ── */
   .hero{
     position:relative; overflow:hidden; text-align:center; color:#fff;
@@ -224,6 +231,8 @@
       background:#f4eefc; border:1px solid #e3d7f5; border-radius:999px;
       padding:2px 11px; font-size:.8em; color:var(--deep); white-space:nowrap;
     }
+    .row{ overflow:hidden }
+    .row .wm{ width:46px; right:11px; bottom:6px; opacity:.06 }
     .row .c{ grid-column:1 / -1; grid-row:2; margin-top:6px }
     .row .w{ grid-column:1 / -1; grid-row:3; margin-top:7px; padding-top:7px; border-top:1px dotted var(--line) }
     .row .c h3{ font-size:1.16em }
@@ -249,7 +258,7 @@
     body::before{ display:none }
     .wrap{ max-width:none; padding:0 }
     .tools,.nav{ display:none }
-    .hero{ margin-bottom:16pt; background:#fff !important; color:var(--ink); border:1.2pt solid var(--deep); border-radius:0; box-shadow:none; padding:16pt 14pt 13pt }
+    .hero{ overflow:hidden; margin-bottom:16pt; background:#fff !important; color:var(--ink); border:1.2pt solid var(--deep); border-radius:0; box-shadow:none; padding:16pt 14pt 13pt }
     .hero::before{ inset:4pt; border:.4pt solid rgba(59,33,96,.35); border-radius:0 }
     .org{ color:var(--deep) }
     .round{ background:var(--deep); color:#fff; border:0 }
@@ -273,6 +282,9 @@
     .sp{ padding:3pt 0 }
     .tag{ -webkit-print-color-adjust:exact; print-color-adjust:exact }
     .after{ background:#fbf4e5 !important; -webkit-print-color-adjust:exact; print-color-adjust:exact; font-size:9.4pt; padding:5pt 10pt; break-inside:avoid }
+    .row, .gc{ overflow:hidden }
+    .row .wm{ width:30px; opacity:.07; -webkit-print-color-adjust:exact; print-color-adjust:exact }
+    .hero .wm{ width:96px; opacity:.12 }
     .gc{ box-shadow:none; break-inside:avoid; padding:9pt 11pt }
     .gv{ font-size:13pt }
     .contact{ padding:6pt 10pt; font-size:9.6pt }
@@ -297,7 +309,7 @@
     <button type="button" class="printer" onclick="window.print()">인쇄 · PDF 저장</button>
   </div>
 
-  <header class="hero">
+  <header class="hero"><img class="wm" src="pck-symbol.png" alt="" aria-hidden="true">
     <span class="org">순천노회 교회학교아동부연합회</span>
     <p class="round">제73회</p>
     <h1><span class="ln">2027년 신년</span> <span class="ln">교사 세미나</span><span class="thin">순서표</span></h1>
@@ -327,7 +339,7 @@
         <span>시간</span><span>내용</span><span>강사 · 담당</span><span>장소</span>
       </div>
 
-      <article class="row ceremony">
+      <article class="row ceremony"><img class="wm" src="pck-symbol.png" alt="" aria-hidden="true">
         <p class="t"><b>09:30</b><span class="d">–</span><b>10:30</b></p>
         <div class="c">
           <h3>개회 예배</h3>
@@ -343,19 +355,19 @@
         <p class="p">본당</p>
       </article>
 
-      <article class="row">
+      <article class="row"><img class="wm" src="pck-symbol.png" alt="" aria-hidden="true">
         <p class="t"><b>10:30</b><span class="d">–</span><b>12:00</b></p>
         <div class="c"><h3>주제 강의</h3></div>
         <div class="w"><p class="who"><b>라종렬 목사</b><span>순천노회 교육훈련부 총무</span></p></div>
         <p class="p">본당</p>
       </article>
 
-      <article class="row no-w">
+      <article class="row no-w"><img class="wm" src="pck-symbol.png" alt="" aria-hidden="true">
         <p class="t"><b>12:00</b><span class="d">–</span><b>12:50</b></p>
         <div class="c"><h3>점심 식사</h3></div>
       </article>
 
-      <article class="row splitrow">
+      <article class="row splitrow"><img class="wm" src="pck-symbol.png" alt="" aria-hidden="true">
         <p class="t"><b>12:50</b><span class="d">–</span><b>13:30</b></p>
         <div class="c">
           <h3>찬양율동</h3>
@@ -374,7 +386,7 @@
         </div>
       </article>
 
-      <article class="row splitrow">
+      <article class="row splitrow"><img class="wm" src="pck-symbol.png" alt="" aria-hidden="true">
         <p class="t"><b>13:30</b><span class="d">–</span><b>15:00</b></p>
         <div class="c">
           <h3>공과설명 및 학습법</h3>
@@ -393,26 +405,26 @@
         </div>
       </article>
 
-      <article class="row">
+      <article class="row"><img class="wm" src="pck-symbol.png" alt="" aria-hidden="true">
         <p class="t"><b>15:00</b><span class="d">–</span><b>16:20</b></p>
         <div class="c"><h3>특강 1</h3></div>
         <div class="w"><p class="who"><b>김병곤 목사</b><span>우리동네작은교회</span></p></div>
         <p class="p">본당</p>
       </article>
 
-      <article class="row">
+      <article class="row"><img class="wm" src="pck-symbol.png" alt="" aria-hidden="true">
         <p class="t"><b>16:20</b><span class="d">–</span><b>17:40</b></p>
         <div class="c"><h3>특강 2</h3></div>
         <div class="w"><p class="who"><b>신현호 교수</b><span>장신대학교</span></p></div>
         <p class="p">본당</p>
       </article>
 
-      <article class="row no-w">
+      <article class="row no-w"><img class="wm" src="pck-symbol.png" alt="" aria-hidden="true">
         <p class="t"><b>17:40</b><span class="d">–</span><b>18:20</b></p>
         <div class="c"><h3>저녁 식사</h3></div>
       </article>
 
-      <article class="row splitrow">
+      <article class="row splitrow"><img class="wm" src="pck-symbol.png" alt="" aria-hidden="true">
         <p class="t"><b>18:20</b><span class="d">–</span><b>19:50</b></p>
         <div class="c">
           <h3>찬양율동</h3>
@@ -431,7 +443,7 @@
         </div>
       </article>
 
-      <article class="row">
+      <article class="row"><img class="wm" src="pck-symbol.png" alt="" aria-hidden="true">
         <p class="t"><b>19:50</b><span class="d">–</span><b>21:00</b></p>
         <div class="c"><h3>교사 부흥회</h3></div>
         <div class="w"><p class="who"><b>신현호 교수</b><span>장신대학교</span></p></div>
@@ -456,7 +468,7 @@
         <span>시간</span><span>내용</span><span>강사 · 담당</span><span>장소</span>
       </div>
 
-      <article class="row splitrow">
+      <article class="row splitrow"><img class="wm" src="pck-symbol.png" alt="" aria-hidden="true">
         <p class="t"><b>09:00</b><span class="d">–</span><b>10:00</b></p>
         <div class="c">
           <h3>찬양율동</h3>
@@ -475,14 +487,14 @@
         </div>
       </article>
 
-      <article class="row">
+      <article class="row"><img class="wm" src="pck-symbol.png" alt="" aria-hidden="true">
         <p class="t"><b>10:00</b><span class="d">–</span><b>11:30</b></p>
         <div class="c"><h3>특강 3</h3></div>
         <div class="w"><p class="who"><b>신현호 교수</b><span>장신대학교</span></p></div>
         <p class="p">본당</p>
       </article>
 
-      <article class="row ceremony">
+      <article class="row ceremony"><img class="wm" src="pck-symbol.png" alt="" aria-hidden="true">
         <p class="t"><b>11:30</b><span class="d">–</span><b>12:10</b></p>
         <div class="c">
           <h3>파송 예배</h3>
@@ -496,7 +508,7 @@
         <p class="p">본당</p>
       </article>
 
-      <article class="row">
+      <article class="row"><img class="wm" src="pck-symbol.png" alt="" aria-hidden="true">
         <p class="t"><b>12:10</b><span class="d">~</span></p>
         <div class="c"><h3>광고</h3></div>
         <div class="w"><p class="who"><b>총무 강은주 권사</b></p></div>
@@ -513,16 +525,16 @@
     <div class="day-rule"></div>
 
     <div class="gcards">
-      <div class="gc">
+      <div class="gc"><img class="wm" src="pck-symbol.png" alt="" aria-hidden="true">
         <p class="gk">접수비</p>
         <p class="gv">2,000<span>원</span></p>
       </div>
-      <div class="gc">
+      <div class="gc"><img class="wm" src="pck-symbol.png" alt="" aria-hidden="true">
         <p class="gk">식비</p>
         <p class="gv">1식 10,000<span>원</span></p>
         <p class="gn">금요일 중식·석식 각각 접수</p>
       </div>
-      <div class="gc">
+      <div class="gc"><img class="wm" src="pck-symbol.png" alt="" aria-hidden="true">
         <p class="gk">식사 인원 회신</p>
         <p class="gv">12월 24일<span>(목)</span></p>
         <p class="gn">총무 강은주 권사</p>
