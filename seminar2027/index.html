@@ -201,10 +201,28 @@
   .gv span{ font-size:.66em; font-weight:700; margin-left:2px; color:var(--deep) }
   .gn{ margin:6px 0 0; font-size:.85em; color:var(--muted); font-weight:600; line-height:1.55 }
   .contact{
-    margin:14px 0 0; text-align:center; font-size:.94em; font-weight:700; color:var(--deep);
-    background:#fff; border:1px solid var(--line); border-radius:12px; padding:11px 14px;
+    margin:14px 0 0; font-size:.94em; font-weight:700; color:var(--deep);
+    background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px 18px;
+    display:grid; gap:10px;
   }
-  .contact span{ font-weight:600; color:var(--muted) }
+  .contact-row{
+    display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:6px 10px;
+    line-height:1.6; text-align:center;
+  }
+  .contact-row + .contact-row{ padding-top:10px; border-top:1px dashed var(--line) }
+  .contact-row span.lbl{ font-weight:700; color:var(--muted) }
+  .contact-row a{
+    color:var(--deep); text-decoration:none; font-weight:800;
+    border-bottom:1.5px solid rgba(92,53,147,.28); padding-bottom:1px;
+  }
+  .contact-row a:hover{ color:var(--mid); border-bottom-color:var(--mid) }
+  .contact-btn{
+    display:inline-flex; align-items:center; gap:4px;
+    padding:4px 11px; border-radius:999px; font-size:.84em; font-weight:800;
+    background:#f4eefc; border:1px solid #dfd1f4 !important; color:var(--deep);
+    text-decoration:none;
+  }
+  .contact-btn:hover{ background:#ebe0fa }
 
   /* ── QR·꼬리말 ── */
   footer{ margin-top:34px; text-align:center }
@@ -543,11 +561,22 @@
       <div class="gc"><img class="wm" src="pck-symbol.png" alt="" aria-hidden="true">
         <p class="gk">식사 인원 회신</p>
         <p class="gv">12월 24일<span>(목)</span></p>
-        <p class="gn">총무 강은주 권사</p>
+        <p class="gn">총무 강은주 권사 · <a href="tel:010-5641-3114" style="color:inherit;text-decoration:underline;text-underline-offset:3px">010-5641-3114</a></p>
       </div>
     </div>
 
-    <p class="contact"><span>문의</span> · 총무 강은주 권사</p>
+    <div class="contact">
+      <div class="contact-row">
+        <span class="lbl">문의</span>
+        <span>총무 강은주 권사</span>
+        <a class="contact-btn" href="tel:010-5641-3114">📞 010-5641-3114</a>
+      </div>
+      <div class="contact-row">
+        <span class="lbl">아동부연합회 카페</span>
+        <a href="https://cafe.daum.net/suna1009" target="_blank" rel="noopener noreferrer">cafe.daum.net/suna1009</a>
+        <a class="contact-btn" href="https://cafe.daum.net/suna1009" target="_blank" rel="noopener noreferrer">바로가기 ↗</a>
+      </div>
+    </div>
   </section>
 
   <footer>
