@@ -136,6 +136,7 @@
   .row .t .d{ font-weight:500; color:var(--muted); margin:0 .18em }
   .row .c{ grid-column:2; min-width:0 }
   .row.ceremony .c{ grid-column:2 / 4 }
+  .row.splitrow .c{ grid-column:2 / -1 }
   .row .w{ grid-column:3; min-width:0 }
   .row .p{ grid-column:4; margin:0; text-align:right; font-size:.9em; font-weight:700; line-height:1.5; color:var(--ink) }
   .row .c h3{
@@ -232,6 +233,7 @@
     .roles{ grid-template-columns:1fr; gap:1px; margin-top:10px }
     .roles li{ font-size:.94em }
     .row.ceremony .c{ grid-column:1 / -1 }
+    .row.splitrow .c{ grid-column:1 / -1 }
     .sp{ grid-template-columns:auto minmax(0,1fr); gap:4px 10px }
     .sp-where{ grid-column:2; text-align:left; font-size:.82em }
     .after{ font-size:.9em }
@@ -351,7 +353,7 @@
         <div class="c"><h3>점심 식사</h3></div>
       </article>
 
-      <article class="row">
+      <article class="row splitrow">
         <p class="t"><b>12:50</b><span class="d">–</span><b>13:30</b></p>
         <div class="c">
           <h3>찬양율동</h3>
@@ -370,7 +372,7 @@
         </div>
       </article>
 
-      <article class="row">
+      <article class="row splitrow">
         <p class="t"><b>13:30</b><span class="d">–</span><b>15:00</b></p>
         <div class="c">
           <h3>공과설명 및 학습법</h3>
@@ -408,7 +410,7 @@
         <div class="c"><h3>저녁 식사</h3></div>
       </article>
 
-      <article class="row">
+      <article class="row splitrow">
         <p class="t"><b>18:20</b><span class="d">–</span><b>19:50</b></p>
         <div class="c">
           <h3>찬양율동</h3>
@@ -452,7 +454,7 @@
         <span>시간</span><span>내용</span><span>강사 · 담당</span><span>장소</span>
       </div>
 
-      <article class="row">
+      <article class="row splitrow">
         <p class="t"><b>09:00</b><span class="d">–</span><b>10:00</b></p>
         <div class="c">
           <h3>찬양율동</h3>
