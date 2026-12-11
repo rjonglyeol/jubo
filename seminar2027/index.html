@@ -253,28 +253,28 @@
   /* ── 인쇄 ── */
   @page{ size:A4; margin:13mm 12mm 12mm }
   @media print{
-    :root{ --fs:10.6pt }
-    body{ background:#fff; font-size:10.6pt; line-height:1.55; padding:0 }
+    :root{ --fs:10.2pt }
+    body{ background:#fff; font-size:10.2pt; line-height:1.5; padding:0 }
     body::before{ display:none }
     .wrap{ max-width:none; padding:0 }
     .tools,.nav{ display:none }
-    .hero{ overflow:hidden; margin-bottom:16pt; background:#fff !important; color:var(--ink); border:1.2pt solid var(--deep); border-radius:0; box-shadow:none; padding:16pt 14pt 13pt }
+    .hero{ overflow:hidden; margin-bottom:16pt; background:#fff !important; color:var(--ink); border:1.2pt solid var(--deep); border-radius:0; box-shadow:none; padding:10pt 14pt 9pt }
     .hero::before{ inset:4pt; border:.4pt solid rgba(59,33,96,.35); border-radius:0 }
     .org{ color:var(--deep) }
-    .round{ background:var(--deep); color:#fff; border:0 }
-    .hero h1{ font-size:20pt; margin-top:8pt }
+    .round{ background:var(--deep); color:#fff; border:0; margin-top:9pt; padding:2pt }
+    .hero h1{ font-size:17pt; margin-top:5pt }
     .hero h1 .ln{ white-space:nowrap }
   .hero h1 .thin{ color:var(--muted) }
-    .meta{ border-top:.6pt solid #cfc4de; margin-top:12pt; padding-top:9pt }
+    .meta{ border-top:.6pt solid #cfc4de; margin-top:9pt; padding-top:7pt }
     .mk{ color:var(--deep) }
     .addr{ color:var(--muted) }
     .mv{ font-size:10.6pt }
-    .day{ break-inside:auto; margin-bottom:12pt }
+    .day{ break-inside:auto; margin-bottom:9pt }
     .day-head h2{ font-size:13pt }
     .day-no{ background:var(--deep) !important; -webkit-print-color-adjust:exact; print-color-adjust:exact; font-size:9pt; padding:3pt 9pt }
     .sched{ border:.6pt solid #cfc4de; border-radius:8pt; box-shadow:none }
     .sched-head{ background:#f6f2fa !important; -webkit-print-color-adjust:exact; print-color-adjust:exact; font-size:7.6pt; padding:4pt 10pt }
-    .row{ grid-template-columns:31mm minmax(0,1fr) minmax(0,1.04fr) 19mm; padding:5pt 10pt; gap:1pt 10pt; break-inside:avoid }
+    .row{ grid-template-columns:31mm minmax(0,1fr) minmax(0,1.04fr) 19mm; padding:4pt 10pt; gap:1pt 10pt; break-inside:avoid }
     .sched-head{ grid-template-columns:31mm minmax(0,1fr) minmax(0,1.04fr) 19mm }
     .row .c h3{ font-size:11pt }
     .row .t{ font-size:10.4pt }
@@ -283,16 +283,18 @@
     .tag{ -webkit-print-color-adjust:exact; print-color-adjust:exact }
     .after{ background:#fbf4e5 !important; -webkit-print-color-adjust:exact; print-color-adjust:exact; font-size:9.4pt; padding:5pt 10pt; break-inside:avoid }
     .row, .gc{ overflow:hidden }
-    .row .wm{ width:30px; opacity:.07; -webkit-print-color-adjust:exact; print-color-adjust:exact }
+    .row .wm{ width:24px; opacity:.05; -webkit-print-color-adjust:exact; print-color-adjust:exact }
     .hero .wm{ width:96px; opacity:.12 }
-    .gc{ box-shadow:none; break-inside:avoid; padding:9pt 11pt }
+    .gc{ box-shadow:none; break-inside:avoid; padding:7pt 10pt }
+    .guide{ break-inside:avoid }
+    .gcards{ gap:6pt }
     .gv{ font-size:13pt }
     .contact{ padding:6pt 10pt; font-size:9.6pt }
-    footer{ break-inside:avoid; margin-top:14pt }
+    footer{ break-inside:avoid; margin-top:9pt }
     .qrbox{ box-shadow:none; padding:8pt }
-    .qrbox img{ width:88px; height:88px }
-    .ft-url{ font-size:9pt; margin-top:7pt }
-    .ft-org{ font-size:8pt; margin-top:8pt }
+    .qrbox img{ width:74px; height:74px }
+    .ft-url{ font-size:9pt; margin-top:5pt }
+    .ft-org{ font-size:8pt; margin-top:6pt }
     a{ color:inherit; text-decoration:none }
   }
 </style>
