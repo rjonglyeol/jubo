@@ -119,7 +119,8 @@
   }
   .day-head h2{ margin:0; font-size:1.3em; font-weight:800; letter-spacing:-.02em }
   .dow{ font-size:.88em; font-weight:700; color:var(--mid) }
-  .day-rule{ height:2px; background:linear-gradient(90deg,var(--gold) 0%,var(--gold-line) 32%,transparent 100%); border-radius:2px; margin:0 0 14px }
+  @media print{ .day-rule{ height:1pt; margin:0 0 6pt } }
+    .day-rule{ height:2px; background:linear-gradient(90deg,var(--gold) 0%,var(--gold-line) 32%,transparent 100%); border-radius:2px; margin:0 0 14px }
 
   /* ── 일정 표 ── */
   .sched{ background:var(--card); border:1px solid var(--line); border-radius:18px; overflow:hidden; box-shadow:0 4px 16px rgba(59,33,96,.055) }
@@ -269,28 +270,28 @@
     .mk{ color:var(--deep) }
     .addr{ color:var(--muted) }
     .mv{ font-size:10.6pt }
-    .day{ break-inside:auto; margin-bottom:9pt }
+    .day{ break-inside:auto; margin-bottom:6pt }
     .day-head h2{ font-size:13pt }
     .day-no{ background:var(--deep) !important; -webkit-print-color-adjust:exact; print-color-adjust:exact; font-size:9pt; padding:3pt 9pt }
     .sched{ border:.6pt solid #cfc4de; border-radius:8pt; box-shadow:none }
-    .sched-head{ background:#f6f2fa !important; -webkit-print-color-adjust:exact; print-color-adjust:exact; font-size:7.6pt; padding:4pt 10pt }
-    .row{ grid-template-columns:31mm minmax(0,1fr) minmax(0,1.04fr) 19mm; padding:4pt 10pt; gap:1pt 10pt; break-inside:avoid }
+    .sched-head{ background:#f6f2fa !important; -webkit-print-color-adjust:exact; print-color-adjust:exact; font-size:7.6pt; padding:3pt 10pt }
+    .row{ grid-template-columns:31mm minmax(0,1fr) minmax(0,1.04fr) 19mm; padding:3pt 10pt; gap:1pt 10pt; break-inside:avoid }
     .sched-head{ grid-template-columns:31mm minmax(0,1fr) minmax(0,1.04fr) 19mm }
     .row .c h3{ font-size:11pt }
     .row .t{ font-size:10.4pt }
     .roles li{ font-size:9.2pt }
-    .sp{ padding:3pt 0 }
+    .sp{ padding:1.5pt 0 }
     .tag{ -webkit-print-color-adjust:exact; print-color-adjust:exact }
-    .after{ background:#fbf4e5 !important; -webkit-print-color-adjust:exact; print-color-adjust:exact; font-size:9.4pt; padding:5pt 10pt; break-inside:avoid }
+    .after{ background:#fbf4e5 !important; -webkit-print-color-adjust:exact; print-color-adjust:exact; font-size:9.4pt; padding:3pt 10pt; break-inside:avoid }
     .row, .gc{ overflow:hidden }
     .row .wm{ width:24px; opacity:.05; -webkit-print-color-adjust:exact; print-color-adjust:exact }
     .hero .wm{ width:96px; opacity:.12 }
-    .gc{ box-shadow:none; break-inside:avoid; padding:7pt 10pt }
-    .guide{ break-inside:avoid }
-    .gcards{ gap:6pt }
+    .gc{ box-shadow:none; break-inside:avoid; padding:5pt 9pt }
+    .guide{ break-inside:avoid; margin-bottom:4pt }
+    .gcards{ gap:4pt }
     .gv{ font-size:13pt }
-    .contact{ padding:6pt 10pt; font-size:9.6pt }
-    footer{ margin-top:6pt; display:flex; align-items:center; justify-content:center; gap:10pt; text-align:left }
+    .contact{ padding:4pt 10pt; font-size:9.6pt }
+    footer{ margin-top:3pt; display:flex; align-items:center; justify-content:center; gap:10pt; text-align:left }
     .qrbox{ box-shadow:none; border:0; padding:0; display:flex; align-items:center }
     .qrbox img{ width:52px; height:52px }
     .qrbox p{ display:none }
