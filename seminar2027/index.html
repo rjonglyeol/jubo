@@ -75,6 +75,7 @@
     margin:14px 0 0; font-size:clamp(1.95rem,7.6vw,2.65rem); line-height:1.26;
     font-weight:800; letter-spacing:-.025em;
   }
+  .hero h1 .ln{ white-space:nowrap }
   .hero h1 .thin{ display:block; font-size:.62em; font-weight:600; color:rgba(255,255,255,.82); letter-spacing:.02em; margin-top:6px }
   .meta{
     margin:24px auto 0; max-width:520px; padding-top:18px;
@@ -237,6 +238,7 @@
     .sp{ grid-template-columns:auto minmax(0,1fr); gap:4px 10px }
     .sp-where{ grid-column:2; text-align:left; font-size:.82em }
     .after{ font-size:.9em }
+    .ft-url{ font-size:.8em }
   }
 
   /* ── 인쇄 ── */
@@ -252,7 +254,8 @@
     .org{ color:var(--deep) }
     .round{ background:var(--deep); color:#fff; border:0 }
     .hero h1{ font-size:20pt; margin-top:8pt }
-    .hero h1 .thin{ color:var(--muted) }
+    .hero h1 .ln{ white-space:nowrap }
+  .hero h1 .thin{ color:var(--muted) }
     .meta{ border-top:.6pt solid #cfc4de; margin-top:12pt; padding-top:9pt }
     .mk{ color:var(--deep) }
     .addr{ color:var(--muted) }
@@ -297,7 +300,7 @@
   <header class="hero">
     <span class="org">순천노회 교회학교아동부연합회</span>
     <p class="round">제73회</p>
-    <h1>2027년 신년 교사 세미나<span class="thin">순서표</span></h1>
+    <h1><span class="ln">2027년 신년</span> <span class="ln">교사 세미나</span><span class="thin">순서표</span></h1>
     <div class="meta">
       <div class="mrow"><span class="mk">일시</span><span class="mv">2027년 1월 8일(금) ~ 9일(토)</span></div>
       <div class="mrow"><span class="mk">장소</span><span class="mv">광양대광교회<span class="addr">광양시 중촌길 22-2</span></span></div>
