@@ -97,10 +97,19 @@
 
   /* ── 표지 카드 ── */
   .cover{
+    position:relative; overflow:hidden;
     background:linear-gradient(165deg, var(--deep2) 0%, var(--deep) 55%, #5b3a84 100%);
     color:#fff; border-radius:20px; padding:26px 20px 22px; text-align:center;
     box-shadow:0 10px 28px rgba(59,33,96,.22);
     border:1px solid rgba(192,154,78,.45);
+  }
+  .cover-art{
+    margin:-26px -20px 6px; position:relative; overflow:hidden;
+  }
+  .cover-art img{
+    display:block; width:100%; height:auto; max-height:250px; object-fit:cover; object-position:center 40%;
+    -webkit-mask-image:linear-gradient(to bottom, #000 56%, transparent 100%);
+    mask-image:linear-gradient(to bottom, #000 56%, transparent 100%);
   }
   .cover .slogan{font-size:.78em; color:#e7c980; letter-spacing:.04em; font-weight:600;}
   .cover .season{
@@ -355,6 +364,9 @@
 <main>
   <!-- 1. 표지 -->
   <section class="cover" id="cover" data-page="1" aria-label="표지">
+    <div class="cover-art">
+      <img src="../assets/cover_advent3.png" alt="대림절 셋째 주일 촛불 일러스트">
+    </div>
     <div class="slogan">주님이 꿈꾸시는 교회 · 성령님이 춤추시는 교회</div>
     <div class="season">대림절 셋째 주일 · 2026년 12월 13일</div>
     <h1>아침마다 듣는 자가<br>위로한다</h1>
