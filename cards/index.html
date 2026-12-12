@@ -54,6 +54,13 @@
   .pager button.on{background:var(--deep);color:#fff;border-color:var(--gold);
     box-shadow:0 0 0 1.5px rgba(192,154,78,.45);}
   body.sheet-open .pager{display:none;}
+  /* 쪽수가 20장을 넘으면 버튼을 한 단계 작게 — 화면 높이를 다 차지하지 않도록 */
+  .pager.many{gap:3px;padding:5px 3px;}
+  .pager.many button{width:16px;height:16px;font-size:8.5px;}
+  @media (max-height:700px){
+    .pager.many{gap:2px;padding:4px 2px;}
+    .pager.many button{width:14px;height:14px;font-size:8px;}
+  }
   @media (max-height:600px){
     .pager{gap:3px;padding:5px 3px;}
     .pager button{width:17px;height:17px;font-size:9px;}
@@ -135,13 +142,13 @@
 
 <script>
 /* 이번 주 주보 */
-var CURRENT = { dir: "../assets/2026-12-06", count: 16, hots: [
-    /* 11번 카드(교회 소식) — 맨 아래 헌금 계좌 박스(QR 포함)를 탭하면 계좌 복사 페이지로 */
-    { page: 11, spots: [
-      { t: "헌금 계좌 안내", u: "https://rjonglyeol.github.io/jubo/giving/", x: 5.333, y: 82.94, w: 89.333, h: 11.5 }
+var CURRENT = { dir: "../assets/2026-12-13", count: 24, hots: [
+    /* 17번 카드(예배 담당·헌금) — 맨 아래 헌금 계좌 박스(QR 포함)를 탭하면 계좌 복사 페이지로 */
+    { page: 17, spots: [
+      { t: "헌금 계좌 안내", u: "https://rjonglyeol.github.io/jubo/giving/", x: 5.333, y: 82.925, w: 89.333, h: 11.5 }
     ]},
-    /* 16번 카드(온라인 채널) — 배너마다 탭하면 해당 채널로 */
-    { page: 16, spots: [
+    /* 24번 카드(온라인 채널) — 배너마다 탭하면 해당 채널로 */
+    { page: 24, spots: [
       { t: "교회 홈페이지", u: "http://smileman.info/xe", x: 5.333, y: 12.798, w: 89.333, h: 15.067 },
       { t: "유튜브", u: "https://www.youtube.com/@gysarangch", x: 5.333, y: 29.51, w: 43.333, h: 10.982 },
       { t: "네이버 밴드", u: "https://band.us/band/449229", x: 51.333, y: 29.51, w: 43.333, h: 10.982 },
@@ -159,6 +166,7 @@ var CURRENT = { dir: "../assets/2026-12-06", count: 16, hots: [
 
 /* 지난 주보 — 새 주차가 쌓이면 맨 위에 한 줄만 추가하면 됩니다 (최신순) */
 var weekList = [
+  { id: "2026-12-06", label: "2026-12-06 주일", dir: "../assets/2026-12-06", count: 16 },
   { id: "2026-12-06-first", label: "2026-12-06 첫 시안", dir: "../assets/archives/2026-12-06-first", count: 8 }
 ];
 
@@ -234,6 +242,7 @@ var onPageChange = null;
 function buildPager(count){
   pager.innerHTML = "";
   pagerBtns = [];
+  pager.classList.toggle("many", count > 18);
   for (var i = 1; i <= count; i++){
     (function(n){
       var b = document.createElement("button");
