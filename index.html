@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>광양사랑의교회 주보 · 2026년 12월 13일</title>
 <meta name="theme-color" content="#3b2160">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&display=swap" rel="stylesheet">
 <style>
   :root{
     --deep:#3b2160; --deep2:#281445; --mid:#6b4a92; --gold:#c09a4e; --gold-soft:#f7eed9;
@@ -111,6 +114,25 @@
     -webkit-mask-image:linear-gradient(to bottom, #000 56%, transparent 100%);
     mask-image:linear-gradient(to bottom, #000 56%, transparent 100%);
   }
+  .cover .welcome-wrap{
+    position:relative; z-index:2;
+    margin:-12px auto 10px;
+    display:flex; align-items:center; justify-content:center; gap:12px;
+  }
+  .cover .welcome-line{
+    width:26px; height:1px;
+    background:linear-gradient(90deg, transparent, rgba(231,201,128,.85));
+  }
+  .cover .welcome-line.right{
+    background:linear-gradient(90deg, rgba(231,201,128,.85), transparent);
+  }
+  .cover .welcome{
+    font-family:"Gowun Batang","Noto Serif KR","Nanum Myeongjo","AppleMyungjo",serif;
+    font-size:2.15em; font-weight:700; line-height:1.2; letter-spacing:.08em;
+    background:linear-gradient(180deg, #fffdf5 0%, #f8e2a2 55%, #d6a444 100%);
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+    filter:drop-shadow(0 3px 12px rgba(231,201,128,.35));
+  }
   .cover .slogan{font-size:.78em; color:#e7c980; letter-spacing:.04em; font-weight:600;}
   .cover .season{
     display:inline-block; margin-top:12px; padding:4px 14px; border-radius:999px;
@@ -130,8 +152,8 @@
     background:rgba(255,255,255,.1); color:#fff; font-weight:600; font-size:.85em;
     padding:10px 16px; border-radius:12px; border:1px solid rgba(255,255,255,.32);
   }
-  .cover .foot{margin-top:18px; display:flex; align-items:center; justify-content:center; gap:8px; font-size:.8em; color:rgba(255,255,255,.78);}
-  .cover .foot img{width:26px; height:26px; border-radius:50%; background:#fff;}
+  .cover .foot{margin-top:18px; display:flex; align-items:center; justify-content:center;}
+  .cover .foot img.cover-banner{display:block; width:100%; max-width:266px; height:auto; border-radius:10px; box-shadow:0 4px 12px rgba(0,0,0,.22);}
 
   /* ── 공통 카드 ── */
   .card{
@@ -367,6 +389,11 @@
     <div class="cover-art">
       <img src="assets/cover_advent3.png" alt="대림절 셋째 주일 촛불 일러스트">
     </div>
+    <div class="welcome-wrap" aria-label="환영 인사">
+      <span class="welcome-line" aria-hidden="true"></span>
+      <div class="welcome">환영합니다</div>
+      <span class="welcome-line right" aria-hidden="true"></span>
+    </div>
     <div class="slogan">주님이 꿈꾸시는 교회 · 성령님이 춤추시는 교회</div>
     <div class="season">대림절 셋째 주일 · 2026년 12월 13일</div>
     <h1>아침마다 듣는 자가<br>위로한다</h1>
@@ -377,8 +404,7 @@
       <a class="btn-line" href="https://smileman.info/xe" target="_blank" rel="noopener">교회 홈페이지</a>
     </div>
     <div class="foot">
-      <img src="assets/logo.png" alt="">
-      <span>푸른풀밭 &amp; 쉴만한물가</span>
+      <img class="cover-banner" src="assets/banner_2016.jpg" alt="푸른풀밭 &amp; 쉴만한물가 광양사랑의교회">
     </div>
   </section>
 
