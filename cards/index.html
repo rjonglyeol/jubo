@@ -39,7 +39,7 @@
   .shot a.hs:active{background:rgba(59,33,96,.13);
     box-shadow:0 0 0 2px rgba(192,154,78,.75) inset;}
 
-  /* ── 오른편 세로 원형 페이지 바로가기 (1~16) ── */
+  /* ── 오른편 세로 원형 페이지 바로가기 (1~25) ── */
   .pager{position:fixed;right:8px;top:50%;transform:translateY(-50%);z-index:100;
     display:flex;flex-direction:column;gap:5px;padding:6px 4px;border-radius:16px;
     background:rgba(255,255,255,.52);backdrop-filter:blur(6px);
@@ -142,13 +142,13 @@
 
 <script>
 /* 이번 주 주보 */
-var CURRENT = { dir: "../assets/2026-12-13", count: 24, hots: [
-    /* 17번 카드(예배 담당·헌금) — 맨 아래 헌금 계좌 박스(QR 포함)를 탭하면 계좌 복사 페이지로 */
-    { page: 17, spots: [
+var CURRENT = { dir: "../assets/2026-12-13", count: 25, hots: [
+    /* 18번 카드(예배 담당·헌금) — 맨 아래 헌금 계좌 박스(QR 포함)를 탭하면 계좌 복사 페이지로 */
+    { page: 18, spots: [
       { t: "헌금 계좌 안내", u: "https://rjonglyeol.github.io/jubo/giving/", x: 5.333, y: 82.925, w: 89.333, h: 11.5 }
     ]},
-    /* 24번 카드(온라인 채널) — 배너마다 탭하면 해당 채널로 */
-    { page: 24, spots: [
+    /* 25번 카드(온라인 채널) — 배너마다 탭하면 해당 채널로 */
+    { page: 25, spots: [
       { t: "교회 홈페이지", u: "http://smileman.info/xe", x: 5.333, y: 12.798, w: 89.333, h: 15.067 },
       { t: "유튜브", u: "https://www.youtube.com/@gysarangch", x: 5.333, y: 29.51, w: 43.333, h: 10.982 },
       { t: "네이버 밴드", u: "https://band.us/band/449229", x: 51.333, y: 29.51, w: 43.333, h: 10.982 },
