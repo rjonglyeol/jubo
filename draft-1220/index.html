@@ -512,6 +512,14 @@
   .news-fin .nf-btn{margin:10px 0 0; padding:12px 14px; font-size:.92em;}
   .news-fin .nf-more{margin:8px 0 0; text-align:center; font-size:.8em; color:var(--muted);}
   .news-fin .nf-more a{color:var(--deep); font-weight:800; text-decoration:underline; text-underline-offset:2px;}
+
+  /* ── 2027 보라! 캠프 포스터: iOS 사파리에서 둥근 overflow:hidden 카드에 잘리지 않도록
+        카드 클립을 끄고 이미지를 width 100%·height auto로 온전히 보여 준다 (2026-12-18) ── */
+  #camp-poster{overflow:visible; isolation:auto;}
+  #camp-poster .img-cap{border-radius:17px 17px 0 0;}
+  #camp-poster img.camp-poster-img{display:block; width:100%; max-width:100%; height:auto; min-height:0;}
+  #camp-poster img.camp-poster-img + img.camp-poster-img{margin-top:0;}
+  #camp-poster img.full{border-radius:0 0 18px 18px;}
 </style>
 </head>
 
@@ -762,7 +770,7 @@
       <li><span class="news-k">감사</span>오늘도 점심 식사 섬김에 감사드립니다.</li>
       <li><span class="news-k">성탄 특별 후원 감사</span>성탄 특별 후원에 함께해 주신 모든 분께 깊이 감사드립니다. 여러분의 사랑은 12월 21일(월) 파키스탄 성탄절 행사에서 기쁨으로 나누어집니다.</li>
       <li><span class="news-k">청소년·청년 캠프</span>2027년 1월 25일(월)–28일(목) 옥천 나실인 수양관에서 「보라, 새것이 되었도다!」 캠프가 열립니다. 아래 포스터와 상세 안내를 참고해 주세요.</li>
-      <li><span class="news-k">수요 모임 방학</span>수요오전모임과 수요저녁묵상나눔은 당분간 방학합니다.</li>
+      <li><span class="news-k">수요 묵상나눔</span>수요오전묵상나눔은 당분간 방학합니다. 수요저녁묵상나눔은 매주 수요일 저녁 7:30에 정상 진행합니다.</li>
       <li><span class="news-k">다음 주일</span>12월 27일은 성탄절 후 첫 번째 주일(나눔과감사로드리는온가족예배)입니다. 인도: 하늘소리찬양단 · 기도: 최영희 집사 · 성경봉독: 정다애 어린이.</li>
       <li><span class="news-k">성경통독</span>내일 성경통독 본문: 베드로후서 1–3장.</li>
     </ul>
@@ -838,21 +846,21 @@
     </div>
   </section>
 
-  <!-- 12. 2027 보라! 청소년 & 청년 캠프 안내 -->
+  <!-- 12. 2027 보라! 청소년 & 청년 캠프 안내 (포스터 2장: 캠프 개요·일정표 + 프로그램 상세) -->
   <section class="img-card img-bleed" id="camp-poster" data-page="12">
     <div class="img-cap">
       <div class="card-ey">YOUTH &amp; YOUNG ADULT CAMP · 2027.1.25–28</div>
       <h2>2027 보라! 청소년 &amp; 청년 캠프</h2>
       <p>옥천 나실인 수양관 · 교회 단체 등록(7명 이상) 12월 말까지 마감</p>
     </div>
-    <img src="assets/poster_bora_camp_1.jpg" alt="보라, 새것이 되었도다! 청소년 및 청년 캠프 포스터" style="display:block;width:100%;height:auto;" loading="lazy">
-    <img class="full" src="assets/poster_bora_camp_2.jpg" alt="2027 보라! 청소년 및 청년 캠프 프로그램 상세 안내" loading="lazy">
+    <img class="camp-poster-img" src="assets/poster_bora_camp_1.jpg" width="773" height="1090" alt="보라, 새것이 되었도다! 청소년 및 청년 캠프 포스터">
+    <img class="full camp-poster-img" src="assets/poster_bora_camp_2.jpg" width="773" height="1093" alt="2027 보라! 청소년 및 청년 캠프 프로그램 상세 안내">
   </section>
 
-  <!-- 13. 책 소개 · 수요오전모임 -->
+  <!-- 13. 책 소개 · 수요오전묵상나눔 (12월 16일 마지막 나눔 요약 · 수요오전묵상나눔은 당분간 방학) -->
   <section class="card" id="books" data-page="13">
     <div class="card-head">
-      <div class="card-ey">BOOKS TOGETHER · 수요오전모임</div>
+      <div class="card-ey">BOOKS TOGETHER · 수요오전묵상나눔</div>
       <h2>『묵상을 다시 생각하다』</h2>
       <p class="sub">김회권 「묵상은 독수리 날개다」 · 196–209쪽</p>
     </div>
@@ -874,7 +882,7 @@
       <div class="p-de">날개 그늘에 숨은 사람이 거기서 새벽을 깨울 결심을 얻습니다. 묵상은 어둠에 추적당한 자에게 새벽을 깨울 결심을 창조합니다(시 57편).</div>
     </div>
     <div class="quote-bar">“어미독수리가 그 날개로 새끼를 업어 나르듯이, 내가 너희를 인도하여 나에게로 데려온 것도 보았다.” — 출애굽기 19:4, 새번역</div>
-    <div class="duty-box" style="margin-top:12px"><b>수요오전모임</b>은 당분간 방학합니다.</div>
+    <div class="duty-box" style="margin-top:12px"><b>수요오전묵상나눔</b>은 당분간 방학합니다.</div>
   </section>
 
   <!-- 14. 예배 및 모임 안내 -->
@@ -891,13 +899,13 @@
     <div class="m-row"><span>청년 모임</span><span class="m-t">오후 1:30</span></div>
 
     <div class="sec-tag">수요일 · WEDNESDAY</div>
-    <div class="m-row"><span>수요오전모임 · 『묵상을 다시 생각하다』</span><span class="m-t">당분간 방학</span></div>
-    <div class="m-row"><span>수요저녁묵상나눔 · 『묵상의 여정』</span><span class="m-t">당분간 방학</span></div>
+    <div class="m-row"><span>수요오전묵상나눔 · 『묵상을 다시 생각하다』</span><span class="m-t">당분간 방학</span></div>
+    <div class="m-row"><span>수요저녁묵상나눔 · 『묵상의 여정』</span><span class="m-t">저녁 19:30</span></div>
 
     <div class="sec-tag">그 밖의 모임 · EVERY WEEK</div>
     <div class="m-row"><span>찬양의 골방 · 예배당</span><span class="m-t">화요일 21:00–22:00</span></div>
     <div class="m-row"><span>첫시간 묵상 · 매일성경 이사야</span><span class="m-t">매일 개인별 첫시간</span></div>
-    <div class="duty-box" style="margin-top:12px">수요오전모임과 수요저녁묵상나눔은 <b>당분간 방학</b>합니다.</div>
+    <div class="duty-box" style="margin-top:12px">수요오전묵상나눔은 <b>당분간 방학</b>합니다. 수요저녁묵상나눔은 매주 수요일 저녁 7:30에 정상 진행합니다.</div>
   </section>
 
   <!-- 15. 이번 주 헌금·지출 -->
@@ -971,7 +979,7 @@
     <p class="ch-note">배너를 누르면 해당 채널이 바로 열립니다</p>
   </section>
 </main>
-</main>
+
 
 <nav class="pager" id="pager" aria-label="주보 페이지 바로가기"></nav>
 
