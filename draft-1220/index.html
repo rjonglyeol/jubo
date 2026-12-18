@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#3b2160">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Noto+Serif+KR:wght@800&display=swap" rel="stylesheet">
 <style>
   :root{
     --deep:#3b2160; --deep2:#281445; --mid:#6b4a92; --gold:#c09a4e; --gold-soft:#f7eed9;
@@ -370,6 +370,28 @@
   }
   .toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
 
+  /* ── 예배 순서: 성경봉독·설교 줄 강조 (연보라 파스텔 배경 + 좌측 보라 포인트) ── */
+  .ws-list li.ws-hl{
+    margin:5px 0; padding:10px 12px 10px 14px;
+    background:linear-gradient(135deg,#faf7fe 0%, #f1e9fb 55%, #e9ddf7 100%);
+    border:1px solid #dccff0; border-left:5px solid #7b4fa8; border-radius:12px;
+    box-shadow:0 3px 10px rgba(59,33,96,.07);
+    align-items:center; gap:10px;
+  }
+  .ws-list li.ws-hl .ws-k{font-size:1.1em; font-weight:800; color:#4d2c78;}
+  .ws-list li.ws-hl .ws-v{font-size:1.1em; font-weight:700; color:var(--deep); line-height:1.45; min-width:0;}
+  .ws-list li.ws-hl .ws-who{font-size:.84em; font-weight:600; color:#6f5d8c;}
+  /* ── 설교 제목: 굵은 명조체로 통일 (표지 · 예배 순서 설교 줄 · 설교 요약) ── */
+  .cover h1, #sermon .card-head h2, .ws-list li.ws-hl .ws-sermon-ti{
+    font-family:"Noto Serif KR","Gowun Batang","Nanum Myeongjo","AppleMyungjo",serif;
+    font-weight:800;
+  }
+  .ws-list li.ws-hl .ws-sermon-ti{letter-spacing:-.01em;}
+  @media (max-width:400px){
+    .ws-list li.ws-hl{padding:9px 10px 9px 11px; gap:8px;}
+    .ws-list li.ws-hl .ws-k, .ws-list li.ws-hl .ws-v{font-size:1.08em;}
+  }
+
   /* ── 2026-12-20 시안: 특별 안내 강조 박스 ── */
   .special-box.star{
     position:relative; margin-top:18px; padding:18px 16px 16px; border-radius:16px;
@@ -571,8 +593,8 @@
       <li><span class="ws-k">영광의 찬송</span><span class="ws-v">새찬송가 256장 2절 · 나의 죄 모두 지신 주님 <span class="ws-who">(다함께)</span></span></li>
       <li><span class="ws-k">기도인도</span><span class="ws-v">공동체를 위한 기도 <span class="ws-who">(강혜숙 집사)</span></span></li>
       <li><span class="ws-k">찬송</span><span class="ws-v">새찬송가 104장 · 곧 오소서, 임마누엘 <span class="ws-who">(다함께)</span></span></li>
-      <li><span class="ws-k">성경봉독</span><span class="ws-v">이사야 56:9–57:13 <span class="ws-who">(다함께)</span></span></li>
-      <li><span class="ws-k">설교</span><span class="ws-v">주를 의뢰하는 자가 땅을 얻는다 <span class="ws-who">(라종렬 목사)</span></span></li>
+      <li class="ws-hl"><span class="ws-k">성경봉독</span><span class="ws-v">이사야 56:9–57:13 <span class="ws-who">(다함께)</span></span></li>
+      <li class="ws-hl ws-hl-sermon"><span class="ws-k">설교</span><span class="ws-v"><span class="ws-sermon-ti">주를 의뢰하는 자가 땅을 얻는다</span> <span class="ws-who">(라종렬 목사)</span></span></li>
       <li><span class="ws-k">설교 후 찬송</span><span class="ws-v">주 품에 품으소서 <span class="ws-who">(다함께)</span></span></li>
       <li><span class="ws-k">봉헌</span><span class="ws-v">봉헌 및 봉헌기도 <span class="ws-who">(라종렬 목사)</span></span></li>
       <li><span class="ws-k">주기도문송</span><span class="ws-v">새찬송가 635장 <span class="ws-who">(다함께)</span></span></li>
