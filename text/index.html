@@ -520,6 +520,25 @@
   #camp-poster img.camp-poster-img{display:block; width:100%; max-width:100%; height:auto; min-height:0;}
   #camp-poster img.camp-poster-img + img.camp-poster-img{margin-top:0;}
   #camp-poster img.full{border-radius:0 0 18px 18px;}
+
+  /* ── 2026-12-19 확정: 악보 섹션(날것 악보 + 교회 로고 워터마크) — 타이틀바 아래 ~1cm, 악보 아래 ~1cm ── */
+  .img-card.score-raw .score-body{padding:36px 10px 22px; background:#fff;}
+  .img-card.score-raw .score-body img.score-sheet{display:block; width:100%; height:auto;}
+  /* 악보 바로 아래(16px) 설명 박스 — 카드형과 같은 흰 상자 + 금색 왼줄, 우측 키 표기 */
+  .img-card.score-raw .score-med{margin:16px 0 0; padding:10px 12px 12px 13px; background:#fff;
+    border-left:4px solid #c9a227; border-top:1px solid #ebe3f4;
+    border-right:1px solid #ebe3f4; border-bottom:1px solid #ebe3f4;}
+  .img-card.score-raw .score-key{margin:0 2px 5px 0; text-align:right; font-size:.68em; line-height:1.3;
+    color:#7a5ca0; letter-spacing:.02em;}
+  .img-card.score-raw .score-med p{margin:0; font-size:.88em; line-height:1.58; color:#3b3346;}
+  .img-card.score-raw .score-key,
+  .img-card.score-raw .score-med{font-family:"NanumMyeongjoScore","Nanum Myeongjo","Noto Serif KR",serif; font-weight:700;}
+  .img-card.score-raw .img-cap{border-bottom:2px solid var(--gold);}
+  /* 악보 섹션 제목·부제·설명은 나눔명조 Bold (배포: assets/fonts/NanumMyeongjo-Bold.ttf) */
+  @font-face{font-family:"NanumMyeongjoScore"; src:url("assets/fonts/NanumMyeongjo-Bold.ttf") format("truetype"); font-weight:700 900; font-display:swap;}
+  .img-card.score-raw .img-cap .card-ey,
+  .img-card.score-raw .img-cap h2,
+  .img-card.score-raw .img-cap p{font-family:"NanumMyeongjoScore","Nanum Myeongjo","Noto Serif KR",serif; font-weight:700;}
 </style>
 </head>
 
@@ -612,44 +631,64 @@
     <div class="team-note">예배 반주 · <b>임성희 집사 · 김세화 집사</b></div>
   </section>
 
-  <!-- 3. 입례송 악보 (이미지 자체에 로고 워터마크가 있어 has-wmk 제외) -->
-  <section class="img-card score-wide" id="scores" data-page="3">
+  <!-- 3. 입례송 악보 (날것 악보 + 교회 로고 워터마크 has-wmk) -->
+  <section class="img-card score-wide score-raw has-wmk" id="scores" data-page="3">
     <div class="img-cap">
       <div class="card-ey">OPENING HYMN</div>
       <h2>입례송 · 예배합니다</h2>
       <p>우리 교회에서 지은 노래 · 작사·작곡 김세화 집사</p>
     </div>
-    <img class="full" src="assets/score_advent.png" alt="입례송 예배합니다 악보">
+    <div class="score-body"><img class="score-sheet" src="assets/scores/score_advent_raw.png" alt="입례송 예배합니다 악보">
+      <div class="score-med">
+        <div class="score-key">C Key · 작사·작곡 김세화 집사</div>
+        <p>주님 앞에 나아가며 예배의 마음을 모읍니다.</p>
+      </div>
+    </div>
   </section>
 
   <!-- 4. 찬송 20장 악보 -->
-  <section class="img-card score-wide" id="hymn20" data-page="4">
+  <section class="img-card score-wide score-raw has-wmk" id="hymn20" data-page="4">
     <div class="img-cap">
       <div class="card-ey">HYMN 20 · 대림절 넷째 주일</div>
       <h2>찬송 · 큰 영광 중에 계신 주</h2>
       <p>새찬송가 20장 · 다함께</p>
     </div>
-    <img class="full" src="assets/scores/score_hymn20.png" alt="새찬송가 20장 큰 영광 중에 계신 주 악보" loading="lazy">
+    <div class="score-body"><img class="score-sheet" src="assets/scores/score_hymn20.png" alt="새찬송가 20장 큰 영광 중에 계신 주 악보" loading="lazy">
+      <div class="score-med">
+        <div class="score-key">G Key · 새찬송가 20장</div>
+        <p>큰 영광 중에 계신 주님과 그 언약을 신뢰하며 함께 찬송합니다.</p>
+      </div>
+    </div>
   </section>
 
   <!-- 5. 영광의 찬송 256장 2절 악보 -->
-  <section class="img-card score-wide" id="hymn256" data-page="5">
+  <section class="img-card score-wide score-raw has-wmk" id="hymn256" data-page="5">
     <div class="img-cap">
       <div class="card-ey">GLORY HYMN · 새찬송가 256장 2절</div>
       <h2>영광의 찬송 · 나의 죄 모두 지신 주님</h2>
       <p>새찬송가 256장 2절 · 다함께</p>
     </div>
-    <img class="full" src="assets/scores/score_hymn256_2jeol.png" alt="새찬송가 256장 나의 죄 모두 지신 주님 2절 악보" loading="lazy">
+    <div class="score-body"><img class="score-sheet" src="assets/scores/score_hymn256_2jeol.png" alt="새찬송가 256장 나의 죄 모두 지신 주님 2절 악보" loading="lazy">
+      <div class="score-med">
+        <div class="score-key">Dm Key · 새찬송가 256장 2절 · 작사·작곡 오소운</div>
+        <p>사함의 확신 뒤 영광의 찬송으로 2절을 함께 부릅니다. 흉악한 죄는 내가 짓고 고통은 주가 당하셨으니, 오직 주의 은혜에 감사하며 나아갑니다.</p>
+      </div>
+    </div>
   </section>
 
   <!-- 6. 찬송 104장 악보 -->
-  <section class="img-card score-wide" id="hymn104" data-page="6">
+  <section class="img-card score-wide score-raw has-wmk" id="hymn104" data-page="6">
     <div class="img-cap">
       <div class="card-ey">HYMN 104 · 대림절 넷째 주일</div>
       <h2>찬송 · 곧 오소서, 임마누엘</h2>
       <p>새찬송가 104장 · 다함께</p>
     </div>
-    <img class="full" src="assets/scores/score_hymn104.png" alt="새찬송가 104장 곧 오소서 임마누엘 악보" loading="lazy">
+    <div class="score-body"><img class="score-sheet" src="assets/scores/score_hymn104.png" alt="새찬송가 104장 곧 오소서 임마누엘 악보" loading="lazy">
+      <div class="score-med">
+        <div class="score-key">Em Key · 새찬송가 104장</div>
+        <p>대림절의 노래로, 곧 오실 임마누엘 주님을 사모하며 함께 찬송합니다.</p>
+      </div>
+    </div>
   </section>
 
   <!-- 5. 성경 본문 (새번역 이사야 56:9–57:13) -->
@@ -710,13 +749,18 @@
   </section>
 
   <!-- 9. 설교 후 찬송 악보 (주 품에 품으소서) -->
-  <section class="img-card score-wide" id="after-sermon" data-page="9">
+  <section class="img-card score-wide score-raw has-wmk" id="after-sermon" data-page="9">
     <div class="img-cap">
       <div class="card-ey">CLOSING HYMN · 설교 후 찬송</div>
       <h2>설교 후 찬송 · 주 품에 품으소서</h2>
       <p>주 품에 품으소서 · 다함께</p>
     </div>
-    <img class="full" src="assets/scores/score_still.png" alt="주 품에 품으소서 악보" loading="lazy">
+    <div class="score-body"><img class="score-sheet" src="assets/scores/score_still.png" alt="주 품에 품으소서 악보" loading="lazy">
+      <div class="score-med">
+        <div class="score-key">C Key · Reuben Morgan</div>
+        <p>지치고 낙심한 자에게 새 힘을 주시는 하나님을 신뢰하며, 그분의 품에서 안식을 누리는 자녀가 되어 주님을 찬양하겠습니다.</p>
+      </div>
+    </div>
   </section>
 
   <!-- 8. 매일성경 -->

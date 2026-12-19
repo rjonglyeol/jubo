@@ -8,6 +8,7 @@ import base64
 import io
 import os
 import re
+import subprocess
 import sys
 
 from PIL import Image
@@ -42,6 +43,35 @@ def data_uri(rel):
     return "data:image/webp;base64," + base64.b64encode(b).decode()
 
 
+def inline_font(html):
+    """@font-face 의 로컬 TTF(assets/fonts/...)를 본문 글자만 서브셋해 data URI 로 넣는다.
+    단독 HTML 은 홈페이지 게시판 첨부로 열리므로 상대 경로 글꼴이 404 가 되지 않게 한다."""
+    m = re.search(r'url\("(assets/fonts/[^"]+\.ttf)"\)', html)
+    if not m:
+        return html
+    rel = m.group(1)
+    src = os.path.join(HERE, rel)
+    text = re.sub(r"<script.*?</script>|<style.*?</style>|<[^>]+>", " ", html, flags=re.S)
+    chars = "".join(sorted(set(text + " abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
+                                "·–—‘’“”《》()[].,:;!?/%+=<>@#&*'\\\"~")))
+    txt = os.path.join(HERE, ".standalone_chars.txt")
+    sub = os.path.join(HERE, ".standalone_font_subset.ttf")
+    open(txt, "w", encoding="utf-8").write(chars)
+    try:
+        subprocess.run(["pyftsubset", src, "--text-file=" + txt, "--output-file=" + sub,
+                        "--layout-features=*", "--glyph-names", "--symbol-cmap", "--legacy-cmap",
+                        "--notdef-glyph", "--notdef-outline", "--recommended-glyphs"], check=True)
+        b = open(sub, "rb").read()
+    finally:
+        for f in (txt, sub):
+            if os.path.exists(f):
+                os.unlink(f)
+    uri = "data:font/ttf;base64," + base64.b64encode(b).decode()
+    html = html.replace('url("%s")' % rel, 'url("%s")' % uri)
+    print("  %-42s %6.1f KB (subset)" % (rel, len(uri) / 1024))
+    return html
+
+
 def main():
     html = open(SRC, encoding="utf-8").read()
     cache = {}
@@ -50,6 +80,13 @@ def main():
         print("  %-42s %6.1f KB" % (rel, len(cache[rel]) / 1024))
     for rel, uri in cache.items():
         html = html.replace('src="%s"' % rel, 'src="%s"' % uri)
+    # CSS 배경 그림(교회 로고 워터마크 등) url("assets/...")도 함께 넣는다
+    for rel in sorted(set(re.findall(r'url\("(assets/[^"]+)"\)', html))):
+        if not rel.startswith("assets/fonts/"):
+            uri = data_uri(rel)
+            html = html.replace('url("%s")' % rel, 'url("%s")' % uri)
+            print("  %-42s %6.1f KB (css)" % (rel, len(uri) / 1024))
+    html = inline_font(html)
     # 단독 파일에서는 카드 보기 링크 대신 안내 문구로 바꾼다(오프라인에서 404 방지)
     html = html.replace('href="cards/"', 'href="#top"')
     open(OUT, "w", encoding="utf-8").write(html)
