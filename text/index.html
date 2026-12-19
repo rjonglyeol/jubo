@@ -539,6 +539,46 @@
   .img-card.score-raw .img-cap .card-ey,
   .img-card.score-raw .img-cap h2,
   .img-card.score-raw .img-cap p{font-family:"NanumMyeongjoScore","Nanum Myeongjo","Noto Serif KR",serif; font-weight:700;}
+
+  /* ── 2026-12-19 추가: 2026 성탄절 선물 나눔 안내 (work/gift_preview/web390_gift.html 확정 시안) ── */
+  #christmas-gift .card-head h2{font-family:"NanumMyeongjoScore","Nanum Myeongjo","Noto Serif KR",serif; font-weight:700;}
+  .g-hello{font-size:1em; font-weight:800; color:var(--deep); text-align:center; line-height:1.5; margin:0 0 4px;}
+  .g-intro{font-size:.93em; color:var(--ink); line-height:1.64; margin:0; text-align:center;}
+  .g-orn{display:flex; align-items:center; justify-content:center; gap:8px; margin:11px 0 10px;
+    color:#c09a4e; font-size:12px; line-height:1;}
+  .g-orn span{display:block; width:74px; height:1px; background:linear-gradient(90deg,rgba(192,154,78,0),#c09a4e);}
+  .g-orn span:last-child{background:linear-gradient(90deg,#c09a4e,rgba(192,154,78,0));}
+  .gift-list{list-style:none; margin:0; padding:0; display:grid; gap:7px;}
+  .gift-list li{
+    display:flex; align-items:flex-start; gap:9px;
+    padding:9px 11px 9px 10px; border-radius:12px; border-left:4px solid #c9b5e6;
+    background:#f6f1fc; font-size:.92em; line-height:1.56; color:var(--ink);
+  }
+  .gift-list li:nth-child(4n+2){background:#fdf6ea; border-left-color:#e2c37d;}
+  .gift-list li:nth-child(4n+3){background:#eef7f3; border-left-color:#8ec5ae;}
+  .gift-list li:nth-child(4n+4){background:#fef1f4; border-left-color:#e4a8b6;}
+  .g-no{
+    flex:none; width:22px; height:22px; border-radius:50%; margin-top:2px;
+    display:flex; align-items:center; justify-content:center;
+    background:linear-gradient(135deg,#3b2160,#6b4a92); color:#f8e7bd;
+    font-size:.74em; font-weight:800; line-height:1;
+  }
+  .gift-list li > div{text-wrap:balance;}
+  .g-k{font-weight:800; color:var(--deep); margin-right:4px;}
+  .g-k::after{content:":"; color:#c09a4e; margin-left:1px;}
+  .g-bye{
+    margin:12px 0 0; padding:12px 14px; border-radius:12px; text-align:center;
+    background:linear-gradient(135deg, var(--deep) 0%, #4f2f81 100%);
+    color:#fdfbf6; font-size:.93em; line-height:1.6; box-shadow:0 6px 16px rgba(59,33,96,.18);
+  }
+  .g-bye b{display:block; margin-top:1px; font-family:"NanumMyeongjoScore","Nanum Myeongjo","Noto Serif KR",serif;
+    font-weight:700; font-size:1.18em; color:#e7c980; letter-spacing:.01em;}
+  .g-art{
+    height:236px; margin:14px -18px -20px; position:relative; z-index:0;
+    background:url("assets/christmas_gift_bg.png") center bottom/100% auto no-repeat;
+    -webkit-mask-image:linear-gradient(to bottom, transparent 0%, #000 30%, #000 100%);
+    mask-image:linear-gradient(to bottom, transparent 0%, #000 30%, #000 100%);
+  }
 </style>
 </head>
 
@@ -568,6 +608,7 @@
       <a href="#after-sermon">설교후찬송</a>
       <a href="#bible">매일성경</a>
       <a href="#news">교회 소식</a>
+      <a href="#christmas-gift">선물 나눔</a>
       <a href="#giving">헌금</a>
       <a href="#thanks">후원 감사</a>
       <a href="#books">책·모임</a>
@@ -866,8 +907,35 @@
     </div>
   </section>
 
+  <!-- 9-1. 성탄절 선물 나눔 안내 (2026-12-19 추가) -->
+  <section class="card" id="christmas-gift" data-page="12">
+    <div class="card-head">
+      <div class="card-ey">CHRISTMAS GIFT EXCHANGE</div>
+      <h2>2026 성탄절 선물 나눔 안내</h2>
+      <p class="sub">12월 25일(금) 성탄감사예배 · 온가족 선물교환</p>
+    </div>
+
+    <p class="g-hello">성도님들, 어느덧 기다리던 성탄절이 다가왔습니다!</p>
+    <p class="g-intro">올해도 기쁨을 두 배로 나눌 수 있도록 따뜻한 선물 나눔을 준비하려고 합니다. 아래 안내를 참고하셔서 많은 참여 부탁드립니다 😊</p>
+
+    <div class="g-orn" aria-hidden="true"><span></span>✦<span></span></div>
+
+    <ol class="gift-list">
+      <li><span class="g-no">1</span><div><span class="g-k">수량</span>가능하시면 인당 3~4개 정도 준비해 주세요.</div></li>
+      <li><span class="g-no">2</span><div><span class="g-k">수준</span>올해는 '작년보다 조금 더 나은 선물'을 조심스레 기대해 봅니다 😉</div></li>
+      <li><span class="g-no">3</span><div><span class="g-k">기준</span>받으시는 분 누구나 "오, 나도 갖고 싶다!" 할 만한 선물이면 최고입니다!</div></li>
+      <li><span class="g-no">4</span><div><span class="g-k">크기</span>큰 냉장고도 기꺼이 받습니다. 물론 작고 소중한 명품도 대환영입니다! (부담은 내려놓으시고 웃음만 챙겨 주세요 😂)</div></li>
+      <li><span class="g-no">5</span><div><span class="g-k">포장</span>번거로우시면 굳이 포장하지 않으셔도 괜찮습니다. 마음만 가득 담아 주세요!</div></li>
+      <li><span class="g-no">6</span><div><span class="g-k">지참일</span>12월 25일(금) 성탄절 당일에 가지고 오시면 됩니다.</div></li>
+    </ol>
+
+    <div class="g-bye">올 성탄절도 사랑과 웃음이 넘치는 복된 날 되시길 소망합니다.<b>미리 메리 크리스마스! 🎁✨</b></div>
+
+    <div class="g-art" aria-hidden="true"></div>
+  </section>
+
   <!-- 10. 헌금 계좌 -->
-  <section class="card" id="giving" data-page="12">
+  <section class="card" id="giving" data-page="13">
     <div class="card-head">
       <div class="card-ey">ONLINE OFFERING</div>
       <h2>온라인 헌금 안내</h2>
@@ -887,7 +955,7 @@
   </section>
 
   <!-- 11. 성탄 특별 후원 감사 인사 -->
-  <section class="card" id="thanks" data-page="13">
+  <section class="card" id="thanks" data-page="14">
     <div class="card-head">
       <div class="card-ey">CHRISTMAS SPECIAL MISSION · THANK YOU</div>
       <h2>성탄 특별 후원에 감사드립니다</h2>
@@ -904,7 +972,7 @@
   </section>
 
   <!-- 12. 2027 보라! 청소년 & 청년 캠프 안내 (포스터 2장: 캠프 개요·일정표 + 프로그램 상세) -->
-  <section class="img-card img-bleed" id="camp-poster" data-page="14">
+  <section class="img-card img-bleed" id="camp-poster" data-page="15">
     <div class="img-cap">
       <div class="card-ey">YOUTH &amp; YOUNG ADULT CAMP · 2027.1.25–28</div>
       <h2>2027 보라! 청소년 &amp; 청년 캠프</h2>
@@ -915,7 +983,7 @@
   </section>
 
   <!-- 13. 책 소개 · 수요오전묵상나눔 (12월 16일 마지막 나눔 요약 · 수요오전묵상나눔은 당분간 방학) -->
-  <section class="card" id="books" data-page="15">
+  <section class="card" id="books" data-page="16">
     <div class="card-head">
       <div class="card-ey">BOOKS TOGETHER · 수요오전묵상나눔</div>
       <h2>『묵상을 다시 생각하다』</h2>
@@ -943,7 +1011,7 @@
   </section>
 
   <!-- 14. 예배 및 모임 안내 -->
-  <section class="card" id="meetings" data-page="16">
+  <section class="card" id="meetings" data-page="17">
     <div class="card-head">
       <div class="card-ey">WORSHIP &amp; MEETINGS</div>
       <h2>예배 및 모임 안내</h2>
@@ -966,11 +1034,10 @@
   </section>
 
   <!-- 15. 이번 주 헌금·지출 -->
-  <section class="card" id="finance-week" data-page="17"><div class="card-head"><div class="card-ey">WEEKLY FINANCE</div><h2>이번 주 헌금 · 지출</h2><p class="sub">12월 셋째 주 · 12.13(주일) 13:00 ~ 12.20(주일) 13:00 기준</p></div><div style="position:relative;z-index:3"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 14px"><div style="background:#fbf9fd;border:1px solid var(--line,#e6ddf2);border-radius:12px;padding:9px 11px"><div style="font-size:.78em;color:var(--muted,#685d77)">지난 이월</div><b style="font-size:1.12em">1,560,230원</b></div><div style="background:#fbf9fd;border:1px solid var(--line,#e6ddf2);border-radius:12px;padding:9px 11px"><div style="font-size:.78em;color:var(--muted,#685d77)">이번 주 수입</div><b style="font-size:1.12em;color:#2e7d4f">1,600,000원</b></div><div style="background:#fbf9fd;border:1px solid var(--line,#e6ddf2);border-radius:12px;padding:9px 11px"><div style="font-size:.78em;color:var(--muted,#685d77)">이번 주 지출</div><b style="font-size:1.12em;color:#b4553c">1,140,000원</b></div><div style="background:#fbf9fd;border:1px solid var(--line,#e6ddf2);border-radius:12px;padding:9px 11px;background:var(--gold-soft,#f7eed9)"><div style="font-size:.78em;color:var(--muted,#685d77)">잔액</div><b style="font-size:1.12em">2,020,230원</b></div></div><div style="font-weight:800;color:var(--deep,#3b2160);margin:0 0 4px;font-size:.95em">수입</div><table style="width:100%;border-collapse:collapse;font-size:.92em;margin:0 0 12px"><tr><td style="padding:6px 0;border-bottom:1px dashed var(--line,#e6ddf2)">십일조</td><td style="padding:6px 0;border-bottom:1px dashed var(--line,#e6ddf2);text-align:right;white-space:nowrap;vertical-align:top;font-weight:700;color:#2e7d4f">700,000원</td></tr><tr><td style="padding:6px 0;border-bottom:1px dashed var(--line,#e6ddf2)">주일헌금</td><td style="padding:6px 0;border-bottom:1px dashed var(--line,#e6ddf2);text-align:right;white-space:nowrap;vertical-align:top;font-weight:700;color:#2e7d4f">350,000원</td></tr><tr><td style="padding:6px 0;border-bottom:1px dashed var(--line,#e6ddf2)">선교헌금</td><td style="padding:6px 0;border-bottom:1px dashed var(--line,#e6ddf2);text-align:right;white-space:nowrap;vertical-align:top;font-weight:700;color:#2e7d4f">550,000원</td></tr></table><div style="font-weight:800;color:var(--deep,#3b2160);margin:0 0 4px;font-size:.95em">지출</div><table style="width:100%;border-collapse:collapse;font-size:.92em;margin:0 0 12px"><tr><td style="padding:6px 0;border-bottom:1px dashed var(--line,#e6ddf2)">선교비</td><td style="padding:6px 0;border-bottom:1px dashed var(--line,#e6ddf2);text-align:right;white-space:nowrap;vertical-align:top;font-weight:700;color:#b4553c">650,000원</td></tr><tr><td style="padding:6px 0;border-bottom:1px dashed var(--line,#e6ddf2)">사역비</td><td style="padding:6px 0;border-bottom:1px dashed var(--line,#e6ddf2);text-align:right;white-space:nowrap;vertical-align:top;font-weight:700;color:#b4553c">166,000원</td></tr><tr><td style="padding:6px 0;border-bottom:1px dashed var(--line,#e6ddf2)">부식비</td><td style="padding:6px 0;border-bottom:1px dashed var(--line,#e6ddf2);text-align:right;white-space:nowrap;vertical-align:top;font-weight:700;color:#b4553c">324,000원</td></tr></table><div style="font-size:.84em;color:var(--muted,#685d77);border-top:1px solid var(--line,#e6ddf2);padding-top:9px;line-height:1.7"><b style="color:var(--ink,#241c30)">2027회기 누계</b> · 수입 3,040,000원 (예산의 5%) · 지출 1,570,000원 (예산의 2%)<br>자세한 내용은 아래 버튼으로 확인하실 수 있습니다.</div><a class="fin-btn" href="https://smileman.info/xe/finance/index.php?p=login" target="_blank" rel="noopener">상세내역 보기 (로그인)<span class="fin-ar">→</span></a><p class="fin-note">성도 로그인 후 열람 · 교회 홈페이지 「교회 재정」</p></div></section>
+  <section class="card" id="finance-week" data-page="18"><div class="card-head"><div class="card-ey">WEEKLY FINANCE</div><h2>이번 주 헌금 · 지출</h2><p class="sub">12월 셋째 주 · 12.13(주일) 13:00 ~ 12.20(주일) 13:00 기준</p></div><div style="position:relative;z-index:3"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 14px"><div style="background:#fbf9fd;border:1px solid var(--line,#e6ddf2);border-radius:12px;padding:9px 11px"><div style="font-size:.78em;color:var(--muted,#685d77)">지난 이월</div><b style="font-size:1.12em">1,560,230원</b></div><div style="background:#fbf9fd;border:1px solid var(--line,#e6ddf2);border-radius:12px;padding:9px 11px"><div style="font-size:.78em;color:var(--muted,#685d77)">이번 주 수입</div><b style="font-size:1.12em;color:#2e7d4f">1,600,000원</b></div><div style="background:#fbf9fd;border:1px solid var(--line,#e6ddf2);border-radius:12px;padding:9px 11px"><div style="font-size:.78em;color:var(--muted,#685d77)">이번 주 지출</div><b style="font-size:1.12em;color:#b4553c">1,140,000원</b></div><div style="background:#fbf9fd;border:1px solid var(--line,#e6ddf2);border-radius:12px;padding:9px 11px;background:var(--gold-soft,#f7eed9)"><div style="font-size:.78em;color:var(--muted,#685d77)">잔액</div><b style="font-size:1.12em">2,020,230원</b></div></div><div style="font-weight:800;color:var(--deep,#3b2160);margin:0 0 4px;font-size:.95em">수입</div><table style="width:100%;border-collapse:collapse;font-size:.92em;margin:0 0 12px"><tr><td style="padding:6px 0;border-bottom:1px dashed var(--line,#e6ddf2)">십일조</td><td style="padding:6px 0;border-bottom:1px dashed var(--line,#e6ddf2);text-align:right;white-space:nowrap;vertical-align:top;font-weight:700;color:#2e7d4f">700,000원</td></tr><tr><td style="padding:6px 0;border-bottom:1px dashed var(--line,#e6ddf2)">주일헌금</td><td style="padding:6px 0;border-bottom:1px dashed var(--line,#e6ddf2);text-align:right;white-space:nowrap;vertical-align:top;font-weight:700;color:#2e7d4f">350,000원</td></tr><tr><td style="padding:6px 0;border-bottom:1px dashed var(--line,#e6ddf2)">선교헌금</td><td style="padding:6px 0;border-bottom:1px dashed var(--line,#e6ddf2);text-align:right;white-space:nowrap;vertical-align:top;font-weight:700;color:#2e7d4f">550,000원</td></tr></table><div style="font-weight:800;color:var(--deep,#3b2160);margin:0 0 4px;font-size:.95em">지출</div><table style="width:100%;border-collapse:collapse;font-size:.92em;margin:0 0 12px"><tr><td style="padding:6px 0;border-bottom:1px dashed var(--line,#e6ddf2)">선교비</td><td style="padding:6px 0;border-bottom:1px dashed var(--line,#e6ddf2);text-align:right;white-space:nowrap;vertical-align:top;font-weight:700;color:#b4553c">650,000원</td></tr><tr><td style="padding:6px 0;border-bottom:1px dashed var(--line,#e6ddf2)">사역비</td><td style="padding:6px 0;border-bottom:1px dashed var(--line,#e6ddf2);text-align:right;white-space:nowrap;vertical-align:top;font-weight:700;color:#b4553c">166,000원</td></tr><tr><td style="padding:6px 0;border-bottom:1px dashed var(--line,#e6ddf2)">부식비</td><td style="padding:6px 0;border-bottom:1px dashed var(--line,#e6ddf2);text-align:right;white-space:nowrap;vertical-align:top;font-weight:700;color:#b4553c">324,000원</td></tr></table><div style="font-size:.84em;color:var(--muted,#685d77);border-top:1px solid var(--line,#e6ddf2);padding-top:9px;line-height:1.7"><b style="color:var(--ink,#241c30)">2027회기 누계</b> · 수입 3,040,000원 (예산의 5%) · 지출 1,570,000원 (예산의 2%)<br>자세한 내용은 아래 버튼으로 확인하실 수 있습니다.</div><a class="fin-btn" href="https://smileman.info/xe/finance/index.php?p=login" target="_blank" rel="noopener">상세내역 보기 (로그인)<span class="fin-ar">→</span></a><p class="fin-note">성도 로그인 후 열람 · 교회 홈페이지 「교회 재정」</p></div></section>
 
   <!-- 16. 온라인 채널 -->
-    <!-- 21. 온라인 채널 -->
-  <section class="img-card" id="channels" data-page="18">
+  <section class="img-card" id="channels" data-page="19">
     <div class="img-cap">
       <div class="card-ey">ONLINE CHANNELS</div>
       <h2>광양사랑의교회 온라인 채널</h2>
@@ -1093,7 +1160,7 @@
     }
   });
 
-  /* ── 오른편 세로 원형 페이지 바로가기 (1~20) ── */
+  /* ── 오른편 세로 원형 페이지 바로가기 (1~19) ── */
   var sections = Array.prototype.slice.call(document.querySelectorAll("main > section[data-page]"));
   var pager = document.getElementById("pager");
   var pageBtns = [];
