@@ -57,9 +57,23 @@
   }
   .mode-link:active{transform:scale(.98);}
 
+  .nav-wrap{display:flex; align-items:center; gap:4px; margin-top:4px;}
+  .nav-arrow{
+    flex:none; width:26px; height:26px; padding:0; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    background:#fff; border:1px solid var(--line); color:var(--deep);
+    cursor:pointer; -webkit-tap-highlight-color:transparent;
+    box-shadow:0 1px 3px rgba(59,33,96,.08);
+    transition:opacity .18s, background .15s, color .15s, border-color .15s, transform .15s;
+  }
+  .nav-arrow svg{width:14px; height:14px; display:block;}
+  .nav-arrow:hover:not(:disabled){background:var(--deep); color:#fff; border-color:var(--deep);}
+  .nav-arrow:active:not(:disabled){transform:scale(.92);}
+  .nav-arrow:disabled{opacity:.26; cursor:default; box-shadow:none;}
   .nav-pills{
     display:flex; gap:5px; overflow-x:auto; scrollbar-width:none;
-    margin-top:4px; padding-bottom:0; -webkit-overflow-scrolling:touch;
+    flex:1 1 auto; min-width:0; padding-bottom:0; -webkit-overflow-scrolling:touch;
+    scroll-behavior:smooth;
   }
   .nav-pills::-webkit-scrollbar{display:none;}
   .nav-pills a{
@@ -68,6 +82,13 @@
     padding:3px 10px; border-radius:999px; white-space:nowrap;
   }
   .nav-pills a:active{background:var(--deep); color:#fff;}
+  @media (max-width:400px){
+    .nav-wrap{gap:3px;}
+    .nav-arrow{width:24px; height:24px;}
+    .nav-arrow svg{width:13px; height:13px;}
+    .nav-pills{gap:4px;}
+    .nav-pills a{padding:3px 9px;}
+  }
 
   /* ── 본문 컨테이너 ── */
   main{max-width:680px; margin:0 auto; padding:14px 14px 36px; display:grid; gap:14px;}
@@ -97,6 +118,26 @@
     .pager button{width:17px;height:17px;font-size:8.5px;}
   }
   @media print{ .pager{display:none} }
+
+  /* ── 페이지 번호 말풍선 (한 줄 타이틀) ── */
+  .pager-tip{
+    position:fixed; left:0; top:0; z-index:120; pointer-events:none;
+    display:block; padding:5px 10px; border-radius:7px;
+    background:rgba(24,24,28,.74); color:#fff;
+    font-size:12.5px; font-weight:700; line-height:1.35; letter-spacing:-.01em;
+    white-space:nowrap;
+    box-shadow:0 4px 14px rgba(0,0,0,.28);
+    opacity:0; transform:translateX(4px) scale(.96); transform-origin:right center;
+    transition:opacity .18s ease, transform .18s ease;
+    -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
+  }
+  .pager-tip.show{opacity:1; transform:translateX(0) scale(1);}
+  .pager-tip::after{
+    content:""; position:absolute; right:-5px; top:50%;
+    width:10px; height:10px; transform:translateY(-50%) rotate(45deg);
+    background:rgba(24,24,28,.74); border-radius:1.5px;
+  }
+  @media print{ .pager-tip{display:none} }
 
   /* ── 표지 카드 ── */
   .cover{
@@ -600,7 +641,9 @@
       </div>
       <a class="mode-link" href="cards/">카드 이미지 보기</a>
     </div>
-    <nav class="nav-pills" aria-label="주보 바로가기">
+    <div class="nav-wrap">
+      <button type="button" class="nav-arrow nav-prev" id="navPrev" aria-label="메뉴 왼쪽으로 이동"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <nav class="nav-pills" id="navPills" aria-label="주보 바로가기">
       <a href="#worship">예배 순서</a>
       <a href="#scores">악보</a>
       <a href="#scripture">말씀</a>
@@ -615,6 +658,8 @@
       <a href="#finance-week">재정</a>
       <a href="#channels">온라인</a>
     </nav>
+      <button type="button" class="nav-arrow nav-next" id="navNext" aria-label="메뉴 오른쪽으로 이동"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
   </div>
 </header>
 
@@ -1134,6 +1179,28 @@
     b.addEventListener("click", function(){ applySize(b.dataset.sz); });
   });
 
+  /* ── 상단 메뉴 좌우 이동 버튼 ── */
+  var navPills = document.getElementById("navPills");
+  var navPrev = document.getElementById("navPrev");
+  var navNext = document.getElementById("navNext");
+  function updateNavArrows(){
+    var max = navPills.scrollWidth - navPills.clientWidth;
+    var x = navPills.scrollLeft;
+    navPrev.disabled = x <= 1;
+    navNext.disabled = x >= max - 1;
+  }
+  function navScrollBy(dir){
+    var step = Math.max(180, Math.round(navPills.clientWidth * 0.6));
+    if (navPills.scrollBy) navPills.scrollBy({ left: dir * step, behavior: "smooth" });
+    else navPills.scrollLeft += dir * step;
+  }
+  navPrev.addEventListener("click", function(){ navScrollBy(-1); });
+  navNext.addEventListener("click", function(){ navScrollBy(1); });
+  navPills.addEventListener("scroll", updateNavArrows, { passive: true });
+  window.addEventListener("resize", updateNavArrows, { passive: true });
+  window.addEventListener("load", updateNavArrows);
+  updateNavArrows();
+
   var copyBtn = document.getElementById("copyAcc");
   var toast = document.getElementById("toast");
   var timer = null;
@@ -1164,17 +1231,74 @@
   var sections = Array.prototype.slice.call(document.querySelectorAll("main > section[data-page]"));
   var pager = document.getElementById("pager");
   var pageBtns = [];
+  var pageLabels = {
+    "cover": "표지", "worship": "예배 순서", "scores": "입례송·예배합니다", "hymn20": "찬송 20장",
+    "hymn256": "영광송 256장 2절", "hymn104": "찬송 104장", "scripture": "성경 본문", "sermon": "설교 요약",
+    "after-sermon": "설교 후 찬송", "bible": "매일성경", "news": "교회 소식", "christmas-gift": "성탄 선물 나눔",
+    "giving": "온라인 헌금", "thanks": "성탄 후원 감사", "camp-poster": "보라 캠프", "books": "추천 도서",
+    "meetings": "예배·모임 안내", "finance-week": "헌금·지출", "channels": "온라인 채널"
+  };
+  function pageLabel(sec, idx){
+    var label = pageLabels[sec.id];
+    if (!label) {
+      var h = sec.querySelector("h2, h1");
+      label = (h ? h.textContent : (sec.getAttribute("aria-label") || "")).replace(/\s+/g, " ").trim();
+      if (!label) label = (idx + 1) + "번 페이지";
+    }
+    return label;
+  }
+
+  /* 페이지 번호 말풍선 (한 줄 타이틀) */
+  var pagerTip = document.createElement("div");
+  pagerTip.className = "pager-tip";
+  pagerTip.setAttribute("aria-hidden", "true");
+  document.body.appendChild(pagerTip);
+  var tipTimer = null;
+  var tipHover = false;
+  function hidePagerTip(){
+    clearTimeout(tipTimer); tipTimer = null;
+    pagerTip.classList.remove("show");
+  }
+  function showPagerTip(btn, label, duration){
+    clearTimeout(tipTimer); tipTimer = null;
+    pagerTip.textContent = label;
+    pagerTip.classList.add("show");
+    var r = btn.getBoundingClientRect();
+    var tw = pagerTip.offsetWidth, th = pagerTip.offsetHeight;
+    var left = Math.round(r.left - tw - 12);
+    if (left < 6) left = 6;
+    var top = Math.round(r.top + r.height / 2 - th / 2);
+    if (top > window.innerHeight - th - 6) top = window.innerHeight - th - 6;
+    if (top < 6) top = 6;
+    pagerTip.style.left = left + "px";
+    pagerTip.style.top = top + "px";
+    if (duration) tipTimer = setTimeout(hidePagerTip, duration);
+  }
+  window.addEventListener("resize", hidePagerTip, { passive: true });
+
   sections.forEach(function(sec, idx){
     var b = document.createElement("button");
+    var label = pageLabel(sec, idx);
     b.type = "button";
     b.textContent = String(idx + 1);
-    b.setAttribute("aria-label", (idx + 1) + "번 섹션으로 이동");
+    b.setAttribute("aria-label", label + " · " + (idx + 1) + "번 섹션으로 이동");
     b.addEventListener("click", function(){
       var topbar = document.querySelector(".topbar");
       var offset = topbar ? topbar.offsetHeight + 10 : 120;
       var y = sec.getBoundingClientRect().top + window.pageYOffset - offset;
       window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+      showPagerTip(b, label, tipHover ? 0 : 1800);
     });
+    b.addEventListener("pointerenter", function(e){
+      if (e.pointerType === "mouse"){ tipHover = true; showPagerTip(b, label, 0); }
+    });
+    b.addEventListener("pointerleave", function(e){
+      if (e.pointerType === "mouse"){ tipHover = false; hidePagerTip(); }
+    });
+    b.addEventListener("focus", function(){
+      if (b.matches && b.matches(":focus-visible")) showPagerTip(b, label, 0);
+    });
+    b.addEventListener("blur", hidePagerTip);
     pager.appendChild(b);
     pageBtns.push(b);
   });
