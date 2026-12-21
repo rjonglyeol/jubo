@@ -867,6 +867,24 @@
   .x-step .x-ti{color:#1b4441;}
   .x-step .x-de{color:#2c4b47;}
 
+  /* ══════ 2026-12-21 추가: 입례송 「예배합니다」 악보(3쪽) — 메인 주보와 동일한 규격 + 아래에 나머지 찬송 자리 표시 ══════ */
+  /* 악보 아래 자리 표시가 이어져도 로고 워터마크는 메인 주보처럼 입례송 악보(body) 위에 오도록 body 기준으로 옮긴다.
+     (메인 규칙: .img-card.has-wmk::after{top:56%} — 카드 높이의 56%가 워터마크 중심 → body 기준 calc(56% - 46px), 46px=타이틀바 높이의 44%) */
+  #scores.has-wmk::after{display:none;}
+  #scores .score-body{position:relative; isolation:isolate;}
+  #scores .score-body::after{
+    content:""; position:absolute; left:50%; top:calc(56% - 46px);
+    width:min(240px, 58%); aspect-ratio:1 / 1;
+    transform:translate(-50%,-50%);
+    background:url("../assets/watermark_logo.png") center/contain no-repeat;
+    pointer-events:none; z-index:2;
+  }
+  .score-pending{
+    margin:0 10px 20px; padding:0; border:1.5px dashed #cfe0da; border-radius:12px;
+    background:linear-gradient(135deg,#f9fdfb 0%, #f1f9f6 100%);
+  }
+  .score-pending .ph-empty{padding:20px 14px 18px;}
+
 </style>
 </head>
 
@@ -943,9 +961,9 @@
       <p class="sub sub-row"><span>인도 · 라종렬 목사</span><span class="sub-time">12월 25일(금) 오전 11시</span></p>
     </div>
     <ul class="ws-list">
+      <li><span class="ws-k">입례송</span><span class="ws-v"><a href="#scores" class="ws-link" title="입례송 「예배합니다」 악보 보기">예배합니다</a> <span class="ws-who">(다함께)</span></span></li>
       <li><span class="ws-k">예배의 부름</span><span class="ws-v">이사야 9:6, 요한복음 1:14 <span class="ws-who">(인도자)</span></span></li>
       <li><span class="ws-k">예배 기원</span><span class="ws-v">성탄절 예배 기원 <span class="ws-who">(인도자)</span></span></li>
-      <li><span class="ws-k">입례송</span><span class="ws-v"><a href="#scores" class="ws-link" title="찬송 악보 자리 보기">찬송 확정 후 반영</a> <span class="ws-who">(다함께)</span></span></li>
       <li><span class="ws-k">찬송</span><span class="ws-v"><span class="ph">[12/24 찬송 확정 후 반영 예정]</span> <span class="ws-who">(다함께)</span></span></li>
       <li><span class="ws-k">신앙고백</span><span class="ws-v">사도신경 <span class="ws-who">(다함께)</span></span></li>
       <li><span class="ws-k">영광의 찬송</span><span class="ws-v"><span class="ph">[12/24 찬송 확정 후 반영 예정]</span> <span class="ws-who">(다함께)</span></span></li>
@@ -970,18 +988,24 @@
     <div class="team-note">기도·반주 등 담당은 확정되는 대로 반영합니다.</div>
   </section>
 
-  <!-- 3. 찬송 악보 자리 (12/24 찬송 확정 후 반영) -->
+  <!-- 3. 입례송 악보 (날것 악보 + 교회 로고 워터마크 has-wmk · 메인 주보와 동일) + 나머지 찬송 자리 -->
   <section class="img-card score-wide score-raw has-wmk" id="scores" data-page="3">
     <div class="img-cap">
-      <div class="card-ey">HYMNS · 성탄감사예배 찬송</div>
-      <h2>찬송 악보</h2>
-      <p>2026년 12월 24일 찬송 확정 후 반영 예정</p>
+      <div class="card-ey">OPENING HYMN</div>
+      <h2>입례송 · 예배합니다</h2>
+      <p>우리 교회에서 지은 노래 · 작사·작곡 김세화 집사</p>
     </div>
-    <div class="score-body">
+    <div class="score-body"><img class="score-sheet" src="../assets/scores/score_advent_raw.png" alt="입례송 예배합니다 악보">
+      <div class="score-med">
+        <div class="score-key">C Key · 작사·작곡 김세화 집사</div>
+        <p>주님 앞에 나아가며 예배의 마음을 모읍니다.</p>
+      </div>
+    </div>
+    <div class="score-pending">
       <div class="ph-empty">
         <span class="ph-k">[12/24 찬송 확정 후 반영 예정]</span>
-        <div class="ph-ti">성탄감사예배 찬송 자리</div>
-        <p>입례송 · 찬송 · 영광의 찬송 · 설교 후 찬송이 확정되면, 이 자리에 「2027년도 예배와 설교 핸드북」 성탄절 예배 순서에 맞추어 악보와 해설을 넣습니다.</p>
+        <div class="ph-ti">찬송 · 영광의 찬송 · 설교 후 찬송 자리</div>
+        <p>성탄감사예배의 나머지 찬송이 확정되면, 「2027년도 예배와 설교 핸드북」 성탄절 예배 순서에 맞추어 이 자리에 악보와 해설을 이어서 넣습니다.</p>
       </div>
     </div>
   </section>
@@ -1356,7 +1380,7 @@
   var pager = document.getElementById("pager");
   var pageBtns = [];
   var pageLabels = {
-    "cover": "표지", "worship": "성탄감사예배 순서", "scores": "찬송 악보 (12/24 반영 예정)",
+    "cover": "표지", "worship": "성탄감사예배 순서", "scores": "입례송·예배합니다",
     "scripture": "성경 본문 · 이사야 61장", "sermon": "설교 요약 · 은혜의 해가 시작되었다",
     "bible": "성탄절 매일성경", "news": "교회 소식",
     "giving": "온라인 헌금", "camp-poster": "보라 캠프", "books": "추천 도서",
