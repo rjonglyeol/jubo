@@ -868,21 +868,23 @@
   .x-step .x-de{color:#2c4b47;}
 
   /* ══════ 2026-12-21 추가: 입례송 「예배합니다」 악보(3쪽) — 메인 주보와 동일한 규격 + 아래에 나머지 찬송 자리 표시 ══════ */
-  /* 2026-12-21 [79080] 악보 좌우 여백 축소 — 악보 폭 기준: 카드 안쪽 좌우 5px까지 채운다.
-     · 기준: .score-wide/.score-body 좌우 패딩 5px + 악보 이미지 width 100% (설명 상자·자리 표시도 같은 좌우 5px 선에 맞춤).
+  /* 2026-12-21 [79153] 악보 좌우 여백 — 5px에서 좌우 20px로 넓혀 악보가 너무 크게 보이지 않고 안정감 있게 둔다.
+     · 기준: .score-wide/.score-body 좌우 패딩 20px + 악보 이미지 width 100% (설명 상자·자리 표시도 같은 20px 선에 맞춤).
        앞으로 12/24에 들어올 찬송 악보(원본 그림에 좌우 여백이 거의 없음)도 이 기준을 그대로 따른다.
+     · 모바일(≤740px)은 카드가 화면 좌우 끝까지 닿아 우측 고정 페이지 번호(.pager, 폭 약 23px·right 6px)가 악보 위에 겹치므로
+       같은 카드 안쪽 기준 좌우 30px로 넓힌다(pager가 우측 여백 안에 들어와 글자·세로줄과 겹치지 않음).
      · 입례송 「예배합니다」는 2026-12-21 목사님 지시로 고해상도(300dpi급)로 새로 조판했다:
        assets/scores/score_advent_1225.png (2058×2563, 4단, 여백 없이 꽉 찬 판면·가사 굵은 명조·음정·리듬은 원본 그대로).
        원본 그림 안의 좌우 흰 여백을 잘라내던 score-trim(122.179% 확대)은 더 이상 쓰지 않고,
-       그림 자체가 좌우 5px 선을 꽉 채우므로 width:100% 그대로 둔다. */
-  .img-card.score-wide .score-body{padding:12px 5px 10px; background:#fff;}
-  .img-card.score-raw .score-body{padding:26px 5px 18px; background:#fff; overflow:hidden;}
+       그림 자체가 좌우 패딩 선을 꽉 채우므로 width:100% 그대로 둔다. */
+  .img-card.score-wide .score-body{padding:12px 20px 10px; background:#fff;}
+  .img-card.score-raw .score-body{padding:26px 20px 18px; background:#fff; overflow:hidden;}
   .img-card.score-raw .score-med{margin:16px 0 0;}
 
   /* 악보 아래 자리 표시가 이어져도 로고 워터마크는 메인 주보처럼 입례송 악보(body) 위에 오도록 body 기준으로 옮긴다.
      (메인 규칙: .img-card.has-wmk::after{top:56%} — 카드 높이의 56%가 워터마크 중심 → body 기준 calc(56% - 46px), 46px=타이틀바 높이의 44%) */
   #scores.has-wmk::after{display:none;}
-  #scores .score-body{padding:26px 5px 18px; position:relative; isolation:isolate;}
+  #scores .score-body{padding:26px 20px 18px; position:relative; isolation:isolate;}
   #scores .score-body::after{
     content:""; position:absolute; left:50%; top:calc(56% - 46px);
     width:min(240px, 58%); aspect-ratio:1 / 1;
@@ -891,10 +893,16 @@
     pointer-events:none; z-index:2;
   }
   .score-pending{
-    margin:0 5px 20px; padding:0; border:1.5px dashed #cfe0da; border-radius:12px;
+    margin:0 20px 20px; padding:0; border:1.5px dashed #cfe0da; border-radius:12px;
     background:linear-gradient(135deg,#f9fdfb 0%, #f1f9f6 100%);
   }
   .score-pending .ph-empty{padding:20px 14px 18px;}
+  /* 모바일(≤740px): 카드가 화면 끝까지 닿아 우측 pager가 카드 안쪽 약 27px를 덮는다 → 좌우 30px 여백으로 pager 비겹침(설명 상자·자리 표시도 같은 선). */
+  @media (max-width:740px){
+    #scores .score-body{padding:26px 30px 18px;}
+    #scores .score-med{margin:16px 0 0;}
+    .score-pending{margin:0 30px 20px;}
+  }
 
 </style>
 </head>
