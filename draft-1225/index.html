@@ -868,10 +868,22 @@
   .x-step .x-de{color:#2c4b47;}
 
   /* ══════ 2026-12-21 추가: 입례송 「예배합니다」 악보(3쪽) — 메인 주보와 동일한 규격 + 아래에 나머지 찬송 자리 표시 ══════ */
+  /* 2026-12-21 [79080] 악보 좌우 여백 축소 — 악보 폭 기준: 카드 안쪽 좌우 5px까지 채운다.
+     · 기준: .score-wide/.score-body 좌우 패딩 5px + 악보 이미지 width 100% (설명 상자·자리 표시도 같은 좌우 5px 선에 맞춤).
+       앞으로 12/24에 들어올 찬송 악보(원본 그림에 좌우 여백이 거의 없음)도 이 기준을 그대로 따른다.
+     · 입례송 원본(score_advent_raw.png 1256×601)은 그림 안에 좌우 흰 여백이 각 114px(9.1%) 있어
+       그대로 두면 악보 표기가 카드 안쪽 5px이 아니라 40px 지점에서 시작한다.
+       class="score-trim" 을 단 이미지는 내용 영역(1028×601 = 1256-114-114)이 카드 안쪽 폭을 꽉 채우도록
+       가로 1256/1028 = 122.179% 로 키우고 왼쪽으로 114/1028 = 11.0895% 당겨 좌우 흰 여백만 잘라낸다(세로는 그대로). */
+  .img-card.score-wide .score-body{padding:12px 5px 10px; background:#fff;}
+  .img-card.score-raw .score-body{padding:36px 5px 22px; background:#fff; overflow:hidden;}
+  .img-card.score-raw .score-body img.score-sheet.score-trim{width:122.179%; max-width:none; margin-left:-11.0895%;}
+  .img-card.score-raw .score-med{margin:16px 0 0;}
+
   /* 악보 아래 자리 표시가 이어져도 로고 워터마크는 메인 주보처럼 입례송 악보(body) 위에 오도록 body 기준으로 옮긴다.
      (메인 규칙: .img-card.has-wmk::after{top:56%} — 카드 높이의 56%가 워터마크 중심 → body 기준 calc(56% - 46px), 46px=타이틀바 높이의 44%) */
   #scores.has-wmk::after{display:none;}
-  #scores .score-body{position:relative; isolation:isolate;}
+  #scores .score-body{padding:36px 5px 22px; position:relative; isolation:isolate;}
   #scores .score-body::after{
     content:""; position:absolute; left:50%; top:calc(56% - 46px);
     width:min(240px, 58%); aspect-ratio:1 / 1;
@@ -880,7 +892,7 @@
     pointer-events:none; z-index:2;
   }
   .score-pending{
-    margin:0 10px 20px; padding:0; border:1.5px dashed #cfe0da; border-radius:12px;
+    margin:0 5px 20px; padding:0; border:1.5px dashed #cfe0da; border-radius:12px;
     background:linear-gradient(135deg,#f9fdfb 0%, #f1f9f6 100%);
   }
   .score-pending .ph-empty{padding:20px 14px 18px;}
@@ -995,7 +1007,7 @@
       <h2>입례송 · 예배합니다</h2>
       <p>우리 교회에서 지은 노래 · 작사·작곡 김세화 집사</p>
     </div>
-    <div class="score-body"><img class="score-sheet" src="../assets/scores/score_advent_raw.png" alt="입례송 예배합니다 악보">
+    <div class="score-body"><img class="score-sheet score-trim" src="../assets/scores/score_advent_raw.png" alt="입례송 예배합니다 악보">
       <div class="score-med">
         <div class="score-key">C Key · 작사·작곡 김세화 집사</div>
         <p>주님 앞에 나아가며 예배의 마음을 모읍니다.</p>
