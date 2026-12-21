@@ -633,65 +633,65 @@
     mask-image:linear-gradient(to bottom, transparent 0%, #000 30%, #000 100%);
   }
 
-  /* ══════ 2026-12-25 성탄감사예배 특별 주보 시안 추가분 (성탄절 예전색 흰색 · 연한 파스텔 틸/세이지 + 샴페인 골드) ══════ */
+  /* ══════ 2026-12-25 성탄감사예배 특별 주보 시안 추가분 (표지·타이틀 바: 올려주신 원본 사진의 딥 에메랄드/딥 틸 + 샴페인 골드 · 페이지 배경/카드: 연한 파스텔 화이트·민트) ══════ */
   .cover.cover-christmas{
     background:
-      radial-gradient(210px 140px at 12% 6%, rgba(255,255,255,.96), transparent 72%),
-      radial-gradient(240px 150px at 88% 4%, rgba(233,246,240,.95), transparent 72%),
-      radial-gradient(300px 200px at 50% 100%, rgba(250,240,208,.55), transparent 74%),
-      linear-gradient(170deg, #fffefb 0%, #f5fbf8 46%, #e9f5f0 100%);
-    color:#1f4340;
-    border:1px solid rgba(205,178,112,.62);
-    box-shadow:0 14px 34px rgba(31,74,71,.12);
+      radial-gradient(300px 200px at 12% 48%, rgba(66,128,120,.20), transparent 72%),
+      radial-gradient(240px 160px at 88% 42%, rgba(44,108,102,.16), transparent 72%),
+      radial-gradient(360px 240px at 50% 104%, rgba(24,84,82,.34), transparent 76%),
+      linear-gradient(178deg, #113235 0%, #123538 26%, #113a3d 42%, #0f3336 64%, #0b2a2d 84%, #092326 100%);
+    color:#f4f8f6;
+    border:1px solid rgba(242,214,138,.58);
+    box-shadow:0 14px 34px rgba(9,34,37,.34);
   }
-  /* 성탄 카드 아트 — 상단 일러스트가 아래 연한 배경으로 자연스럽게 번지게 */
+  /* 표지 아트 — 목사님이 올려주신 원본 사진 그대로(상단 전나무 가지·골드 오너먼트·빛망울 잘림 없이), 아래는 딥 틸 배경으로 자연스럽게 페더링 */
   .cover.cover-christmas .cover-art{margin:-26px -20px 0; position:relative; overflow:hidden;}
   .cover.cover-christmas .cover-art img{
-    display:block; width:100%; height:auto; max-height:274px; object-fit:cover; object-position:center top;
-    -webkit-mask-image:linear-gradient(to bottom, #000 0%, #000 72%, rgba(0,0,0,.55) 86%, transparent 100%);
-    mask-image:linear-gradient(to bottom, #000 0%, #000 72%, rgba(0,0,0,.55) 86%, transparent 100%);
+    display:block; width:100%; height:auto; max-height:330px; object-fit:cover; object-position:center top;
+    -webkit-mask-image:linear-gradient(to bottom, #000 0%, #000 88%, rgba(0,0,0,.6) 96%, transparent 100%);
+    mask-image:linear-gradient(to bottom, #000 0%, #000 88%, rgba(0,0,0,.6) 96%, transparent 100%);
   }
   .cover.cover-christmas .cover-art::after{
     content:""; position:absolute; inset:0; pointer-events:none;
-    background:linear-gradient(to bottom, rgba(247,252,250,0) 58%, rgba(247,252,250,.42) 80%, rgba(247,252,250,.86) 95%, rgba(247,252,250,.98) 100%);
+    background:linear-gradient(to bottom, rgba(17,50,53,0) 68%, rgba(17,50,53,.14) 84%, rgba(17,50,53,.40) 94%, rgba(17,50,53,.66) 100%);
   }
-  /* 인쇄된 성탄 카드처럼 안쪽 금색 해어라인 둘레 */
+  /* 인쇄된 성탄 카드처럼 안쪽 샴페인 골드 해어라인 둘레 */
   .cover.cover-christmas::before{
     content:""; position:absolute; inset:7px; border-radius:14px;
-    border:1px solid rgba(198,168,104,.48); pointer-events:none; z-index:3;
+    border:1px solid rgba(242,214,138,.42); pointer-events:none; z-index:3;
   }
   .cover.cover-christmas .welcome-wrap{margin:0 auto 10px;}
   .cover .cover-orn{
-    font-size:1.45em; letter-spacing:.42em; color:#b89545; line-height:1;
-    margin:2px 0 4px; text-shadow:0 2px 10px rgba(200,166,85,.35);
+    font-size:1.45em; letter-spacing:.42em; color:#f2d68a; line-height:1;
+    margin:2px 0 4px; text-shadow:0 1px 10px rgba(0,0,0,.35);
   }
   .cover.cover-christmas .cover-orn{font-size:1.05em; margin:1px 0 7px;}
-  .cover .welcome-line{background:linear-gradient(90deg, transparent, rgba(186,150,74,.85));}
-  .cover .welcome-line.right{background:linear-gradient(90deg, rgba(186,150,74,.85), transparent);}
+  .cover .welcome-line{background:linear-gradient(90deg, transparent, rgba(242,214,138,.88));}
+  .cover .welcome-line.right{background:linear-gradient(90deg, rgba(242,214,138,.88), transparent);}
   .cover .welcome{
-    background:linear-gradient(180deg,#204f4a 0%, #2d6a61 55%, #4a8d81 100%);
+    background:linear-gradient(180deg,#fffdf5 0%, #f7e2a6 55%, #e2bd6c 100%);
     -webkit-background-clip:text; -webkit-text-fill-color:transparent;
-    filter:drop-shadow(0 2px 10px rgba(255,255,255,.85));
+    filter:drop-shadow(0 2px 10px rgba(0,0,0,.35));
   }
-  .cover .slogan{color:#4d766f;}
-  .cover h1{text-shadow:0 2px 18px rgba(255,255,255,.9); color:#163f3c;}
+  .cover .slogan{color:#f3e7c2;}
+  .cover h1{text-shadow:0 2px 16px rgba(0,0,0,.38); color:#ffffff;}
   .cover .cover-tag{
     display:inline-block; margin:12px auto 0; padding:4px 14px; border-radius:999px;
-    font-size:.8em; font-weight:800; letter-spacing:.06em; color:#1d403c;
+    font-size:.8em; font-weight:800; letter-spacing:.06em; color:#0f3235;
     background:linear-gradient(135deg,#f8ebc2 0%,#e7cf90 100%);
-    box-shadow:0 3px 10px rgba(200,166,85,.28);
+    box-shadow:0 3px 10px rgba(0,0,0,.28);
   }
   .cover .season{
-    color:#2a5650; border:1px solid rgba(140,188,178,.72);
-    background:rgba(255,255,255,.72);
+    color:#f6f3e6; border:1px solid rgba(255,255,255,.38);
+    background:rgba(255,255,255,.09);
   }
-  .cover .ref{color:#8f6c24;}
-  .cover .cta{color:#335652;}
-  .cover .cta b{display:block; margin-top:3px; color:#1b4a45; font-weight:800;}
-  .cover .cta .cta-flow{display:block; margin-top:7px; font-size:.9em; color:#87681f; font-weight:700;}
-  .cover .btn-gold{background:linear-gradient(135deg,#ecd58f 0%,#d5b45f 100%); color:#173b37; box-shadow:0 4px 12px rgba(190,158,84,.32);}
-  .cover .btn-line{background:rgba(255,255,255,.78); color:#1f4a47; border:1px solid rgba(140,188,178,.72);}
-  .cover .foot img.cover-banner{box-shadow:0 4px 12px rgba(31,74,71,.16);}
+  .cover .ref{color:#f2d68a;}
+  .cover .cta{color:rgba(255,255,255,.92);}
+  .cover .cta b{display:block; margin-top:3px; color:#ffffff; font-weight:800;}
+  .cover .cta .cta-flow{display:block; margin-top:7px; font-size:.9em; color:#f2d68a; font-weight:700;}
+  .cover .btn-gold{background:linear-gradient(135deg,#f4e0a4 0%,#dcbf74 100%); color:#0f3235; box-shadow:0 4px 14px rgba(0,0,0,.30);}
+  .cover .btn-line{background:rgba(255,255,255,.10); color:#ffffff; border:1px solid rgba(242,214,138,.62);}
+  .cover .foot img.cover-banner{box-shadow:0 4px 14px rgba(0,0,0,.36); border:1px solid rgba(242,214,138,.30);}
 
   /* 찬송 확정 전 자리 표시 */
   .ph{
@@ -732,43 +732,73 @@
   }
   .x-step .x-ti{font-weight:800; font-size:1.04em; color:#5c1a1f; margin:0 0 2px;}
   .x-step .x-de{font-size:.92em; color:#3c2410; line-height:1.58;}
+  .x-ti .x-who{
+    display:inline-block; margin-left:5px; padding:1px 9px; border-radius:999px;
+    font-size:.76em; font-weight:800; letter-spacing:.01em; vertical-align:.14em; white-space:nowrap;
+    color:#123c3f; background:linear-gradient(135deg,#f6e9c2 0%,#e7d091 100%); border:1px solid rgba(201,168,94,.55);
+  }
   #scripture .vn{min-width:2.5em;}
 
   /* ══════ 성탄절 예전색(흰색) 전체 테마 — 대림절 보라 제거 · 연한 파스텔 틸/세이지 + 샴페인 골드 ══════ */
   :root{
-    --deep:#1f4a47; --deep2:#163a38; --mid:#3f7f77; --gold:#c2a05a; --gold-soft:#faf4e2;
+    --deep:#17423f; --deep2:#0f3133; --mid:#2d6a66; --gold:#c9a85e; --gold-soft:#faf4e2;
     --paper:#f3faf7; --card:#ffffff; --ink:#22322f; --muted:#5d746f; --line:#dcebe5;
   }
   body{background:linear-gradient(180deg,#fbfefc 0%, #f2f9f6 46%, #edf7f3 100%);}
   .topbar{background:rgba(250,253,251,.94); border-bottom:1px solid var(--line);}
   .nav-arrow{box-shadow:0 1px 3px rgba(31,74,71,.10);}
-  .pager button{background:rgba(255,255,255,.55); color:rgba(31,74,71,.72); border:1px solid rgba(150,196,186,.55);}
-  .pager button.on{background:rgba(58,112,104,.86); color:#fff; border-color:rgba(200,166,85,.85); box-shadow:0 0 0 1px rgba(200,166,85,.32);}
+  .pager button{background:rgba(255,255,255,.78); color:rgba(18,60,63,.74); border:1px solid rgba(150,196,186,.55);}
+  .pager button.on{background:linear-gradient(135deg,#123c3f 0%,#286362 100%); color:#f8edc9; border-color:rgba(217,189,124,.92); box-shadow:0 0 0 1px rgba(217,189,124,.34);}
   .card{box-shadow:0 4px 14px rgba(31,74,71,.06);}
   .img-card{box-shadow:0 4px 14px rgba(31,74,71,.07);}
-  /* 타이틀 바 — 아주 연한 파스텔 민트/화이트·아이보리 그라데이션 + 샴페인 골드 선 */
+  /* 타이틀 바 — 올려주신 사진에서 뽑은 딥 에메랄드/딥 틸 그라데이션 + 흰 제목 · 연한 민트/샴페인 골드 부제 · 샴페인 골드 하단선 */
   .card-head, .img-card .img-cap{
-    background:linear-gradient(135deg, #f9fdfb 0%, #eaf6f2 58%, #fbf5e6 100%);
-    border-bottom:2px solid #dcc58a;
+    background:
+      radial-gradient(240px 120px at 90% -12%, rgba(242,214,138,.16), transparent 70%),
+      linear-gradient(135deg, #123c3f 0%, #1d5254 58%, #286362 100%);
+    border-bottom:2px solid #d9bd7c;
   }
-  .card-ey{color:#8a6e2c;}
-  .card-head h2, .img-card .img-cap h2{color:#1b4441;}
-  .card-head .sub, .img-card .img-cap p{color:#587a74;}
-  .card-head .sub-time{color:#8f6d25;}
-  .img-card.score-raw .img-cap{border-bottom:2px solid #dcc58a;}
-  .ws-link{color:#1e5f58; text-decoration-color:#9bcbc2; -webkit-tap-highlight-color:rgba(31,95,88,.12);}
-  .ws-link:hover, .ws-link:active{color:#143f3b; text-decoration-color:#143f3b;}
-  .ws-link::after{color:#3c8a80;}
+  .card-ey{color:#f2d68a;}
+  .card-head h2, .img-card .img-cap h2{color:#ffffff;}
+  .card-head .sub, .img-card .img-cap p{color:#cfe6df;}
+  .card-head .sub-time{color:#f2d68a;}
+  .img-card.score-raw .img-cap{border-bottom:2px solid #d9bd7c;}
+  .ws-link{color:#14514c; text-decoration-color:#8ec3b8; -webkit-tap-highlight-color:rgba(20,81,76,.12);}
+  .ws-link:hover, .ws-link:active{color:#0f3c39; text-decoration-color:#0f3c39;}
+  .ws-link::after{color:#2a766e;}
   .ws-list li.ws-hl{
     background:linear-gradient(135deg,#f7fdfb 0%, #e9f6f2 55%, #dff1ec 100%);
-    border:1px solid #cfe7e0; border-left:5px solid #5f9e94;
-    box-shadow:0 3px 10px rgba(31,74,71,.08);
+    border:1px solid #cfe7e0; border-left:5px solid #1d5254;
+    box-shadow:0 3px 10px rgba(18,60,63,.10);
   }
-  .ws-list li.ws-hl .ws-k{color:#1b514b;}
+  .ws-list li.ws-hl .ws-k{color:#143f3d;}
   .ws-list li.ws-hl .ws-v{color:var(--deep);}
-  .ws-list li.ws-hl .ws-who{color:#547a74;}
+  .ws-list li.ws-hl .ws-who{color:#4f7772;}
   .close-box{background:#eff8f5; border:1px solid #d5e9e3;}
-  .sec-tag{color:#8a6c2c;}
+  /* 예배 및 모임 안내 — 요일·구분 타이틀을 황토색 글자 대신 연한 파스텔 바로 */
+  #meetings .sec-tag{
+    display:flex; align-items:center; gap:8px;
+    margin:16px 0 8px; padding:6px 12px 6px 11px; border-radius:10px;
+    font-size:.82em; font-weight:800; letter-spacing:.05em;
+    color:#134b46; background:linear-gradient(135deg,#e9f6f2 0%,#d6eee8 100%);
+    border:1px solid #bae0d6; border-left:4px solid #3d8079;
+  }
+  #meetings .sec-tag.st-christmas{
+    background:linear-gradient(135deg,#fbf6e9 0%,#f5e9cf 100%);
+    border-color:#e6d5ad; border-left-color:#c9a85e;
+  }
+  #meetings .sec-tag.st-sunday{
+    background:linear-gradient(135deg,#e9f6f2 0%,#d6eee8 100%);
+    border-color:#bae0d6; border-left-color:#3d8079;
+  }
+  #meetings .sec-tag.st-wednesday{
+    background:linear-gradient(135deg,#eef8f1 0%,#ddf1e5 100%);
+    border-color:#c2e2cc; border-left-color:#5a9e86;
+  }
+  #meetings .sec-tag.st-weekly{
+    background:linear-gradient(135deg,#eaf5f6 0%,#d9eef0 100%);
+    border-color:#bfe0e4; border-left-color:#4a8f96;
+  }
   .news-list li{background:#eef8f5; border-left-color:#94c8bd;}
   .news-list li:nth-child(4n+2){background:#fdf7ea; border-left-color:#dfc17c;}
   .news-list li:nth-child(4n+3){background:#f0f8f1; border-left-color:#9ac7a8;}
@@ -805,15 +835,15 @@
   .news-fin .nf-pill{color:#1b423e; background:linear-gradient(135deg,#e8d391 0%, #cdb063 100%);}
   .news-fin .nf-more a{color:#1e5f58;}
   .give-card{background:linear-gradient(135deg,#fbfaf2 0%, #eef8f4 100%);}
-  .fin-btn{background:linear-gradient(135deg,#245450 0%, #3c7d75 100%); box-shadow:0 6px 16px rgba(31,74,71,.20);}
-  .ch-home{background:linear-gradient(135deg,#1d4a47,#35756d);}
+  .fin-btn{background:linear-gradient(135deg,#123c3f 0%, #286362 100%); box-shadow:0 6px 16px rgba(18,60,63,.22);}
+  .ch-home{background:linear-gradient(135deg,#123c3f,#286362);}
   .thanks-box{background:linear-gradient(160deg,#fbfaf2 0%, #f0f9f5 60%, #e6f4ef 100%);}
   .img-card.score-raw .score-med{border-top:1px solid var(--line); border-right:1px solid var(--line); border-bottom:1px solid var(--line);}
   .img-card.score-raw .score-key{color:#3f7a72;}
   .img-card.score-raw .score-med p{color:#2f4340;}
   .gift-list li{background:#eef8f5; border-left-color:#94c8bd;}
-  .g-no{background:linear-gradient(135deg,#2e6e66,#5f9e94); color:#f7e8bd;}
-  .g-bye{background:linear-gradient(135deg,#1f4a47 0%, #3c7d75 100%); box-shadow:0 6px 16px rgba(31,74,71,.18);}
+  .g-no{background:linear-gradient(135deg,#1d5254,#3d8079); color:#f7e8bd;}
+  .g-bye{background:linear-gradient(135deg,#123c3f 0%, #286362 100%); box-shadow:0 6px 16px rgba(18,60,63,.20);}
   /* 특별 안내 박스 — 파스텔 틸·골드 */
   .special-box.star{
     border:2px solid #d3ba80; border-left:6px solid #5f9e94;
@@ -833,7 +863,7 @@
     background:linear-gradient(135deg,#fbfefc 0%, #eef8f4 100%);
     border:1.5px solid #d3ba80; border-left:5px solid #5f9e94;
   }
-  .x-no{background:linear-gradient(135deg,#2e6e66 0%,#4f948a 100%); color:#fff; box-shadow:0 3px 8px rgba(31,95,88,.25);}
+  .x-no{background:linear-gradient(135deg,#1d5254 0%,#357872 100%); color:#fff; box-shadow:0 3px 8px rgba(18,60,63,.25);}
   .x-step .x-ti{color:#1b4441;}
   .x-step .x-de{color:#2c4b47;}
 
@@ -866,9 +896,7 @@
       <a href="#sermon">설교요약</a>
       <a href="#bible">매일성경</a>
       <a href="#news">교회 소식</a>
-      <a href="#christmas-gift">선물 나눔</a>
       <a href="#giving">헌금</a>
-      <a href="#thanks">후원 감사</a>
       <a href="#books">책·모임</a>
       <a href="#finance-week">재정</a>
       <a href="#channels">온라인</a>
@@ -882,7 +910,7 @@
   <!-- 1. 표지 -->
   <section class="cover cover-christmas" id="cover" data-page="1" aria-label="표지">
     <div class="cover-art">
-      <img src="../assets/cover_christmas_card.png" alt="베들레헴의 별과 구유, 상록가지와 금빛 장식과 빛망울이 어우러진 연한 파스텔 성탄 카드 일러스트">
+      <img src="../assets/cover_christmas_card.jpg" alt="상록 전나무 가지와 금빛 오너먼트, 부드러운 빛망울이 어우러진 딥 틸 성탄 배경 사진">
     </div>
     <div class="cover-orn" aria-hidden="true">✦　✧　✦</div>
     <div class="welcome-wrap" aria-label="환영 인사">
@@ -934,12 +962,11 @@
 
     <div class="x-divider">예배 마침 후 · 성탄 축제</div>
     <ol class="x-steps">
-      <li class="x-step"><span class="x-no">1</span><div><div class="x-ti">특별공연</div><div class="x-de">가족·부서·개인별로 준비한 특별찬양과 공연을 함께 즐깁니다.</div></div></li>
-      <li class="x-step"><span class="x-no">2</span><div><div class="x-ti">온가족 선물교환</div><div class="x-de">정성껏 준비해 오신 선물을 사랑과 웃음으로 나눕니다.</div></div></li>
+      <li class="x-step"><span class="x-no">1</span><div><div class="x-ti">특별공연 <span class="x-who">청소년부</span></div><div class="x-de">청소년부가 준비한 특별찬양과 공연을 함께 즐깁니다.</div></div></li>
+      <li class="x-step"><span class="x-no">2</span><div><div class="x-ti">온가족 선물교환 <span class="x-who">진행 · 김병욱 집사</span></div><div class="x-de">정성껏 준비해 오신 선물을 사랑과 웃음으로 나눕니다.</div></div></li>
       <li class="x-step"><span class="x-no">3</span><div><div class="x-ti">밥상공동체</div><div class="x-de">가정마다 한 가지씩 준비한 음식을 한 상에 모아, 한 가족처럼 나누는 성탄 감사 식사입니다.</div></div></li>
     </ol>
 
-    <div class="duty-box"><b>성탄절 성서정과</b> · 2027 예배와 설교 핸드북<br>시편 98편 · 이사야 52:7–10 · 히브리서 1:1–4(5–12) · 요한복음 1:1–14</div>
     <div class="team-note">기도·반주 등 담당은 확정되는 대로 반영합니다.</div>
   </section>
 
@@ -1049,11 +1076,9 @@
       <li><span class="news-k">하반기 필독서</span>《묵상을 다시 생각하다》, 《묵상의 여정》 함께 읽어요.</li>
       <li><span class="news-k">찬양의 골방</span>매주 화요일 저녁 9–10시, 예배당에서 진행합니다.</li>
       <li><span class="news-k">감사</span>오늘 성탄 밥상공동체를 위해 정성껏 음식을 준비해 주신 모든 가정에 감사드립니다.</li>
-      <li><span class="news-k">성탄 특별 후원 감사</span>성탄 특별 후원에 함께해 주신 모든 분께 깊이 감사드립니다. 여러분의 사랑은 12월 21일(월) 파키스탄 성탄절 행사에서 기쁨으로 나누어졌습니다.</li>
       <li><span class="news-k">청소년·청년 캠프</span>2027년 1월 25일(월)–28일(목) 옥천 나실인 수양관에서 「보라, 새것이 되었도다!」 캠프가 열립니다. 아래 포스터와 상세 안내를 참고해 주세요.</li>
       <li><span class="news-k">수요 묵상나눔</span>수요오전묵상나눔은 당분간 방학합니다. 수요저녁묵상나눔은 매주 수요일 저녁 7:30에 정상 진행합니다.</li>
       <li><span class="news-k">다음 주일</span>12월 27일은 성탄절 후 첫 번째 주일(나눔과감사로드리는온가족예배)입니다. 인도: 하늘소리찬양단 · 기도: 최영희 집사 · 성경봉독: 정다애 어린이.</li>
-      <li><span class="news-k">성탄절 성서정과</span>시편 98편 · 이사야 52:7–10 · 히브리서 1:1–4(5–12) · 요한복음 1:1–14 (2027 예배와 설교 핸드북)</li>
     </ul>
 
     <div class="special-box star">
@@ -1061,8 +1086,8 @@
       <div class="sp-ti">성탄감사예배 · 밥상공동체예배</div>
       <div class="sp-when">12월 25일(금) 오전 11시 · 광양사랑의교회</div>
       <div class="sp-de">예배 → 특별공연 → 온가족 선물교환 → 밥상공동체 순으로 함께 드립니다.<br>
-      · <b>특별공연</b> 가족·부서·개인별 특별찬양 순서를 함께 준비해 주세요.<br>
-      · <b>선물교환</b> 온가족이 함께 나눌 작은 선물을 정성껏 준비해 주세요.<br>
+      · <b>특별공연</b> 청소년부가 준비한 특별찬양과 공연을 함께 즐깁니다.<br>
+      · <b>선물교환</b> 진행 · 김병욱 집사 · 온가족이 함께 나눌 작은 선물을 정성껏 준비해 주세요.<br>
       · <b>밥상공동체</b> 식사를 위해 가정마다 음식을 한 가지씩 준비해 오시기 바랍니다.</div>
     </div>
 
@@ -1090,35 +1115,8 @@
     </div>
   </section>
 
-  <!-- 8. 성탄절 선물 나눔 안내 -->
-  <section class="card" id="christmas-gift" data-page="8">
-    <div class="card-head">
-      <div class="card-ey">CHRISTMAS GIFT EXCHANGE</div>
-      <h2>2026 성탄절 선물 나눔 안내</h2>
-      <p class="sub">12월 25일(금) 성탄감사예배 · 온가족 선물교환</p>
-    </div>
-
-    <p class="g-hello">성도님들, 어느덧 기다리던 성탄절이 다가왔습니다!</p>
-    <p class="g-intro">올해도 기쁨을 두 배로 나눌 수 있도록 따뜻한 선물 나눔을 준비하려고 합니다. 아래 안내를 참고하셔서 많은 참여 부탁드립니다 😊</p>
-
-    <div class="g-orn" aria-hidden="true"><span></span>✦<span></span></div>
-
-    <ol class="gift-list">
-      <li><span class="g-no">1</span><div><span class="g-k">수량</span>가능하시면 인당 3~4개 정도 준비해 주세요.</div></li>
-      <li><span class="g-no">2</span><div><span class="g-k">수준</span>올해는 '작년보다 조금 더 나은 선물'을 조심스레 기대해 봅니다 😉</div></li>
-      <li><span class="g-no">3</span><div><span class="g-k">기준</span>받으시는 분 누구나 "오, 나도 갖고 싶다!" 할 만한 선물이면 최고입니다!</div></li>
-      <li><span class="g-no">4</span><div><span class="g-k">크기</span>큰 냉장고도 기꺼이 받습니다. 물론 작고 소중한 명품도 대환영입니다! (부담은 내려놓으시고 웃음만 챙겨 주세요 😂)</div></li>
-      <li><span class="g-no">5</span><div><span class="g-k">포장</span>번거로우시면 굳이 포장하지 않으셔도 괜찮습니다. 마음만 가득 담아 주세요!</div></li>
-      <li><span class="g-no">6</span><div><span class="g-k">지참일</span>12월 25일(금) 성탄절 당일에 가지고 오시면 됩니다.</div></li>
-    </ol>
-
-    <div class="g-bye">올 성탄절도 사랑과 웃음이 넘치는 복된 날 되시길 소망합니다.<b>미리 메리 크리스마스! 🎁✨</b></div>
-
-    <div class="g-art" aria-hidden="true"></div>
-  </section>
-
-  <!-- 9. 헌금 계좌 -->
-  <section class="card" id="giving" data-page="9">
+  <!-- 8. 헌금 계좌 -->
+  <section class="card" id="giving" data-page="8">
     <div class="card-head">
       <div class="card-ey">ONLINE OFFERING</div>
       <h2>온라인 헌금 안내</h2>
@@ -1137,26 +1135,8 @@
     </div>
   </section>
 
-  <!-- 10. 성탄 특별 후원 감사 인사 -->
-  <section class="card" id="thanks" data-page="10">
-    <div class="card-head">
-      <div class="card-ey">CHRISTMAS SPECIAL MISSION · THANK YOU</div>
-      <h2>성탄 특별 후원에 감사드립니다</h2>
-      <p class="sub">파키스탄 성도들과 함께한 성탄 · 십시일반 모금 감사 인사</p>
-    </div>
-    <div class="thanks-box">
-      <div class="thanks-heart">✦</div>
-      <div class="thanks-title">감사합니다</div>
-      <p>성탄을 앞두고 파키스탄 교회의 성탄 특별 후원에 함께해 주신 모든 성도님께 깊이 감사드립니다.</p>
-      <p>여러분께서 십시일반으로 정성껏 모아 주신 성탄 특별 후원금은 모두 <b>180만 원</b>이 모였습니다. 이 후원금은 <b>12월 21일(월) 파키스탄 성탄절 행사</b>에서 파키스탄 성도들과 함께 나누었습니다. 어려운 가운데서도 성탄의 기쁨을 놓지 않고 모이는 아시프 소헨 목사님과 성도들에게 큰 위로와 격려가 되었을 것입니다.</p>
-      <p>기도로, 마음으로, 소중한 헌금으로 함께해 주신 모든 분께 다시 한번 감사드리며, 파키스탄 교회와 성도들을 위해 계속 기도해 주시기를 부탁드립니다.</p>
-      <div class="thanks-quote">국경과 언어는 다르지만 그리스도 안에서 우리는 한 가족입니다.<br>주님이 함께 계시며, 다시 오실 그날까지 함께 걷겠습니다.</div>
-    </div>
-    <p class="src-note">※ 12월 21일 행사 나눔 결과는 확인 후 반영합니다.</p>
-  </section>
-
-  <!-- 11. 2027 보라! 청소년 & 청년 캠프 안내 (포스터 2장) -->
-  <section class="img-card img-bleed" id="camp-poster" data-page="11">
+  <!-- 9. 2027 보라! 청소년 & 청년 캠프 안내 (포스터 2장) -->
+  <section class="img-card img-bleed" id="camp-poster" data-page="9">
     <div class="img-cap">
       <div class="card-ey">YOUTH &amp; YOUNG ADULT CAMP · 2027.1.25–28</div>
       <h2>2027 보라! 청소년 &amp; 청년 캠프</h2>
@@ -1166,8 +1146,8 @@
     <img class="full camp-poster-img" src="../assets/poster_bora_camp_2.jpg" width="773" height="1093" alt="2027 보라! 청소년 및 청년 캠프 프로그램 상세 안내">
   </section>
 
-  <!-- 12. 책 소개 · 수요오전묵상나눔 -->
-  <section class="card" id="books" data-page="12">
+  <!-- 10. 책 소개 · 수요오전묵상나눔 -->
+  <section class="card" id="books" data-page="10">
     <div class="card-head">
       <div class="card-ey">BOOKS TOGETHER · 수요오전묵상나눔</div>
       <h2>『묵상을 다시 생각하다』</h2>
@@ -1194,39 +1174,39 @@
     <div class="duty-box" style="margin-top:12px"><b>수요오전묵상나눔</b>은 당분간 방학합니다.</div>
   </section>
 
-  <!-- 13. 예배 및 모임 안내 -->
-  <section class="card" id="meetings" data-page="13">
+  <!-- 11. 예배 및 모임 안내 -->
+  <section class="card" id="meetings" data-page="11">
     <div class="card-head">
       <div class="card-ey">WORSHIP &amp; MEETINGS</div>
       <h2>예배 및 모임 안내</h2>
       <p class="sub">한 주의 리듬 · 함께 예배하고 함께 묵상합니다</p>
     </div>
-    <div class="sec-tag">성탄 주간 · CHRISTMAS</div>
+    <div class="sec-tag st-christmas">성탄 주간 · CHRISTMAS</div>
     <div class="m-row"><span>성탄감사예배 · 밥상공동체예배</span><span class="m-t">12월 25일(금) 오전 11:00</span></div>
     <div class="m-row"><span>김동주 목사님 특별강좌 「마태복음 산책」</span><span class="m-t">12월 30일(수) 오전 10:00</span></div>
     <div class="m-row"><span>송구영신예배</span><span class="m-t">12월 31일(목) 밤 11:00</span></div>
 
-    <div class="sec-tag">주일 · SUNDAY</div>
+    <div class="sec-tag st-sunday">주일 · SUNDAY</div>
     <div class="m-row"><span>주일낮예배 · 경배와 찬양</span><span class="m-t">오전 10:45</span></div>
     <div class="m-row"><span>어린이·청소년</span><span class="m-t">오전 11:00</span></div>
     <div class="m-row"><span>주일오후 코이노니아</span><span class="m-t">오후 12:00–15:00</span></div>
     <div class="m-row"><span>청년 모임</span><span class="m-t">오후 1:30</span></div>
 
-    <div class="sec-tag">수요일 · WEDNESDAY</div>
+    <div class="sec-tag st-wednesday">수요일 · WEDNESDAY</div>
     <div class="m-row"><span>수요오전묵상나눔 · 『묵상을 다시 생각하다』</span><span class="m-t">당분간 방학</span></div>
     <div class="m-row"><span>수요저녁묵상나눔 · 『묵상의 여정』</span><span class="m-t">저녁 19:30</span></div>
 
-    <div class="sec-tag">그 밖의 모임 · EVERY WEEK</div>
+    <div class="sec-tag st-weekly">그 밖의 모임 · EVERY WEEK</div>
     <div class="m-row"><span>찬양의 골방 · 예배당</span><span class="m-t">화요일 21:00–22:00</span></div>
     <div class="m-row"><span>첫시간 묵상 · 매일성경 이사야</span><span class="m-t">매일 개인별 첫시간</span></div>
     <div class="duty-box" style="margin-top:12px">수요오전묵상나눔은 <b>당분간 방학</b>합니다. 수요저녁묵상나눔은 매주 수요일 저녁 7:30에 정상 진행합니다.</div>
   </section>
 
-  <!-- 14. 이번 주 헌금·지출 (12-20 시점 조회값 — 12/24 재조회 후 최신화) -->
-  <section class="card" id="finance-week" data-page="14"><div class="card-head"><div class="card-ey">WEEKLY FINANCE</div><h2>이번 주 헌금 · 지출</h2><p class="sub">12월 셋째 주 · 12.20 ~ 12.26 (2026.12.20 주일)</p></div><div style="position:relative;z-index:3"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 14px"><div style="background:#f7fcfa;border:1px solid var(--line,#dcebe5);border-radius:12px;padding:9px 11px"><div style="font-size:.78em;color:var(--muted,#5d746f)">지난 이월</div><b style="font-size:1.12em">2,010,230원</b></div><div style="background:#f7fcfa;border:1px solid var(--line,#dcebe5);border-radius:12px;padding:9px 11px"><div style="font-size:.78em;color:var(--muted,#5d746f)">이번 주 수입</div><b style="font-size:1.12em;color:#2e7d4f">306,000원</b></div><div style="background:#f7fcfa;border:1px solid var(--line,#dcebe5);border-radius:12px;padding:9px 11px"><div style="font-size:.78em;color:var(--muted,#5d746f)">이번 주 지출</div><b style="font-size:1.12em;color:#b4553c">27,950원</b></div><div style="background:#f7fcfa;border:1px solid var(--line,#dcebe5);border-radius:12px;padding:9px 11px;background:var(--gold-soft,#faf4e2)"><div style="font-size:.78em;color:var(--muted,#5d746f)">잔액</div><b style="font-size:1.12em">2,288,280원</b></div></div><div style="font-weight:800;color:var(--deep,#1f4a47);margin:0 0 4px;font-size:.95em">수입</div><table style="width:100%;border-collapse:collapse;font-size:.92em;margin:0 0 12px"><tr><td style="padding:6px 0;border-bottom:1px dashed var(--line,#dcebe5)">십일조</td><td style="padding:6px 0;border-bottom:1px dashed var(--line,#dcebe5);text-align:right;white-space:nowrap;vertical-align:top;font-weight:700;color:#2e7d4f">16,000원</td></tr><tr><td style="padding:6px 0;border-bottom:1px dashed var(--line,#dcebe5)">주일헌금</td><td style="padding:6px 0;border-bottom:1px dashed var(--line,#dcebe5);text-align:right;white-space:nowrap;vertical-align:top;font-weight:700;color:#2e7d4f">290,000원</td></tr></table><div style="font-weight:800;color:var(--deep,#1f4a47);margin:0 0 4px;font-size:.95em">지출</div><table style="width:100%;border-collapse:collapse;font-size:.92em;margin:0 0 12px"><tr><td style="padding:6px 0;border-bottom:1px dashed var(--line,#dcebe5)">부식비</td><td style="padding:6px 0;border-bottom:1px dashed var(--line,#dcebe5);text-align:right;white-space:nowrap;vertical-align:top;font-weight:700;color:#b4553c">27,950원</td></tr></table><div style="font-size:.84em;color:var(--muted,#5d746f);border-top:1px solid var(--line,#dcebe5);padding-top:9px;line-height:1.7"><b style="color:var(--ink,#22322f)">2027회기 누계</b> · 수입 3,346,000원 (예산의 5%) · 지출 1,597,950원 (예산의 3%)<br>자세한 내용은 아래 버튼으로 확인하실 수 있습니다.</div><a class="fin-btn" href="https://smileman.info/xe/finance/index.php?p=login" target="_blank" rel="noopener">상세내역 보기 (로그인)<span class="fin-ar">→</span></a><p class="fin-note">성도 로그인 후 열람 · 교회 홈페이지 「교회 재정」</p></div></section>
+  <!-- 12. 이번 주 헌금·지출 (12-20 시점 조회값 — 12/24 재조회 후 최신화) -->
+  <section class="card" id="finance-week" data-page="12"><div class="card-head"><div class="card-ey">WEEKLY FINANCE</div><h2>이번 주 헌금 · 지출</h2><p class="sub">12월 셋째 주 · 12.20 ~ 12.26 (2026.12.20 주일)</p></div><div style="position:relative;z-index:3"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 14px"><div style="background:#f7fcfa;border:1px solid var(--line,#dcebe5);border-radius:12px;padding:9px 11px"><div style="font-size:.78em;color:var(--muted,#5d746f)">지난 이월</div><b style="font-size:1.12em">2,010,230원</b></div><div style="background:#f7fcfa;border:1px solid var(--line,#dcebe5);border-radius:12px;padding:9px 11px"><div style="font-size:.78em;color:var(--muted,#5d746f)">이번 주 수입</div><b style="font-size:1.12em;color:#2e7d4f">306,000원</b></div><div style="background:#f7fcfa;border:1px solid var(--line,#dcebe5);border-radius:12px;padding:9px 11px"><div style="font-size:.78em;color:var(--muted,#5d746f)">이번 주 지출</div><b style="font-size:1.12em;color:#b4553c">27,950원</b></div><div style="background:#f7fcfa;border:1px solid var(--line,#dcebe5);border-radius:12px;padding:9px 11px;background:var(--gold-soft,#faf4e2)"><div style="font-size:.78em;color:var(--muted,#5d746f)">잔액</div><b style="font-size:1.12em">2,288,280원</b></div></div><div style="font-weight:800;color:var(--deep,#1f4a47);margin:0 0 4px;font-size:.95em">수입</div><table style="width:100%;border-collapse:collapse;font-size:.92em;margin:0 0 12px"><tr><td style="padding:6px 0;border-bottom:1px dashed var(--line,#dcebe5)">십일조</td><td style="padding:6px 0;border-bottom:1px dashed var(--line,#dcebe5);text-align:right;white-space:nowrap;vertical-align:top;font-weight:700;color:#2e7d4f">16,000원</td></tr><tr><td style="padding:6px 0;border-bottom:1px dashed var(--line,#dcebe5)">주일헌금</td><td style="padding:6px 0;border-bottom:1px dashed var(--line,#dcebe5);text-align:right;white-space:nowrap;vertical-align:top;font-weight:700;color:#2e7d4f">290,000원</td></tr></table><div style="font-weight:800;color:var(--deep,#1f4a47);margin:0 0 4px;font-size:.95em">지출</div><table style="width:100%;border-collapse:collapse;font-size:.92em;margin:0 0 12px"><tr><td style="padding:6px 0;border-bottom:1px dashed var(--line,#dcebe5)">부식비</td><td style="padding:6px 0;border-bottom:1px dashed var(--line,#dcebe5);text-align:right;white-space:nowrap;vertical-align:top;font-weight:700;color:#b4553c">27,950원</td></tr></table><div style="font-size:.84em;color:var(--muted,#5d746f);border-top:1px solid var(--line,#dcebe5);padding-top:9px;line-height:1.7"><b style="color:var(--ink,#22322f)">2027회기 누계</b> · 수입 3,346,000원 (예산의 5%) · 지출 1,597,950원 (예산의 3%)<br>자세한 내용은 아래 버튼으로 확인하실 수 있습니다.</div><a class="fin-btn" href="https://smileman.info/xe/finance/index.php?p=login" target="_blank" rel="noopener">상세내역 보기 (로그인)<span class="fin-ar">→</span></a><p class="fin-note">성도 로그인 후 열람 · 교회 홈페이지 「교회 재정」</p></div></section>
 
-  <!-- 15. 온라인 채널 -->
-  <section class="img-card" id="channels" data-page="15">
+  <!-- 13. 온라인 채널 -->
+  <section class="img-card" id="channels" data-page="13">
     <div class="img-cap">
       <div class="card-ey">ONLINE CHANNELS</div>
       <h2>광양사랑의교회 온라인 채널</h2>
@@ -1378,8 +1358,8 @@
   var pageLabels = {
     "cover": "표지", "worship": "성탄감사예배 순서", "scores": "찬송 악보 (12/24 반영 예정)",
     "scripture": "성경 본문 · 이사야 61장", "sermon": "설교 요약 · 은혜의 해가 시작되었다",
-    "bible": "성탄절 매일성경", "news": "교회 소식", "christmas-gift": "성탄 선물 나눔",
-    "giving": "온라인 헌금", "thanks": "성탄 후원 감사", "camp-poster": "보라 캠프", "books": "추천 도서",
+    "bible": "성탄절 매일성경", "news": "교회 소식",
+    "giving": "온라인 헌금", "camp-poster": "보라 캠프", "books": "추천 도서",
     "meetings": "예배·모임 안내", "finance-week": "헌금·지출", "channels": "온라인 채널"
   };
   function pageLabel(sec, idx){
