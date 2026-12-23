@@ -638,59 +638,82 @@
   }
 
   /* ══════ 2026-12-25 성탄감사예배 특별 주보 시안 추가분 (표지·타이틀 바: 올려주신 원본 사진의 딥 에메랄드/딥 틸 + 샴페인 골드 · 페이지 배경/카드: 연한 파스텔 화이트·민트) ══════ */
+  /* 2026-12-23 수정(목사님 지시): 사진 위로 글자를 중간 부분까지 끌어올리고, 사진과 배경이 겹치는 경계를 다중 스톱 그라데이션으로 자연스럽게 잇는다.
+     · 표지 사진은 카드 상단에 절대배치(전폭·원본 비율 714:400)로 깔고, 글자 묶음(.cover-body)은 padding-top(가로폭의 %)만큼 내려와 사진 중간(약 40% 지점)부터 사진 위에 겹쳐 올라간다.
+     · 사진 하단에는 투명 → 반투명 → 불투명 짙은 초록(#0b2b2e) 다중 스톱 그라데이션을 덮어, 사진이 끝나는 경계선 없이 카드 배경으로 이어지게 하고 원본 사진 맨 아래의 잔재(하단 2.5% 갈색 띠)도 가린다.
+     · 카드 바탕의 위쪽은 사진 끝 색(#0b2b2e)과 같게 두어 경계에서 색 차이가 나지 않는다. */
   .cover.cover-christmas{
+    position:relative; isolation:isolate;
+    padding:22.5% 20px 24px;
     background:
-      radial-gradient(300px 200px at 12% 48%, rgba(66,128,120,.20), transparent 72%),
-      radial-gradient(240px 160px at 88% 42%, rgba(44,108,102,.16), transparent 72%),
-      radial-gradient(360px 240px at 50% 104%, rgba(24,84,82,.34), transparent 76%),
-      linear-gradient(178deg, #113235 0%, #123538 26%, #113a3d 42%, #0f3336 64%, #0b2a2d 84%, #092326 100%);
+      radial-gradient(320px 220px at 12% 76%, rgba(66,128,120,.22), transparent 72%),
+      radial-gradient(260px 180px at 90% 72%, rgba(44,108,102,.16), transparent 72%),
+      radial-gradient(380px 250px at 50% 112%, rgba(24,84,82,.34), transparent 76%),
+      linear-gradient(180deg, #0b2b2e 0%, #0b2b2e 64%, #0a282b 84%, #072023 100%);
     color:#f4f8f6;
     border:1px solid rgba(242,214,138,.58);
     box-shadow:0 14px 34px rgba(9,34,37,.34);
   }
-  /* 표지 아트 — 목사님이 올려주신 원본 사진 그대로(상단 전나무 가지·골드 오너먼트·빛망울 잘림 없이), 아래는 딥 틸 배경으로 자연스럽게 페더링 */
-  .cover.cover-christmas .cover-art{margin:-26px -20px 0; position:relative; overflow:hidden;}
-  .cover.cover-christmas .cover-art img{
-    display:block; width:100%; height:auto; max-height:330px; object-fit:cover; object-position:center top;
-    -webkit-mask-image:linear-gradient(to bottom, #000 0%, #000 88%, rgba(0,0,0,.6) 96%, transparent 100%);
-    mask-image:linear-gradient(to bottom, #000 0%, #000 88%, rgba(0,0,0,.6) 96%, transparent 100%);
+  /* 표지 아트 — 원본 사진을 전폭·원본 비율(714:400) 그대로 카드 상단에 깔아 상단 전나무 가지·골드 오너먼트·빛망울이 잘리지 않게 유지 */
+  .cover.cover-christmas .cover-art{
+    position:absolute; top:0; left:0; right:0; margin:0; z-index:0;
+    aspect-ratio:714 / 400; overflow:hidden; pointer-events:none;
   }
+  .cover.cover-christmas .cover-art img{
+    position:absolute; inset:0; display:block; width:100%; height:100%;
+    max-height:none; object-fit:cover; object-position:center top;
+    -webkit-mask-image:none; mask-image:none;
+  }
+  /* 사진 하단 페더링 — 투명(0~32%) → 반투명 → 불투명 짙은 초록(90%~). 사진 아래 경계가 보이지 않게 카드 바탕색과 정확히 맞춘다. */
   .cover.cover-christmas .cover-art::after{
     content:""; position:absolute; inset:0; pointer-events:none;
-    background:linear-gradient(to bottom, rgba(17,50,53,0) 68%, rgba(17,50,53,.14) 84%, rgba(17,50,53,.40) 94%, rgba(17,50,53,.66) 100%);
+    background:linear-gradient(to bottom,
+      rgba(11,43,46,0) 0%,
+      rgba(11,43,46,0) 32%,
+      rgba(11,43,46,.16) 40%,
+      rgba(11,43,46,.36) 48%,
+      rgba(11,43,46,.56) 56%,
+      rgba(11,43,46,.75) 64%,
+      rgba(11,43,46,.89) 73%,
+      rgba(11,43,46,.96) 82%,
+      #0b2b2e 90%,
+      #0b2b2e 100%);
   }
+  /* 글자 묶음 — 사진 위로 올라온다(z-index 2). */
+  .cover.cover-christmas .cover-body{position:relative; z-index:2;}
   /* 인쇄된 성탄 카드처럼 안쪽 샴페인 골드 해어라인 둘레 */
   .cover.cover-christmas::before{
     content:""; position:absolute; inset:7px; border-radius:14px;
     border:1px solid rgba(242,214,138,.42); pointer-events:none; z-index:3;
   }
-  .cover.cover-christmas .welcome-wrap{margin:0 auto 10px;}
+  .cover.cover-christmas .welcome-wrap{margin:0 auto 8px;}
   .cover .cover-orn{
     font-size:1.45em; letter-spacing:.42em; color:#f2d68a; line-height:1;
     margin:2px 0 4px; text-shadow:0 1px 10px rgba(0,0,0,.35);
   }
-  .cover.cover-christmas .cover-orn{font-size:1.05em; margin:1px 0 7px;}
+  .cover.cover-christmas .cover-orn{font-size:1.05em; margin:1px 0 7px; text-shadow:0 1px 10px rgba(0,0,0,.62);}
   .cover .welcome-line{background:linear-gradient(90deg, transparent, rgba(242,214,138,.88));}
   .cover .welcome-line.right{background:linear-gradient(90deg, rgba(242,214,138,.88), transparent);}
   .cover .welcome{
     background:linear-gradient(180deg,#fffdf5 0%, #f7e2a6 55%, #e2bd6c 100%);
     -webkit-background-clip:text; -webkit-text-fill-color:transparent;
-    filter:drop-shadow(0 2px 10px rgba(0,0,0,.35));
+    filter:drop-shadow(0 2px 10px rgba(0,0,0,.55)) drop-shadow(0 1px 2px rgba(0,0,0,.38));
   }
-  .cover .slogan{color:#f3e7c2;}
-  .cover h1{text-shadow:0 2px 16px rgba(0,0,0,.38); color:#ffffff;}
+  .cover .slogan{color:#f3e7c2; text-shadow:0 1px 8px rgba(0,0,0,.62);}
+  .cover h1{text-shadow:0 2px 18px rgba(0,0,0,.55), 0 1px 3px rgba(0,0,0,.45); color:#ffffff;}
   .cover .cover-tag{
     display:inline-block; margin:12px auto 0; padding:4px 14px; border-radius:999px;
     font-size:.8em; font-weight:800; letter-spacing:.06em; color:#0f3235;
     background:linear-gradient(135deg,#f8ebc2 0%,#e7cf90 100%);
-    box-shadow:0 3px 10px rgba(0,0,0,.28);
+    box-shadow:0 3px 12px rgba(0,0,0,.34);
   }
   .cover .season{
-    color:#f6f3e6; border:1px solid rgba(255,255,255,.38);
-    background:rgba(255,255,255,.09);
+    color:#f6f3e6; border:1px solid rgba(255,255,255,.44);
+    background:rgba(9,34,37,.52);
+    text-shadow:0 1px 5px rgba(0,0,0,.5);
   }
-  .cover .ref{color:#f2d68a;}
-  .cover .cta{color:rgba(255,255,255,.92);}
+  .cover .ref{color:#f2d68a; text-shadow:0 1px 8px rgba(0,0,0,.6);}
+  .cover .cta{color:rgba(255,255,255,.94); text-shadow:0 1px 8px rgba(0,0,0,.58);}
   .cover .cta b{display:block; margin-top:3px; color:#ffffff; font-weight:800;}
   .cover .cta .cta-flow{display:block; margin-top:7px; font-size:.9em; color:#f2d68a; font-weight:700;}
   .cover .btn-gold{background:linear-gradient(135deg,#f4e0a4 0%,#dcbf74 100%); color:#0f3235; box-shadow:0 4px 14px rgba(0,0,0,.30);}
@@ -889,13 +912,23 @@
      (메인 규칙: .img-card.has-wmk::after{top:56%} — 카드 높이의 56%가 워터마크 중심 → body 기준 calc(56% - 46px), 46px=타이틀바 높이의 44%) */
   #scores.has-wmk::after{display:none;}
   #scores .score-body{padding:26px 20px 18px; position:relative; isolation:isolate;}
-  #scores .score-body::after{
-    content:""; position:absolute; left:50%; top:calc(56% - 46px);
+  /* 2026-12-23 목사님 지시: 입례송 「예배합니다」 악보가 너무 크다는 지적 → 악보를 가운데 정렬로 폭을 제한해 한눈에 편안하게.
+     · 데스크톱: 악보 최대 500px (기존 630px·높이 785px → 500px·622px). · 모바일(≤740px): 최대 292px (기존 324px) — 가사·음표 가독성 유지.
+     · 악보가 작아진 만큼 아래 설명 상자(.score-med)도 같은 폭으로 맞추고, 로고 워터마크는 .score-frame(악보 그림) 정중앙에 깔린다. */
+  #scores .score-frame{position:relative; max-width:500px; margin:0 auto;}
+  #scores .score-frame img.score-sheet{display:block; width:100%; height:auto;}
+  #scores .score-frame::after{
+    content:""; position:absolute; left:50%; top:50%;
     width:min(240px, 58%); aspect-ratio:1 / 1;
     transform:translate(-50%,-50%);
     background:url("../assets/watermark_logo.png") center/contain no-repeat;
     pointer-events:none; z-index:2;
   }
+  #scores .score-body::after{display:none;}
+  #scores .score-med{max-width:500px; margin-left:auto; margin-right:auto;}
+  /* 2026-12-23: 2페이지 예배 순서 카드 — 성탄 축제 안내가 붙어 카드가 길어지면서 기본 56% 위치가 목록 아래쪽으로 처져 보인다.
+     로고 워터마크 중심을 예배 순서 목록(.ws-list)의 시각적 정중앙에 둔다. (모바일 390 기준 목록 중심 ≈ 카드 높이의 38%) */
+  #worship::after{top:38%;}
   .score-pending{
     margin:0 20px 20px; padding:0; border:1.5px dashed #cfe0da; border-radius:12px;
     background:linear-gradient(135deg,#f9fdfb 0%, #f1f9f6 100%);
@@ -904,7 +937,8 @@
   /* 모바일(≤740px): 카드가 화면 끝까지 닿아 우측 pager가 카드 안쪽 약 27px를 덮는다 → 좌우 30px 여백으로 pager 비겹침(설명 상자·자리 표시도 같은 선). */
   @media (max-width:740px){
     #scores .score-body{padding:26px 30px 18px;}
-    #scores .score-med{margin:16px 0 0;}
+    #scores .score-frame{max-width:292px;}
+    #scores .score-med{margin:16px auto 0;}
     .score-pending{margin:0 30px 20px;}
   }
 
@@ -953,6 +987,7 @@
     <div class="cover-art">
       <img src="../assets/cover_christmas_card.jpg" alt="상록 전나무 가지와 금빛 오너먼트, 부드러운 빛망울이 어우러진 딥 틸 성탄 배경 사진">
     </div>
+    <div class="cover-body">
     <div class="cover-orn" aria-hidden="true">✦　✧　✦</div>
     <div class="welcome-wrap" aria-label="환영 인사">
       <span class="welcome-line" aria-hidden="true"></span>
@@ -974,6 +1009,7 @@
     <div class="foot">
       <img class="cover-banner" src="../assets/banner_2016.jpg" alt="푸른풀밭 &amp; 쉴만한물가 광양사랑의교회">
     </div>
+    </div>
   </section>
 
   <!-- 2. 성탄감사예배 순서 -->
@@ -990,9 +1026,8 @@
       <li><span class="ws-k">예배 기원</span><span class="ws-v">성탄절 예배 기원 <span class="ws-who">(인도자)</span></span></li>
       <li><span class="ws-k">찬송</span><span class="ws-v">새찬송가 14장 「주 우리 하나님」 <span class="ws-who">(다함께)</span></span></li>
       <li><span class="ws-k">신앙고백</span><span class="ws-v">사도신경 <span class="ws-who">(다함께)</span></span></li>
-      <li><span class="ws-k">영광의 찬송</span><span class="ws-v"><span class="ph">[12/24 찬송 확정 후 반영 예정]</span> <span class="ws-who">(다함께)</span></span></li>
+      <li><span class="ws-k">영광의 찬송</span><span class="ws-v">새찬송가 110장 「고요하고 거룩한 밤」 <span class="ws-who">(다함께)</span></span></li>
       <li><span class="ws-k">기도인도</span><span class="ws-v">공동체를 위한 기도 <span class="ws-who">(추후 확정)</span></span></li>
-      <li><span class="ws-k">찬송</span><span class="ws-v">새찬송가 110장 「고요하고 거룩한 밤」 <span class="ws-who">(다함께)</span></span></li>
       <li class="ws-hl"><span class="ws-k">성경봉독</span><span class="ws-v"><a href="#scripture" class="ws-link" title="성경 본문 이사야 61장 1절부터 11절까지 보기">이사야 61:1–11</a> <span class="ws-who">(다함께)</span></span></li>
       <li class="ws-hl ws-hl-sermon"><span class="ws-k">설교</span><span class="ws-v"><span class="ws-sermon-ti">은혜의 해가 시작되었다</span> <span class="ws-who">(라종렬 목사)</span></span></li>
       <li><span class="ws-k">설교 후 찬송</span><span class="ws-v">새찬송가 115장 「기쁘다 구주 오셨네」 <span class="ws-who">(다함께)</span></span></li>
@@ -1019,7 +1054,8 @@
       <h2>입례송 · 예배합니다</h2>
       <p>우리 교회에서 지은 노래 · 작사·작곡 김세화 집사</p>
     </div>
-    <div class="score-body"><img class="score-sheet" src="../assets/scores/score_advent_1225.png" alt="입례송 예배합니다 악보">
+    <div class="score-body">
+      <div class="score-frame"><img class="score-sheet" src="../assets/scores/score_advent_1225.png" alt="입례송 예배합니다 악보"></div>
       <div class="score-med">
         <div class="score-key">C Key · 작사·작곡 김세화 집사</div>
         <p>주님 앞에 나아가며 예배의 마음을 모읍니다.</p>
@@ -1027,9 +1063,9 @@
     </div>
     <div class="score-pending">
       <div class="ph-empty">
-        <span class="ph-k">[12/24 찬송 확정 후 반영 예정]</span>
-        <div class="ph-ti">찬송 · 영광의 찬송 · 설교 후 찬송 자리</div>
-        <p>성탄감사예배의 나머지 찬송이 확정되면, 「2027년도 예배와 설교 핸드북」 성탄절 예배 순서에 맞추어 이 자리에 악보와 해설을 이어서 넣습니다.</p>
+        <span class="ph-k">확정 찬송 안내 · 악보 수록 예정</span>
+        <div class="ph-ti">찬송 14장 · 영광의 찬송 110장 · 설교 후 찬송 115장</div>
+        <p>찬송 14장 「주 우리 하나님」, 영광의 찬송 110장 「고요하고 거룩한 밤」, 설교 후 찬송 115장 「기쁘다 구주 오셨네」입니다. 이 세 찬송의 악보와 해설은 「2027년도 예배와 설교 핸드북」 성탄절 예배 순서에 맞추어 이 자리에 이어서 넣습니다.</p>
       </div>
     </div>
   </section>
