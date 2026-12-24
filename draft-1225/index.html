@@ -990,7 +990,13 @@
   .ws-list > li.ws-has-extra{flex-wrap:wrap; align-items:center; row-gap:2px;}
   .ws-list > li.ws-has-extra .ws-v{margin-left:auto;}
   .ws-extra .ws-link{font-weight:700; white-space:nowrap;}
-  .ws-v .ws-link{white-space:nowrap;}
+  /* 2026-12-25: 모바일에서 예배 순서 값이 길어져도 카드 밖·우측 페이저와 겹치지 않게 줄바꿈 (설교후찬양 115장 등) */
+  .ws-br-m{display:none;}
+  @media (max-width:740px){
+    .ws-v{min-width:0;}
+    .ws-v .ws-link{white-space:normal; word-break:keep-all; overflow-wrap:break-word;}
+    .ws-br-m{display:inline;}
+  }
   .ws-list li.ws-hl .ws-ver{color:#143f3d; background:#e0f2ed; border-color:#a9d6cb;}
   .part-de{
     margin:4px 0 0; padding:11px 14px; border-radius:12px; font-size:.95em; color:#2c4b47; line-height:1.68;
@@ -1105,7 +1111,7 @@
       <li class="ws-item ws-hl"><span class="ws-k">설교본문</span><span class="ws-v"><a href="#scripture" class="ws-link" title="성경 본문 이사야 61장 1절부터 11절까지 (새번역) 보기">이사야 61:1–11</a> <span class="ws-ver">새번역</span> 다함께</span></li>
       <li class="ws-item ws-hl ws-hl-sermon"><span class="ws-k">설교</span><span class="ws-v"><span class="ws-sermon-ti">은혜의 해가 시작되었다</span> 라종렬 목사</span></li>
       <li class="ws-item"><span class="ws-k">설교후기도</span><span class="ws-v">설교자</span></li>
-      <li class="ws-item"><span class="ws-k">설교후찬양</span><span class="ws-v"><a href="#hymn115" class="ws-link" title="설교후찬양 새찬송가 115장 「기쁘다 구주 오셨네」 악보 보기">새찬송가 115장 「기쁘다 구주 오셨네」</a> 다함께</span></li>
+      <li class="ws-item"><span class="ws-k">설교후찬양</span><span class="ws-v"><a href="#hymn115" class="ws-link" title="설교후찬양 새찬송가 115장 「기쁘다 구주 오셨네」 악보 보기">새찬송가 115장 <br class="ws-br-m">「기쁘다 구주 오셨네」</a> 다함께</span></li>
       <li class="ws-item"><span class="ws-k">봉헌기도</span><span class="ws-v">라종렬 목사</span></li>
       <li class="ws-item"><span class="ws-k">축도</span><span class="ws-v">라종렬 목사</span></li>
       <li class="ws-item"><span class="ws-k">주기도문송</span><span class="ws-v"><a href="#hymn635" class="ws-link" title="주기도문송 새찬송가 635장 악보 보기">새찬송가 635장</a> 다함께</span></li>
