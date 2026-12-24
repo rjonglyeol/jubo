@@ -22,7 +22,7 @@
   [data-size="xlarge"]{ --fs:22px; }
 
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth;scroll-padding-top:88px;}
+  html{scroll-behavior:smooth;scroll-padding-top:122px;}
   body{
     margin:0; padding:0; background:var(--paper); color:var(--ink);
     font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif;
@@ -93,6 +93,25 @@
     .nav-pills{gap:4px;}
     .nav-pills a{padding:3px 9px;}
   }
+
+  /* ══════ 2026-12-24: 고정 '예배 순서' 바로가기 버튼 — 상단 고정 바 메뉴 줄 오른쪽 끝 ══════
+     악보 섹션마다 돌아가기 버튼을 넣지 않고, 어느 페이지에서나 항상 보이는 상단 고정 바에 하나만 둔다.
+     딥 틸 그라데이션 + 샴페인 골드 테두리(주보 버튼 톤), 높이 44px로 손가락으로 누르기 쉽게. */
+  .tb-worship{
+    flex:none; display:inline-flex; align-items:center; justify-content:center; gap:4px;
+    height:44px; padding:0 12px; border-radius:12px;
+    background:linear-gradient(135deg,#123c3f 0%,#1d5254 58%,#286362 100%);
+    border:1.5px solid #d9bd7c; color:#fff;
+    font-size:12.5px; font-weight:800; letter-spacing:.01em; line-height:1; white-space:nowrap;
+    text-decoration:none; box-shadow:0 4px 12px rgba(18,60,63,.24);
+    -webkit-tap-highlight-color:rgba(18,60,63,.12);
+  }
+  .tb-worship .tb-w-ar{color:#f2d68a; font-size:14px; font-weight:900; line-height:1;}
+  .tb-worship:active{transform:scale(.97); background:linear-gradient(135deg,#0f3133 0%,#1d5254 100%);}
+  @media (max-width:400px){
+    .tb-worship{padding:0 10px; font-size:12px; gap:3px;}
+  }
+  @media print{ .tb-worship{display:none;} }
 
   /* ── 본문 컨테이너 ── */
   main{max-width:680px; margin:0 auto; padding:14px 14px 36px; display:grid; gap:14px;}
@@ -1029,6 +1048,7 @@
       <a href="#channels">온라인</a>
     </nav>
       <button type="button" class="nav-arrow nav-next" id="navNext" aria-label="메뉴 오른쪽으로 이동"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <a class="tb-worship" id="backToWorship" href="#worship" aria-label="예배 순서로 이동"><span class="tb-w-ar" aria-hidden="true">↑</span>예배 순서</a>
     </div>
   </div>
 </header>
