@@ -915,29 +915,29 @@
   .x-step .x-ti{color:#1b4441;}
   .x-step .x-de{color:#2c4b47;}
 
-  /* ══════ 찬송 악보 섹션 — 설교후찬양 115장(#hymn115) · 2부 찬양 「예수 우리들의 밝은 빛」(#bright-light) · 주기도문송 635장(#hymn635) ══════ */
+  /* ══════ 찬송 악보 섹션 — 설교후찬양 「우리 오늘 눈물로」(#tears) · 2부 찬양 「예수 우리들의 밝은 빛」(#bright-light) · 주기도문송 635장(#hymn635) ══════ */
   /* 악보 좌우 여백 — 악보가 너무 크게 보이지 않고 안정감 있게 좌우 20px를 둔다.
      · 기준: .score-wide/.score-body 좌우 패딩 20px + 악보 이미지 width 100% (설명 상자도 같은 20px 선에 맞춤).
      · 모바일(≤740px)은 카드가 화면 좌우 끝까지 닿아 우측 고정 페이지 번호(.pager, 폭 약 23px·right 6px)가 악보 위에 겹치므로
        같은 카드 안쪽 기준 좌우 30px로 넓힌다(pager가 우측 여백 안에 들어와 글자·세로줄과 겹치지 않음).
      · 악보 그림은 좌우 흰 여백 없이 판면이 패딩 선을 꽉 채우므로 width:100% 그대로 둔다.
      · 2026-12-24: 3쪽 악보를 설교후찬양 「예수 우리들의 밝은 빛」(#bright-light)으로 교체했고, 저녁에 4쪽 주기도문송 635장(#hymn635)을 더했다.
-     · 2026-12-25: 1부 설교후찬양을 새찬송가 115장 「기쁘다 구주 오셨네」로 바꾸며 115장 악보(#hymn115)를 3쪽으로 되살렸다(4쪽 #bright-light는 2부 선물교환 찬양, 5쪽 #hymn635). */
+     · 2026-12-25: 1부 설교후찬양을 「우리 오늘 눈물로」(원제: 우리 함께 보리라 · 고형원)로 바꾸며 3쪽 악보 섹션을 #tears로 교체했다(4쪽 #bright-light는 2부 선물교환 찬양, 5쪽 #hymn635). */
   .img-card.score-wide .score-body{padding:12px 20px 10px; background:#fff;}
   .img-card.score-raw .score-body{padding:26px 20px 18px; background:#fff; overflow:hidden;}
   .img-card.score-raw .score-med{margin:16px 0 0;}
 
   /* 로고 워터마크는 메인 주보처럼 악보 판면(.score-frame) 정중앙에 오도록 카드(body) 기준 워터마크는 끈다.
      (메인 규칙: .img-card.has-wmk::after{top:56%} — 카드 높이의 56%가 워터마크 중심 → body 기준 calc(56% - 46px), 46px=타이틀바 높이의 44%) */
-  #hymn115.has-wmk::after, #bright-light.has-wmk::after, #hymn635.has-wmk::after{display:none;}
-  #hymn115 .score-body, #bright-light .score-body, #hymn635 .score-body{padding:26px 20px 18px; position:relative; isolation:isolate;}
+  #tears.has-wmk::after, #bright-light.has-wmk::after, #hymn635.has-wmk::after{display:none;}
+  #tears .score-body, #bright-light .score-body, #hymn635 .score-body{padding:26px 20px 18px; position:relative; isolation:isolate;}
   /* 악보는 가운데 정렬로 폭을 제한해 한눈에 편안하게.
      · 데스크톱: 악보 최대 500px. · 모바일(≤740px): 최대 292px — 가사·음표 가독성 유지.
      · 악보가 작아진 만큼 아래 설명 상자(.score-med)도 같은 폭으로 맞추고, 로고 워터마크는 .score-frame(악보 그림) 정중앙에 깔린다.
-     · 2026-12-23 확정: 115장 악보(#hymn115)에 이 축소 크기 규칙을 적용하고, 2026-12-24 설교후찬양 「예수 우리들의 밝은 빛」(#bright-light)과 주기도문송 635장(#hymn635)도 같은 규격을 따른다. */
-  #hymn115 .score-frame, #bright-light .score-frame, #hymn635 .score-frame{position:relative; max-width:500px; margin:0 auto;}
-  #hymn115 .score-frame img.score-sheet, #bright-light .score-frame img.score-sheet, #hymn635 .score-frame img.score-sheet{display:block; width:100%; height:auto;}
-  #hymn115 .score-frame::after, #bright-light .score-frame::after, #hymn635 .score-frame::after{
+     · 2026-12-23 확정: 설교후찬양 악보(#tears)에 이 축소 크기 규칙을 적용하고, 2026-12-24 설교후찬양 「예수 우리들의 밝은 빛」(#bright-light)과 주기도문송 635장(#hymn635)도 같은 규격을 따른다. */
+  #tears .score-frame, #bright-light .score-frame, #hymn635 .score-frame{position:relative; max-width:500px; margin:0 auto;}
+  #tears .score-frame img.score-sheet, #bright-light .score-frame img.score-sheet, #hymn635 .score-frame img.score-sheet{display:block; width:100%; height:auto;}
+  #tears .score-frame::after, #bright-light .score-frame::after, #hymn635 .score-frame::after{
     content:""; position:absolute; left:50%; top:50%;
     width:min(240px, 58%); aspect-ratio:1 / 1;
     transform:translate(-50%,-50%);
@@ -947,16 +947,16 @@
   /* 2026-12-24 「예수 우리들의 밝은 빛」은 8장을 4장씩 두 판면(.score-frame)으로 나눠 실었다.
      판면마다 로고 워터마크가 그 판면 정중앙에 오도록 하고, 두 판면 사이에는 악보 섹션 공통의 점선 구분선을 둔다. */
   #bright-light .score-frame + .score-frame{margin-top:14px; padding-top:14px; border-top:1px dashed var(--line);}
-  #hymn115 .score-body::after, #bright-light .score-body::after, #hymn635 .score-body::after{display:none;}
-  #hymn115 .score-med, #bright-light .score-med, #hymn635 .score-med{max-width:500px; margin-left:auto; margin-right:auto;}
+  #tears .score-body::after, #bright-light .score-body::after, #hymn635 .score-body::after{display:none;}
+  #tears .score-med, #bright-light .score-med, #hymn635 .score-med{max-width:500px; margin-left:auto; margin-right:auto;}
   /* 2026-12-23: 2페이지 예배 순서 카드 — 성탄 축제 안내가 붙어 카드가 길어지면서 기본 56% 위치가 목록 아래쪽으로 처져 보인다.
      로고 워터마크 중심을 예배 순서 목록(.ws-list)의 시각적 정중앙에 둔다. (모바일 390 기준 목록 중심 ≈ 카드 높이의 38%) */
   #worship::after{top:38%;}
   /* 모바일(≤740px): 카드가 화면 끝까지 닿아 우측 pager가 카드 안쪽 약 27px를 덮는다 → 좌우 30px 여백으로 pager 비겹침(설명 상자도 같은 선). */
   @media (max-width:740px){
-    #hymn115 .score-body, #bright-light .score-body, #hymn635 .score-body{padding:26px 30px 18px;}
-    #hymn115 .score-frame, #bright-light .score-frame, #hymn635 .score-frame{max-width:292px;}
-    #hymn115 .score-med, #bright-light .score-med, #hymn635 .score-med{margin:16px auto 0;}
+    #tears .score-body, #bright-light .score-body, #hymn635 .score-body{padding:26px 30px 18px;}
+    #tears .score-frame, #bright-light .score-frame, #hymn635 .score-frame{max-width:292px;}
+    #tears .score-med, #bright-light .score-med, #hymn635 .score-med{margin:16px auto 0;}
   }
 
   /* ══════ 2026-12-24: 예배 순서 전면 개정(1부·2부·3부) + 유치부 말씀읽기 카드 ══════ */
@@ -990,7 +990,7 @@
   .ws-list > li.ws-has-extra{flex-wrap:wrap; align-items:center; row-gap:2px;}
   .ws-list > li.ws-has-extra .ws-v{margin-left:auto;}
   .ws-extra .ws-link{font-weight:700; white-space:nowrap;}
-  /* 2026-12-25: 모바일에서 예배 순서 값이 길어져도 카드 밖·우측 페이저와 겹치지 않게 줄바꿈 (설교후찬양 115장 등) */
+  /* 2026-12-25: 모바일에서 예배 순서 값이 길어져도 카드 밖·우측 페이저와 겹치지 않게 줄바꿈 (설교후찬양 등) */
   .ws-br-m{display:none;}
   @media (max-width:740px){
     .ws-v{min-width:0;}
@@ -1045,7 +1045,7 @@
       <button type="button" class="nav-arrow nav-prev" id="navPrev" aria-label="메뉴 왼쪽으로 이동"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <nav class="nav-pills" id="navPills" aria-label="주보 바로가기">
       <a href="#worship">예배 순서</a>
-      <a href="#hymn115">찬송 악보</a>
+      <a href="#tears">찬송 악보</a>
       <a href="#scripture">말씀</a>
       <a href="#sermon">설교요약</a>
       <a href="#bible">매일성경</a>
@@ -1111,7 +1111,7 @@
       <li class="ws-item ws-hl"><span class="ws-k">설교본문</span><span class="ws-v"><a href="#scripture" class="ws-link" title="성경 본문 이사야 61장 1절부터 11절까지 (새번역) 보기">이사야 61:1–11</a> <span class="ws-ver">새번역</span> 다함께</span></li>
       <li class="ws-item ws-hl ws-hl-sermon"><span class="ws-k">설교</span><span class="ws-v"><span class="ws-sermon-ti">은혜의 해가 시작되었다</span> 라종렬 목사</span></li>
       <li class="ws-item"><span class="ws-k">설교후기도</span><span class="ws-v">설교자</span></li>
-      <li class="ws-item"><span class="ws-k">설교후찬양</span><span class="ws-v"><a href="#hymn115" class="ws-link" title="설교후찬양 새찬송가 115장 「기쁘다 구주 오셨네」 악보 보기">새찬송가 115장 <br class="ws-br-m">「기쁘다 구주 오셨네」</a> 다함께</span></li>
+      <li class="ws-item"><span class="ws-k">설교후찬양</span><span class="ws-v"><a href="#tears" class="ws-link" title="설교후찬양 「우리 오늘 눈물로」 악보 보기">「우리 오늘 눈물로」</a> 다함께</span></li>
       <li class="ws-item"><span class="ws-k">봉헌기도</span><span class="ws-v">라종렬 목사</span></li>
       <li class="ws-item"><span class="ws-k">축도</span><span class="ws-v">라종렬 목사</span></li>
       <li class="ws-item"><span class="ws-k">주기도문송</span><span class="ws-v"><a href="#hymn635" class="ws-link" title="주기도문송 새찬송가 635장 악보 보기">새찬송가 635장</a> 다함께</span></li>
@@ -1129,18 +1129,18 @@
     <div class="team-note">예배 반주 · 임성희 집사 · 김세화 집사</div>
   </section>
 
-  <!-- 3. 설교후찬양 — 새찬송가 115장 「기쁘다 구주 오셨네」 악보 (D Key · 다함께) -->
-  <section class="img-card score-wide score-raw has-wmk" id="hymn115" data-page="3">
+  <!-- 3. 설교후찬양 — 「우리 오늘 눈물로」(원제: 우리 함께 보리라 · 고형원) 악보 (A Key · 4/4 · 다함께) -->
+  <section class="img-card score-wide score-raw has-wmk" id="tears" data-page="3">
     <div class="img-cap">
       <div class="card-ey">PRAISE · 설교후찬양</div>
-      <h2>설교후찬양 · 기쁘다 구주 오셨네</h2>
-      <p>새찬송가 115장 · 다함께</p>
+      <h2>설교후찬양 · 우리 오늘 눈물로</h2>
+      <p>원제: 우리 함께 보리라 · 고형원</p>
     </div>
     <div class="score-body">
-      <div class="score-frame"><img class="score-sheet" src="assets/scores/score_hymn115.png" alt="새찬송가 115장 기쁘다 구주 오셨네 악보" loading="lazy"></div>
+      <div class="score-frame"><img class="score-sheet" src="assets/scores/score_tears.png" alt="우리 오늘 눈물로(원제: 우리 함께 보리라 · 고형원) 악보" loading="lazy"></div>
       <div class="score-med">
-        <div class="score-key">D Key · 새찬송가 115장 · 다함께</div>
-        <p>온 세상에 기쁜 소식을 전하러 오신 구주를 맞이하며, 만백성과 함께 기뻐 찬송합니다.</p>
+        <div class="score-key">A Key · 4/4 · 다함께</div>
+        <p>눈물로 씨앗을 심고 소망의 길을 만들며, 오래 황폐했던 땅에 의의 나무가 가득한 세상—우리가 함께 주님을 보리라 고백하는 찬양입니다.</p>
       </div>
     </div>
   </section>
@@ -1538,7 +1538,7 @@
   var pageBtns = [];
   var pageLabels = {
     "cover": "표지", "worship": "성탄감사예배 순서",
-    "hymn115": "설교후찬양 · 기쁘다 구주 오셨네",
+    "tears": "설교후찬양 · 우리 오늘 눈물로",
     "bright-light": "2부 찬양 · 예수 우리들의 밝은 빛",
     "hymn635": "주기도문송 · 하늘에 계신 우리 아버지",
     "kids": "어린이들 말씀읽기 · 세아·수호·이안",
