@@ -915,13 +915,14 @@
   .x-step .x-ti{color:#1b4441;}
   .x-step .x-de{color:#2c4b47;}
 
-  /* ══════ 찬송 악보 섹션 — 설교후찬양 「예수 우리들의 밝은 빛」(#bright-light) · 주기도문송 635장(#hymn635) ══════ */
+  /* ══════ 찬송 악보 섹션 — 설교후찬양 115장(#hymn115) · 2부 찬양 「예수 우리들의 밝은 빛」(#bright-light) · 주기도문송 635장(#hymn635) ══════ */
   /* 악보 좌우 여백 — 악보가 너무 크게 보이지 않고 안정감 있게 좌우 20px를 둔다.
      · 기준: .score-wide/.score-body 좌우 패딩 20px + 악보 이미지 width 100% (설명 상자도 같은 20px 선에 맞춤).
      · 모바일(≤740px)은 카드가 화면 좌우 끝까지 닿아 우측 고정 페이지 번호(.pager, 폭 약 23px·right 6px)가 악보 위에 겹치므로
        같은 카드 안쪽 기준 좌우 30px로 넓힌다(pager가 우측 여백 안에 들어와 글자·세로줄과 겹치지 않음).
      · 악보 그림은 좌우 흰 여백 없이 판면이 패딩 선을 꽉 채우므로 width:100% 그대로 둔다.
-     · 2026-12-24: 3쪽 악보를 설교후찬양 「예수 우리들의 밝은 빛」(#bright-light)으로 교체했고, 저녁에 4쪽 주기도문송 635장(#hymn635)을 더했다. */
+     · 2026-12-24: 3쪽 악보를 설교후찬양 「예수 우리들의 밝은 빛」(#bright-light)으로 교체했고, 저녁에 4쪽 주기도문송 635장(#hymn635)을 더했다.
+     · 2026-12-25: 1부 설교후찬양을 새찬송가 115장 「기쁘다 구주 오셨네」로 바꾸며 115장 악보(#hymn115)를 3쪽으로 되살렸다(4쪽 #bright-light는 2부 선물교환 찬양, 5쪽 #hymn635). */
   .img-card.score-wide .score-body{padding:12px 20px 10px; background:#fff;}
   .img-card.score-raw .score-body{padding:26px 20px 18px; background:#fff; overflow:hidden;}
   .img-card.score-raw .score-med{margin:16px 0 0;}
@@ -1038,7 +1039,7 @@
       <button type="button" class="nav-arrow nav-prev" id="navPrev" aria-label="메뉴 왼쪽으로 이동"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <nav class="nav-pills" id="navPills" aria-label="주보 바로가기">
       <a href="#worship">예배 순서</a>
-      <a href="#bright-light">찬송 악보</a>
+      <a href="#hymn115">찬송 악보</a>
       <a href="#scripture">말씀</a>
       <a href="#sermon">설교요약</a>
       <a href="#bible">매일성경</a>
@@ -1104,7 +1105,7 @@
       <li class="ws-item ws-hl"><span class="ws-k">설교본문</span><span class="ws-v"><a href="#scripture" class="ws-link" title="성경 본문 이사야 61장 1절부터 11절까지 (새번역) 보기">이사야 61:1–11</a> <span class="ws-ver">새번역</span> 다함께</span></li>
       <li class="ws-item ws-hl ws-hl-sermon"><span class="ws-k">설교</span><span class="ws-v"><span class="ws-sermon-ti">은혜의 해가 시작되었다</span> 라종렬 목사</span></li>
       <li class="ws-item"><span class="ws-k">설교후기도</span><span class="ws-v">설교자</span></li>
-      <li class="ws-item"><span class="ws-k">설교후찬양</span><span class="ws-v"><a href="#bright-light" class="ws-link" title="설교후찬양 「예수 우리들의 밝은 빛」 악보 보기">예수 우리들의 밝은 빛</a> 다함께</span></li>
+      <li class="ws-item"><span class="ws-k">설교후찬양</span><span class="ws-v"><a href="#hymn115" class="ws-link" title="설교후찬양 새찬송가 115장 「기쁘다 구주 오셨네」 악보 보기">새찬송가 115장 「기쁘다 구주 오셨네」</a> 다함께</span></li>
       <li class="ws-item"><span class="ws-k">봉헌기도</span><span class="ws-v">라종렬 목사</span></li>
       <li class="ws-item"><span class="ws-k">축도</span><span class="ws-v">라종렬 목사</span></li>
       <li class="ws-item"><span class="ws-k">주기도문송</span><span class="ws-v"><a href="#hymn635" class="ws-link" title="주기도문송 새찬송가 635장 악보 보기">새찬송가 635장</a> 다함께</span></li>
@@ -1122,12 +1123,28 @@
     <div class="team-note">예배 반주 · 임성희 집사 · 김세화 집사</div>
   </section>
 
-  <!-- 3. 설교후찬양 「예수 우리들의 밝은 빛」 악보 (A Key · 4/4 · 다함께) — 와이드 PPTX 8장을 4장씩 두 판면으로 -->
-  <section class="img-card score-wide score-raw has-wmk" id="bright-light" data-page="3">
+  <!-- 3. 설교후찬양 — 새찬송가 115장 「기쁘다 구주 오셨네」 악보 (D Key · 다함께) -->
+  <section class="img-card score-wide score-raw has-wmk" id="hymn115" data-page="3">
     <div class="img-cap">
-      <div class="card-ey">PRAISE · 설교후찬양 · 2부 찬양</div>
-      <h2>설교후찬양 · 예수 우리들의 밝은 빛</h2>
-      <p>1부 설교후찬양 · 2부 선물교환 찬양 · 다함께</p>
+      <div class="card-ey">PRAISE · 설교후찬양</div>
+      <h2>설교후찬양 · 기쁘다 구주 오셨네</h2>
+      <p>새찬송가 115장 · 다함께</p>
+    </div>
+    <div class="score-body">
+      <div class="score-frame"><img class="score-sheet" src="../assets/scores/score_hymn115.png" alt="새찬송가 115장 기쁘다 구주 오셨네 악보" loading="lazy"></div>
+      <div class="score-med">
+        <div class="score-key">D Key · 새찬송가 115장 · 다함께</div>
+        <p>온 세상에 기쁜 소식을 전하러 오신 구주를 맞이하며, 만백성과 함께 기뻐 찬송합니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 2부 선물교환 찬양 「예수 우리들의 밝은 빛」 악보 (A Key · 4/4 · 다함께) — 와이드 PPTX 8장을 4장씩 두 판면으로 -->
+  <section class="img-card score-wide score-raw has-wmk" id="bright-light" data-page="4">
+    <div class="img-cap">
+      <div class="card-ey">PRAISE · 2부 선물교환 찬양</div>
+      <h2>찬양 · 예수 우리들의 밝은 빛</h2>
+      <p>2부 선물교환 찬양 · 다함께</p>
     </div>
     <div class="score-body">
       <div class="score-frame"><img class="score-sheet" src="../assets/scores/score_bright_light_1.png" alt="예수 우리들의 밝은 빛 악보 1 (1/8~4/8)" loading="lazy"></div>
@@ -1139,8 +1156,8 @@
     </div>
   </section>
 
-  <!-- 4. 주기도문송 — 새찬송가 635장 「하늘에 계신 우리 아버지」 악보 -->
-  <section class="img-card score-wide score-raw has-wmk" id="hymn635" data-page="4">
+  <!-- 5. 주기도문송 — 새찬송가 635장 「하늘에 계신 우리 아버지」 악보 -->
+  <section class="img-card score-wide score-raw has-wmk" id="hymn635" data-page="5">
     <div class="img-cap">
       <div class="card-ey">LORD'S PRAYER · 주기도문송</div>
       <h2>주기도문송 · 하늘에 계신 우리 아버지</h2>
@@ -1155,8 +1172,8 @@
     </div>
   </section>
 
-  <!-- 5. 어린이들 말씀읽기 (세아 · 수호 · 이안) — 2026-12-24 목사님 첨부 사진 원문 그대로 -->
-  <section class="card kids" id="kids" data-page="5">
+  <!-- 6. 어린이들 말씀읽기 (세아 · 수호 · 이안) — 2026-12-24 목사님 첨부 사진 원문 그대로 -->
+  <section class="card kids" id="kids" data-page="6">
     <div class="card-head">
       <div class="card-ey">CHILDREN'S SCRIPTURE READING</div>
       <h2>말씀읽기 · 어린이들</h2>
@@ -1182,8 +1199,8 @@
     </div>
   </section>
 
-  <!-- 6. 성경 본문 (새번역 이사야 61:1–11) -->
-  <section class="card" id="scripture" data-page="6">
+  <!-- 7. 성경 본문 (새번역 이사야 61:1–11) -->
+  <section class="card" id="scripture" data-page="7">
     <div class="card-head">
       <div class="card-ey">성경 본문 · 새번역</div>
       <h2>이사야 61:1–11</h2>
@@ -1203,8 +1220,8 @@
     <div class="src-note">새번역 · 대한성서공회</div>
   </section>
 
-  <!-- 7. 설교 요약 -->
-  <section class="card" id="sermon" data-page="7">
+  <!-- 8. 설교 요약 -->
+  <section class="card" id="sermon" data-page="8">
     <div class="card-head">
       <div class="card-ey">SERMON SUMMARY</div>
       <h2>은혜의 해가 시작되었다</h2>
@@ -1232,8 +1249,8 @@
     </div>
   </section>
 
-  <!-- 8. 성탄절 매일성경 -->
-  <section class="card" id="bible" data-page="8">
+  <!-- 9. 성탄절 매일성경 -->
+  <section class="card" id="bible" data-page="9">
     <div class="card-head">
       <div class="card-ey">DAILY BIBLE · 2026.12.25 성탄절</div>
       <h2>모든 성도가 매일성경으로<br>묵상하는 교회</h2>
@@ -1247,8 +1264,8 @@
     <div class="duty-box" style="margin-top:12px">이번 주 매일성경 말씀의 길은 <b>이사야 56:9–62:12</b>입니다. 오늘 성탄절 본문은 <b>이사야 61장 1–11절</b>입니다.</div>
   </section>
 
-  <!-- 9. 교회 소식 -->
-  <section class="card" id="news" data-page="9">
+  <!-- 10. 교회 소식 -->
+  <section class="card" id="news" data-page="10">
     <div class="card-head">
       <div class="card-ey">CHURCH NEWS</div>
       <h2>교회 소식</h2>
@@ -1301,8 +1318,8 @@
     </div>
   </section>
 
-  <!-- 10. 헌금 계좌 -->
-  <section class="card" id="giving" data-page="10">
+  <!-- 11. 헌금 계좌 -->
+  <section class="card" id="giving" data-page="11">
     <div class="card-head">
       <div class="card-ey">ONLINE OFFERING</div>
       <h2>온라인 헌금 안내</h2>
@@ -1321,8 +1338,8 @@
     </div>
   </section>
 
-  <!-- 11. 2027 보라! 청소년 & 청년 캠프 안내 (포스터 2장) -->
-  <section class="img-card img-bleed" id="camp-poster" data-page="11">
+  <!-- 12. 2027 보라! 청소년 & 청년 캠프 안내 (포스터 2장) -->
+  <section class="img-card img-bleed" id="camp-poster" data-page="12">
     <div class="img-cap">
       <div class="card-ey">YOUTH &amp; YOUNG ADULT CAMP · 2027.1.25–28</div>
       <h2>2027 보라! 청소년 &amp; 청년 캠프</h2>
@@ -1332,8 +1349,8 @@
     <img class="full camp-poster-img" src="../assets/poster_bora_camp_2.jpg" width="773" height="1093" alt="2027 보라! 청소년 및 청년 캠프 프로그램 상세 안내">
   </section>
 
-  <!-- 12. 예배 및 모임 안내 -->
-  <section class="card" id="meetings" data-page="12">
+  <!-- 13. 예배 및 모임 안내 -->
+  <section class="card" id="meetings" data-page="13">
     <div class="card-head">
       <div class="card-ey">WORSHIP &amp; MEETINGS</div>
       <h2>예배 및 모임 안내</h2>
@@ -1360,11 +1377,11 @@
     <div class="duty-box" style="margin-top:12px">수요오전묵상나눔은 <b>당분간 방학</b>합니다. 수요저녁묵상나눔은 매주 수요일 저녁 7:30에 정상 진행합니다.</div>
   </section>
 
-  <!-- 13. 이번 주 헌금·지출 (12-23 22시 실시간 조회값 반영) -->
-  <section class="card" id="finance-week" data-page="13"><div class="card-head"><div class="card-ey">WEEKLY FINANCE</div><h2>이번 주 헌금 · 지출</h2><p class="sub">12월 셋째 주 · 12.20 ~ 12.26 (2026.12.20 주일)</p></div><div style="position:relative;z-index:3"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 14px"><div style="background:#fbf9fd;border:1px solid var(--line,#e6ddf2);border-radius:12px;padding:9px 11px"><div style="font-size:.78em;color:var(--muted,#685d77)">지난 이월</div><b style="font-size:1.12em">2,010,230원</b></div><div style="background:#fbf9fd;border:1px solid var(--line,#e6ddf2);border-radius:12px;padding:9px 11px"><div style="font-size:.78em;color:var(--muted,#685d77)">이번 주 수입</div><b style="font-size:1.12em;color:#2e7d4f">306,000원</b></div><div style="background:#fbf9fd;border:1px solid var(--line,#e6ddf2);border-radius:12px;padding:9px 11px"><div style="font-size:.78em;color:var(--muted,#685d77)">이번 주 지출</div><b style="font-size:1.12em;color:#b4553c">300,650원</b></div><div style="background:#fbf9fd;border:1px solid var(--line,#e6ddf2);border-radius:12px;padding:9px 11px;background:var(--gold-soft,#f7eed9)"><div style="font-size:.78em;color:var(--muted,#685d77)">잔액</div><b style="font-size:1.12em">2,015,580원</b></div></div><div style="font-weight:800;color:var(--deep,#3b2160);margin:0 0 4px;font-size:.95em">수입</div><table style="width:100%;border-collapse:collapse;font-size:.92em;margin:0 0 12px"><tr><td style="padding:6px 0;border-bottom:1px dashed var(--line,#e6ddf2)">십일조</td><td style="padding:6px 0;border-bottom:1px dashed var(--line,#e6ddf2);text-align:right;white-space:nowrap;vertical-align:top;font-weight:700;color:#2e7d4f">16,000원</td></tr><tr><td style="padding:6px 0;border-bottom:1px dashed var(--line,#e6ddf2)">주일헌금</td><td style="padding:6px 0;border-bottom:1px dashed var(--line,#e6ddf2);text-align:right;white-space:nowrap;vertical-align:top;font-weight:700;color:#2e7d4f">290,000원</td></tr></table><div style="font-weight:800;color:var(--deep,#3b2160);margin:0 0 4px;font-size:.95em">지출</div><table style="width:100%;border-collapse:collapse;font-size:.92em;margin:0 0 12px"><tr><td style="padding:6px 0;border-bottom:1px dashed var(--line,#e6ddf2)">사역비</td><td style="padding:6px 0;border-bottom:1px dashed var(--line,#e6ddf2);text-align:right;white-space:nowrap;vertical-align:top;font-weight:700;color:#b4553c">272,700원</td></tr><tr><td style="padding:6px 0;border-bottom:1px dashed var(--line,#e6ddf2)">부식비</td><td style="padding:6px 0;border-bottom:1px dashed var(--line,#e6ddf2);text-align:right;white-space:nowrap;vertical-align:top;font-weight:700;color:#b4553c">27,950원</td></tr></table><div style="font-size:.84em;color:var(--muted,#685d77);border-top:1px solid var(--line,#e6ddf2);padding-top:9px;line-height:1.7"><b style="color:var(--ink,#241c30)">2027회기 누계</b> · 수입 3,346,000원 (예산의 5%) · 지출 1,870,650원 (예산의 3%)<br>자세한 내용은 아래 버튼으로 확인하실 수 있습니다.</div><a class="fin-btn" href="https://smileman.info/xe/finance/index.php?p=login" target="_blank" rel="noopener">상세내역 보기 (로그인)<span class="fin-ar">→</span></a><p class="fin-note">성도 로그인 후 열람 · 교회 홈페이지 「교회 재정」</p></div></section>
+  <!-- 14. 이번 주 헌금·지출 (12-23 22시 실시간 조회값 반영) -->
+  <section class="card" id="finance-week" data-page="14"><div class="card-head"><div class="card-ey">WEEKLY FINANCE</div><h2>이번 주 헌금 · 지출</h2><p class="sub">12월 셋째 주 · 12.20 ~ 12.26 (2026.12.20 주일)</p></div><div style="position:relative;z-index:3"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 14px"><div style="background:#fbf9fd;border:1px solid var(--line,#e6ddf2);border-radius:12px;padding:9px 11px"><div style="font-size:.78em;color:var(--muted,#685d77)">지난 이월</div><b style="font-size:1.12em">2,010,230원</b></div><div style="background:#fbf9fd;border:1px solid var(--line,#e6ddf2);border-radius:12px;padding:9px 11px"><div style="font-size:.78em;color:var(--muted,#685d77)">이번 주 수입</div><b style="font-size:1.12em;color:#2e7d4f">306,000원</b></div><div style="background:#fbf9fd;border:1px solid var(--line,#e6ddf2);border-radius:12px;padding:9px 11px"><div style="font-size:.78em;color:var(--muted,#685d77)">이번 주 지출</div><b style="font-size:1.12em;color:#b4553c">300,650원</b></div><div style="background:#fbf9fd;border:1px solid var(--line,#e6ddf2);border-radius:12px;padding:9px 11px;background:var(--gold-soft,#f7eed9)"><div style="font-size:.78em;color:var(--muted,#685d77)">잔액</div><b style="font-size:1.12em">2,015,580원</b></div></div><div style="font-weight:800;color:var(--deep,#3b2160);margin:0 0 4px;font-size:.95em">수입</div><table style="width:100%;border-collapse:collapse;font-size:.92em;margin:0 0 12px"><tr><td style="padding:6px 0;border-bottom:1px dashed var(--line,#e6ddf2)">십일조</td><td style="padding:6px 0;border-bottom:1px dashed var(--line,#e6ddf2);text-align:right;white-space:nowrap;vertical-align:top;font-weight:700;color:#2e7d4f">16,000원</td></tr><tr><td style="padding:6px 0;border-bottom:1px dashed var(--line,#e6ddf2)">주일헌금</td><td style="padding:6px 0;border-bottom:1px dashed var(--line,#e6ddf2);text-align:right;white-space:nowrap;vertical-align:top;font-weight:700;color:#2e7d4f">290,000원</td></tr></table><div style="font-weight:800;color:var(--deep,#3b2160);margin:0 0 4px;font-size:.95em">지출</div><table style="width:100%;border-collapse:collapse;font-size:.92em;margin:0 0 12px"><tr><td style="padding:6px 0;border-bottom:1px dashed var(--line,#e6ddf2)">사역비</td><td style="padding:6px 0;border-bottom:1px dashed var(--line,#e6ddf2);text-align:right;white-space:nowrap;vertical-align:top;font-weight:700;color:#b4553c">272,700원</td></tr><tr><td style="padding:6px 0;border-bottom:1px dashed var(--line,#e6ddf2)">부식비</td><td style="padding:6px 0;border-bottom:1px dashed var(--line,#e6ddf2);text-align:right;white-space:nowrap;vertical-align:top;font-weight:700;color:#b4553c">27,950원</td></tr></table><div style="font-size:.84em;color:var(--muted,#685d77);border-top:1px solid var(--line,#e6ddf2);padding-top:9px;line-height:1.7"><b style="color:var(--ink,#241c30)">2027회기 누계</b> · 수입 3,346,000원 (예산의 5%) · 지출 1,870,650원 (예산의 3%)<br>자세한 내용은 아래 버튼으로 확인하실 수 있습니다.</div><a class="fin-btn" href="https://smileman.info/xe/finance/index.php?p=login" target="_blank" rel="noopener">상세내역 보기 (로그인)<span class="fin-ar">→</span></a><p class="fin-note">성도 로그인 후 열람 · 교회 홈페이지 「교회 재정」</p></div></section>
 
-  <!-- 14. 온라인 채널 -->
-  <section class="img-card" id="channels" data-page="14">
+  <!-- 15. 온라인 채널 -->
+  <section class="img-card" id="channels" data-page="15">
     <div class="img-cap">
       <div class="card-ey">ONLINE CHANNELS</div>
       <h2>광양사랑의교회 온라인 채널</h2>
@@ -1509,13 +1526,14 @@
     }
   });
 
-  /* ── 오른편 세로 원형 페이지 바로가기 (1~14) ── */
+  /* ── 오른편 세로 원형 페이지 바로가기 (1~15) ── */
   var sections = Array.prototype.slice.call(document.querySelectorAll("main > section[data-page]"));
   var pager = document.getElementById("pager");
   var pageBtns = [];
   var pageLabels = {
     "cover": "표지", "worship": "성탄감사예배 순서",
-    "bright-light": "설교후찬양 · 예수 우리들의 밝은 빛",
+    "hymn115": "설교후찬양 · 기쁘다 구주 오셨네",
+    "bright-light": "2부 찬양 · 예수 우리들의 밝은 빛",
     "hymn635": "주기도문송 · 하늘에 계신 우리 아버지",
     "kids": "어린이들 말씀읽기 · 세아·수호·이안",
     "scripture": "성경 본문 · 이사야 61장", "sermon": "설교 요약 · 은혜의 해가 시작되었다",
