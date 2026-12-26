@@ -1055,7 +1055,7 @@
     </div>
     <div class="nav-wrap">
       <button type="button" class="nav-arrow nav-prev" id="navPrev" aria-label="메뉴 왼쪽으로 이동"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <nav class="nav-pills" aria-label="주보 차례">
+    <nav class="nav-pills" id="navPills" aria-label="주보 차례">
       <a href="#worship">예배순서</a>
       <a href="#praise1">찬양·찬송</a>
       <a href="#scripture">말씀</a>
@@ -1570,7 +1570,7 @@
     clearTimeout(timer);
     timer = setTimeout(function(){ toast.classList.remove("show"); }, 2000);
   }
-  copyBtn.addEventListener("click", function(){
+  if (copyBtn) copyBtn.addEventListener("click", function(){
     var num = "355-0033-2219-83";
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(num).then(function(){
@@ -1592,15 +1592,25 @@
   var pager = document.getElementById("pager");
   var pageBtns = [];
   var pageLabels = {
-    "cover": "표지", "worship": "나눔과감사 예배 순서",
-    "tears": "설교후찬양 · 우리 오늘 눈물로",
-    "bright-light": "2부 찬양 · 예수 우리들의 밝은 빛",
-    "hymn635": "주기도문송 · 하늘에 계신 우리 아버지",
-    "kids": "어린이들 말씀읽기 · 세아·수호·이안",
-    "scripture": "성경 본문 · 이사야 63장", "sermon": "설교 요약 · 기억된 인자가 내일을 연다",
-    "bible": "이번 주 매일성경 본문표", "news": "교회 소식",
-    "giving": "온라인 헌금", "camp-poster": "보라 캠프",
-    "meetings": "예배·모임 안내", "finance-week": "헌금·지출", "channels": "온라인 채널"
+    "cover": "표지 · 송년주일",
+    "worship": "나눔과감사 예배 순서",
+    "scores": "입례송 · 예배합니다",
+    "praise1": "찬양 1 · 사랑하는 나의 아버지",
+    "praise2": "찬양 2 · 나보다 나를 잘 아시는 주님",
+    "praise3": "찬양 3 · 주는 완전합니다",
+    "praise4": "찬양 4 · 마음이 상한 자를",
+    "praise5": "찬양 5 · 하나님은 너를 지키시는 자",
+    "hymn63": "찬송 · 새찬송가 63장",
+    "hymn635": "주기도문송 · 새찬송가 635장",
+    "scripture": "성경 본문 · 이사야 63장",
+    "sermon": "설교 요약 · 기억된 인자가 내일을 연다",
+    "bible": "이번 주 매일성경 본문표",
+    "news": "교회 소식",
+    "giving": "예배 담당 · 온라인 헌금",
+    "camp-poster": "보라 캠프",
+    "meetings": "예배·모임 안내",
+    "finance-week": "헌금·지출",
+    "channels": "온라인 채널"
   };
   function pageLabel(sec, idx){
     var label = pageLabels[sec.id];
