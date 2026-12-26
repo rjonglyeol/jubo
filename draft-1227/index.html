@@ -1,0 +1,1648 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>광양사랑의교회 · 2026년 12월 27일 송년주일 주보 (시안)</title>
+<meta name="theme-color" content="#f4faf7">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Noto+Serif+KR:wght@800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --deep:#3b2160; --deep2:#281445; --mid:#6b4a92; --gold:#c09a4e; --gold-soft:#f7eed9;
+    --paper:#f6f2fa; --card:#ffffff; --ink:#241c30; --muted:#685d77; --line:#e6ddf2;
+    --fs:16px;
+  }
+  [data-size="large"]{ --fs:19px; }
+  [data-size="xlarge"]{ --fs:22px; }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:110px;}
+  body{
+    margin:0; padding:0; background:var(--paper); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif;
+    font-size:var(--fs); line-height:1.68; word-break:keep-all;
+    -webkit-text-size-adjust:100%;
+  }
+
+  /* ── 상단 고정 바 ── */
+  .topbar{
+    position:sticky; top:0; z-index:30;
+    background:rgba(246,242,250,.95); backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .tb-inner{max-width:680px; margin:0 auto; padding:5px 12px 6px;}
+  .tb-row1{display:flex; align-items:center; gap:6px;}
+  .tb-row1 img.logo{width:22px; height:22px; border-radius:50%; display:block;}
+  .tb-row1 img.wm{height:13px; width:auto; display:block;}
+  .tb-date{margin-left:auto; font-size:11px; color:var(--muted); font-weight:600; white-space:nowrap;}
+
+  .tb-row2{display:flex; align-items:center; gap:6px; margin-top:4px; flex-wrap:wrap;}
+  .sz-label{font-size:11px; color:var(--muted); font-weight:600;}
+  .sz-group{
+    display:inline-flex; background:#fff; border:1px solid var(--line);
+    border-radius:999px; padding:1px; gap:1px;
+  }
+  .sz-btn{
+    border:0; background:transparent; color:var(--muted); cursor:pointer;
+    font:inherit; font-size:11.5px; font-weight:600; padding:3px 9px; border-radius:999px;
+    transition:background .15s, color .15s;
+  }
+  .sz-btn[aria-pressed="true"]{background:var(--deep); color:#fff;}
+  .mode-link{
+    margin-left:auto; font-size:11px; font-weight:600; color:var(--mid);
+    text-decoration:none; padding:3px 8px; border-radius:999px;
+    border:1px solid var(--line); background:#fff; white-space:nowrap;
+  }
+  .mode-link:active{transform:scale(.98);}
+
+  .nav-wrap{display:flex; align-items:center; gap:4px; margin-top:4px;}
+  .nav-arrow{
+    flex:none; width:26px; height:26px; padding:0; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    background:#fff; border:1px solid var(--line); color:var(--deep);
+    cursor:pointer; -webkit-tap-highlight-color:transparent;
+    box-shadow:0 1px 3px rgba(59,33,96,.08);
+    transition:opacity .18s, background .15s, color .15s, border-color .15s, transform .15s;
+  }
+  .nav-arrow svg{width:14px; height:14px; display:block;}
+  .nav-arrow:hover:not(:disabled){background:var(--deep); color:#fff; border-color:var(--deep);}
+  .nav-arrow:active:not(:disabled){transform:scale(.92);}
+  .nav-arrow:disabled{opacity:.26; cursor:default; box-shadow:none;}
+  .nav-pills{
+    display:flex; gap:5px; overflow-x:auto; scrollbar-width:none;
+    flex:1 1 auto; min-width:0; padding-bottom:0; -webkit-overflow-scrolling:touch;
+    scroll-behavior:smooth;
+  }
+  .nav-pills::-webkit-scrollbar{display:none;}
+  .nav-pills a{
+    flex:none; text-decoration:none; font-size:11.5px; font-weight:600;
+    color:var(--deep); background:#fff; border:1px solid var(--line);
+    padding:3px 10px; border-radius:999px; white-space:nowrap;
+  }
+  .nav-pills a:active{background:var(--deep); color:#fff;}
+  @media (max-width:400px){
+    .nav-wrap{gap:3px;}
+    .nav-arrow{width:24px; height:24px;}
+    .nav-arrow svg{width:13px; height:13px;}
+    .nav-pills{gap:4px;}
+    .nav-pills a{padding:3px 9px;}
+  }
+
+  /* ══════ 2026-12-24: 고정 '예배 순서' 바로가기 버튼 — 상단 고정 바 메뉴 줄 오른쪽 끝 ══════
+     악보 섹션마다 돌아가기 버튼을 넣지 않고, 어느 페이지에서나 항상 보이는 상단 고정 바에 하나만 둔다.
+     2026-12-24 저녁 지시로 옆 메뉴 알약(.nav-pills a)과 크기·모양을 똑같이 맞추고(11.5px/600·padding 3px 10px·999px 알약),
+     색만 딥 틸 그라데이션 + 샴페인 골드 테두리(주보 버튼 톤) 그대로 유지. */
+  .tb-worship{
+    flex:none; display:inline-flex; align-items:center; justify-content:center; gap:4px;
+    padding:3px 10px; border-radius:999px;
+    background:linear-gradient(135deg,#123c3f 0%,#1d5254 58%,#286362 100%);
+    border:1px solid #d9bd7c; color:#fff;
+    font-size:11.5px; font-weight:600; line-height:1.68; white-space:nowrap;
+    text-decoration:none; box-shadow:0 1px 3px rgba(18,60,63,.18);
+    -webkit-tap-highlight-color:rgba(18,60,63,.12);
+  }
+  .tb-worship .tb-w-ar{color:#f2d68a; font-size:11.5px; font-weight:700; line-height:1;}
+  .tb-worship:active{transform:scale(.97); background:linear-gradient(135deg,#0f3133 0%,#1d5254 100%);}
+  @media (max-width:400px){
+    .tb-worship{padding:3px 9px; font-size:11.5px; gap:3px;}
+  }
+  @media print{ .tb-worship{display:none;} }
+
+  /* ── 본문 컨테이너 ── */
+  main{max-width:680px; margin:0 auto; padding:14px 14px 36px; display:grid; gap:14px;}
+  @media (max-width:740px){
+    main{padding:12px 10px 36px;}
+  }
+
+  /* ── 오른편 세로 원형 페이지 바로가기 ── */
+  .pager{position:fixed;right:6px;top:50%;transform:translateY(-50%);z-index:100;
+    display:flex;flex-direction:column;gap:4px;padding:4px 2px;border-radius:16px;
+    background:transparent;}
+  .pager button{width:19px;height:19px;padding:0;border-radius:50%;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    font:inherit;font-size:9.5px;font-weight:700;line-height:1;
+    font-variant-numeric:tabular-nums;
+    background:rgba(255,255,255,.18);color:rgba(59,33,96,.68);border:1px solid rgba(185,162,214,.45);
+    transition:background .18s,color .18s,border-color .18s,transform .18s;}
+  .pager button:active{transform:scale(.92);}
+  .pager button.on{background:rgba(59,33,96,.62);color:#fff;border-color:rgba(192,154,78,.72);
+    box-shadow:0 0 0 1px rgba(192,154,78,.3);}
+  @media (max-height:640px){
+    .pager{gap:2.5px;padding:4px 2px;}
+    .pager button{width:16px;height:16px;font-size:8.5px;}
+  }
+  @media (max-width:380px){
+    .pager{right:4px;gap:3px;padding:4px 2px;}
+    .pager button{width:17px;height:17px;font-size:8.5px;}
+  }
+  @media print{ .pager{display:none} }
+
+  /* ── 페이지 번호 말풍선 (한 줄 타이틀) ── */
+  .pager-tip{
+    position:fixed; left:0; top:0; z-index:120; pointer-events:none;
+    display:block; padding:5px 10px; border-radius:7px;
+    background:rgba(24,24,28,.74); color:#fff;
+    font-size:12.5px; font-weight:700; line-height:1.35; letter-spacing:-.01em;
+    white-space:nowrap;
+    box-shadow:0 4px 14px rgba(0,0,0,.28);
+    opacity:0; transform:translateX(4px) scale(.96); transform-origin:right center;
+    transition:opacity .18s ease, transform .18s ease;
+    -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
+  }
+  .pager-tip.show{opacity:1; transform:translateX(0) scale(1);}
+  .pager-tip::after{
+    content:""; position:absolute; right:-5px; top:50%;
+    width:10px; height:10px; transform:translateY(-50%) rotate(45deg);
+    background:rgba(24,24,28,.74); border-radius:1.5px;
+  }
+  @media print{ .pager-tip{display:none} }
+
+  /* ── 표지 카드 ── */
+  .cover{
+    position:relative; overflow:hidden;
+    background:linear-gradient(165deg, var(--deep2) 0%, var(--deep) 55%, #5b3a84 100%);
+    color:#fff; border-radius:20px; padding:26px 20px 22px; text-align:center;
+    box-shadow:0 10px 28px rgba(59,33,96,.22);
+    border:1px solid rgba(192,154,78,.45);
+  }
+  .cover-art{
+    margin:-26px -20px 6px; position:relative; overflow:hidden;
+  }
+  .cover-art img{
+    display:block; width:100%; height:auto; max-height:250px; object-fit:cover; object-position:center 40%;
+    -webkit-mask-image:linear-gradient(to bottom, #000 56%, transparent 100%);
+    mask-image:linear-gradient(to bottom, #000 56%, transparent 100%);
+  }
+  .cover .welcome-wrap{
+    position:relative; z-index:2;
+    margin:-12px auto 10px;
+    display:flex; align-items:center; justify-content:center; gap:12px;
+  }
+  .cover .welcome-line{
+    width:26px; height:1px;
+    background:linear-gradient(90deg, transparent, rgba(231,201,128,.85));
+  }
+  .cover .welcome-line.right{
+    background:linear-gradient(90deg, rgba(231,201,128,.85), transparent);
+  }
+  .cover .welcome{
+    font-family:"Gowun Batang","Noto Serif KR","Nanum Myeongjo","AppleMyungjo",serif;
+    font-size:2.15em; font-weight:700; line-height:1.2; letter-spacing:.08em;
+    background:linear-gradient(180deg, #fffdf5 0%, #f8e2a2 55%, #d6a444 100%);
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+    filter:drop-shadow(0 3px 12px rgba(231,201,128,.35));
+  }
+  .cover .slogan{font-size:.78em; color:#e7c980; letter-spacing:.04em; font-weight:600;}
+  .cover .season{
+    display:inline-block; margin-top:12px; padding:4px 14px; border-radius:999px;
+    border:1px solid rgba(255,255,255,.28); font-size:.82em; color:#f2e8ff;
+  }
+  .cover h1{margin:14px 0 6px; font-size:1.72em; line-height:1.28; font-weight:800; letter-spacing:-.02em;}
+  .cover .ref{font-size:.92em; color:#e7c980; font-weight:700;}
+  .cover .cta{margin:10px 0 0; font-size:.9em; color:rgba(255,255,255,.88);}
+  .cover .btns{display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:18px;}
+  .cover .btn-gold{
+    display:inline-flex; align-items:center; gap:6px; text-decoration:none;
+    background:var(--gold); color:#1f1333; font-weight:800; font-size:.85em;
+    padding:10px 16px; border-radius:12px;
+  }
+  .cover .btn-line{
+    display:inline-flex; align-items:center; gap:6px; text-decoration:none;
+    background:rgba(255,255,255,.1); color:#fff; font-weight:600; font-size:.85em;
+    padding:10px 16px; border-radius:12px; border:1px solid rgba(255,255,255,.32);
+  }
+  .cover .foot{margin-top:18px; display:flex; align-items:center; justify-content:center;}
+  .cover .foot img.cover-banner{display:block; width:100%; max-width:266px; height:auto; border-radius:10px; box-shadow:0 4px 12px rgba(0,0,0,.22);}
+
+  /* ── 공통 카드 ── */
+  .card{
+    position:relative;
+    background:var(--card); border:1px solid var(--line); border-radius:18px;
+    padding:20px 18px; box-shadow:0 4px 14px rgba(59,33,96,.05);
+    overflow:hidden; isolation:isolate;
+  }
+  .card::after, .img-card.has-wmk::after{
+    content:""; position:absolute; left:50%; top:56%;
+    width:min(240px, 58%); aspect-ratio:1 / 1;
+    transform:translate(-50%,-50%);
+    background:url("../assets/watermark_logo.png") center/contain no-repeat;
+    pointer-events:none; z-index:2;
+  }
+  .card-head, .img-card .img-cap{
+    background:linear-gradient(135deg, var(--deep2) 0%, var(--deep) 100%);
+    border-bottom:2px solid var(--gold);
+    padding:15px 18px 13px;
+  }
+  .card-head{margin:-20px -18px 16px;}
+  .card-ey{font-size:.72em; font-weight:700; letter-spacing:.08em; color:#e7c980; text-transform:uppercase;}
+  .card-head h2, .img-card .img-cap h2{margin:3px 0 2px; font-size:1.25em; line-height:1.3; color:#fff; font-weight:800;}
+  .card-head .sub, .img-card .img-cap p{font-size:.84em; color:rgba(255,255,255,.82); margin:3px 0 0;}
+  .card-head .sub-row{display:flex; justify-content:space-between; align-items:baseline; gap:10px;}
+  .card-head .sub-time{color:#e7c980; font-weight:700; white-space:nowrap;}
+  .divider{height:1px; background:var(--line); margin:14px 0;}
+
+  /* ── 예배 순서 ── */
+  .ws-list{list-style:none; margin:0; padding:0;}
+  .ws-list li{
+    display:flex; justify-content:space-between; align-items:baseline; gap:12px;
+    padding:8px 0; border-bottom:1px dashed var(--line);
+  }
+  .ws-list li:last-child{border-bottom:0;}
+  .ws-k{font-weight:700; color:var(--deep); flex:none;}
+  .ws-v{text-align:right; color:var(--ink);}
+  .ws-who{color:var(--muted); font-size:.88em;}
+  /* ── 예배 순서: 성경읽기 본문 링크 (새번역 · 새 창) ── */
+  .ws-link{
+    color:#4b2b73; font-weight:700; text-decoration:underline;
+    text-decoration-color:#b79bd8; text-decoration-thickness:1.5px; text-underline-offset:3px;
+    transition:color .15s, text-decoration-color .15s;
+    -webkit-tap-highlight-color:rgba(75,43,115,.12);
+  }
+  .ws-link:hover, .ws-link:active{color:var(--deep2); text-decoration-color:var(--deep2);}
+  .ws-link::after{
+    content:"›"; display:inline-block; margin-left:4px; vertical-align:-.02em;
+    font-size:1em; font-weight:700; line-height:1; color:#7b4fa8; text-decoration:none;
+  }
+  .ws-songs{margin-top:8px; padding:8px 10px; border-radius:10px; background:var(--paper);
+            border:1px solid var(--line); text-align:center; font-size:.86em; color:var(--ink); line-height:1.65;}
+  .ws-list li.ws-stack{display:block;}
+  .ws-list li.ws-stack .ws-top{display:flex; justify-content:space-between; align-items:baseline; gap:12px;}
+  .team-note{margin-top:12px; font-size:.86em; color:var(--muted); text-align:right;}
+
+  /* ── 성경 본문 ── */
+  .verse{margin:0 0 10px;}
+  .vn{
+    display:inline-block; min-width:1.6em; font-weight:800; color:var(--mid);
+    font-size:.88em; margin-right:4px;
+  }
+  .src-note{margin-top:10px; font-size:.78em; color:var(--muted); text-align:right;}
+
+  /* ── 설교 요약 · 책 소개 포인트 ── */
+  .lead{margin:0 0 14px; color:var(--ink);}
+  .point{
+    background:var(--paper); border-left:4px solid var(--mid);
+    border-radius:0 12px 12px 0; padding:12px 14px; margin-bottom:10px;
+  }
+  .point.gold{border-left-color:var(--gold); background:#fbf8f1;}
+  .p-no{font-size:.78em; font-weight:700; color:var(--mid);}
+  .p-ti{font-weight:800; color:var(--deep); margin:2px 0 4px;}
+  .p-de{font-size:.94em; color:var(--ink);}
+  .close-box{
+    margin-top:14px; padding:14px; border-radius:12px;
+    background:#f3edf9; border:1px solid var(--line);
+  }
+  .close-box .c-ti{font-weight:800; color:var(--deep); margin-bottom:4px; font-size:.94em;}
+  .close-box p{margin:0; font-size:.94em;}
+
+  /* ── 매일성경 ── */
+  .day-box{padding:10px 0; border-bottom:1px solid var(--line);}
+  .day-box:last-of-type{border-bottom:0;}
+  .day-h{font-weight:800; color:var(--deep); margin-bottom:3px;}
+  .day-p{margin:0; font-size:.94em;}
+  .quote-bar{
+    margin-top:12px; padding:12px 14px; border-radius:12px;
+    background:var(--gold-soft); color:#4a3813; font-weight:600; font-size:.92em; text-align:center;
+  }
+
+  /* ── 교회 소식 (항목별 파스텔 톤 구분) ── */
+  .news-list{list-style:none; margin:0; padding:0; display:grid; gap:8px;}
+  .news-list li{
+    padding:10px 13px; border-radius:12px; border-left:4px solid #c9b5e6;
+    background:#f6f1fc;
+  }
+  .news-list li:nth-child(4n+2){background:#fdf6ea; border-left-color:#e2c37d;}
+  .news-list li:nth-child(4n+3){background:#eef7f3; border-left-color:#8ec5ae;}
+  .news-list li:nth-child(4n+4){background:#fef1f4; border-left-color:#e4a8b6;}
+  .news-k{display:inline-block; font-weight:800; color:var(--deep); margin-right:6px;}
+  .special-box{
+    margin-top:14px; padding:12px 14px; border-radius:12px;
+    background:#fbf8f1; border:1px solid var(--gold); border-left:4px solid var(--gold);
+  }
+  .special-box .sp-ey{font-size:.76em; font-weight:800; color:#8f691b; letter-spacing:.04em;}
+  .special-box .sp-ti{font-weight:800; color:var(--deep); margin:2px 0 4px;}
+  .special-box .sp-de{font-size:.9em; color:var(--ink); line-height:1.55;}
+  /* 특별 강좌 안내 — 보라/라벤더 톤 */
+  .special-box.lecture{
+    background:linear-gradient(135deg, #f7f2fd 0%, #efe6fa 100%);
+    border:1px solid #c3a9e0; border-left:4px solid #7b4fa8;
+  }
+  .special-box.lecture .sp-ey{color:#6b4498;}
+  .special-box.lecture .sp-ti{font-size:1.04em;}
+  .special-box.lecture .sp-de b{color:#5b3a85;}
+  .duty-box{
+    margin-top:14px; padding:12px 14px; border-radius:12px;
+    background:var(--paper); border:1px solid var(--line); font-size:.9em;
+  }
+  .duty-box b{color:var(--deep);}
+
+  /* ── 헌금 계좌 ── */
+  .give-card{
+    background:linear-gradient(135deg, #fbf8f1 0%, #f5effa 100%);
+    border:1.5px solid var(--gold); border-radius:16px; padding:16px;
+  }
+  .give-top{display:flex; align-items:center; gap:14px; margin-bottom:12px;}
+  .give-qr{width:76px; height:76px; border-radius:10px; background:#fff; padding:4px;
+           border:1px solid var(--line); flex:none; display:block;}
+  .give-info{min-width:0;}
+  .give-ac{font-size:1.15em; font-weight:800; color:var(--deep); letter-spacing:.02em; margin:3px 0 2px;}
+  .give-ow{font-size:.88em; color:var(--muted);}
+  .copy-btn{
+    width:100%; border:0; background:var(--deep); color:#fff; cursor:pointer;
+    font:inherit; font-size:.92em; font-weight:700; padding:12px 16px; border-radius:12px;
+  }
+  .copy-btn:active{transform:scale(.99);}
+
+  /* ── 주간 재정 상세내역 버튼 ── */
+  .fin-btn{
+    display:flex; align-items:center; justify-content:center; gap:8px;
+    margin:13px 0 0; padding:13px 16px; border-radius:13px;
+    background:linear-gradient(135deg, var(--deep2) 0%, var(--deep) 100%);
+    border:1.5px solid var(--gold); color:#fff;
+    font-weight:800; font-size:.95em; letter-spacing:.01em;
+    text-decoration:none; box-shadow:0 6px 16px rgba(59,33,96,.20);
+  }
+  .fin-btn .fin-ar{color:var(--gold); font-size:1.02em; line-height:1;}
+  .fin-btn:active{transform:scale(.99);}
+  .fin-note{margin:8px 0 0; text-align:center; font-size:.78em; color:var(--muted);}
+
+  /* ── 모임 안내 ── */
+  .sec-tag{font-size:.78em; font-weight:800; color:var(--gold); letter-spacing:.06em; margin:14px 0 6px;}
+  .m-row{display:flex; justify-content:space-between; gap:10px; padding:7px 0; border-bottom:1px dashed var(--line);}
+  .m-row:last-child{border-bottom:0;}
+  .m-t{color:var(--deep); font-weight:700; white-space:nowrap;}
+
+  /* ── 이미지 카드 (악보·포스터·채널) ── */
+  .img-card{
+    position:relative;
+    background:var(--card); border:1px solid var(--line); border-radius:18px;
+    overflow:hidden; isolation:isolate; box-shadow:0 4px 14px rgba(59,33,96,.06);
+  }
+  .img-card img.full{display:block; width:100%; height:auto; border-radius:0 0 18px 18px;}
+  .img-card.score-wide{margin-left:-10px; margin-right:-10px; border-radius:14px;}
+  .img-card.score-wide .score-body{padding:12px 10px 10px; background:#fff;}
+  .img-card.score-wide img.score-sheet{display:block; width:100%; height:auto;}
+  .img-card.score-wide img.score-sheet + img.score-sheet{margin-top:12px; padding-top:12px; border-top:1px dashed var(--line);}
+  .score-meta{display:flex; justify-content:space-between; align-items:center; margin-top:8px; font-size:.76em; color:var(--mid); font-weight:600;}
+  .score-med{
+    margin-top:8px; padding:10px 12px; border-radius:10px;
+    background:#fbf8f1; border-left:3.5px solid var(--gold);
+    font-size:.86em; color:var(--ink); line-height:1.55;
+  }
+  @media (max-width:720px){
+    .img-card.score-wide, .img-card.img-bleed{margin-left:-8px; margin-right:-8px; border-radius:14px;}
+  }
+
+  /* ── 온라인 채널 둥근 박스 그리드 ── */
+  .ch-grid{display:grid; grid-template-columns:1fr 1fr; gap:7px; padding:10px 12px;}
+  .ch-box{
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; text-decoration:none; color:#fff;
+    border-radius:12px; padding:8px 6px; min-height:54px;
+    box-shadow:0 3px 10px rgba(36,28,48,.12);
+    transition:transform .14s, filter .14s;
+  }
+  .ch-box:active{transform:scale(.97); filter:brightness(.94);}
+  .ch-box.wide{grid-column:1 / -1; min-height:56px; padding:8px 10px;}
+  .ch-ico{width:20px; height:20px; margin-bottom:3px; display:flex; align-items:center; justify-content:center; flex:none;}
+  .ch-ico svg{width:19px; height:19px; display:block;}
+  .ch-ico img{width:22px; height:22px; border-radius:50%; background:#fff; display:block;}
+  .ch-name{font-size:.86em; font-weight:800; line-height:1.2;}
+  .ch-sub{font-size:.68em; opacity:.88; margin-top:1px; line-height:1.2; word-break:break-all;}
+  .ch-note{text-align:center; font-size:.74em; color:var(--muted); padding:0 12px 10px; margin:0;}
+  .ch-home{background:linear-gradient(135deg,#311b52,#4b2c75);}
+  .ch-yt{background:#ff0000;}
+  .ch-band{background:#00c73c;}
+  .ch-fbp{background:#1877f2;}
+  .ch-fbg{background:#1659b8;}
+  .ch-ig{background:linear-gradient(135deg,#f58529 0%,#dd2a7b 55%,#8134af 100%);}
+  .ch-br{background:#111111;}
+  .ch-nb{background:#03c75a;}
+  .ch-ts{background:#eb5625;}
+  .ch-ks{background:#fee500; color:#2b2100;}
+  .ch-ks .ch-sub{opacity:.78;}
+  .ch-pb{background:#1998d5;}
+
+  footer{
+    max-width:680px; margin:0 auto; padding:8px 16px 42px; text-align:center;
+    font-size:13px; color:var(--muted); line-height:1.8;
+  }
+  footer img.wm{height:15px; display:block; margin:0 auto 6px;}
+  footer .home-btn{
+    display:inline-flex; align-items:center; gap:6px; margin-top:8px;
+    padding:10px 18px; border-radius:999px; background:var(--deep); color:#fff;
+    text-decoration:none; font-weight:700; font-size:13.5px;
+  }
+
+  .toast{
+    position:fixed; left:50%; bottom:24px; transform:translateX(-50%) translateY(16px);
+    background:var(--deep); color:#fff; padding:10px 18px; border-radius:999px;
+    font-size:14px; font-weight:600; opacity:0; pointer-events:none;
+    transition:opacity .2s, transform .2s; z-index:50; box-shadow:0 6px 20px rgba(0,0,0,.22);
+  }
+  .toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+
+  /* ── 예배 순서: 성경봉독·설교 줄 강조 (연보라 파스텔 배경 + 좌측 보라 포인트) ── */
+  .ws-list li.ws-hl{
+    margin:5px 0; padding:10px 12px 10px 14px;
+    background:linear-gradient(135deg,#faf7fe 0%, #f1e9fb 55%, #e9ddf7 100%);
+    border:1px solid #dccff0; border-left:5px solid #7b4fa8; border-radius:12px;
+    box-shadow:0 3px 10px rgba(59,33,96,.07);
+    align-items:center; gap:10px;
+  }
+  .ws-list li.ws-hl .ws-k{font-size:1.1em; font-weight:800; color:#4d2c78;}
+  .ws-list li.ws-hl .ws-v{font-size:1.1em; font-weight:700; color:var(--deep); line-height:1.45; min-width:0;}
+  .ws-list li.ws-hl .ws-who{font-size:.84em; font-weight:600; color:#6f5d8c;}
+  /* ── 설교 제목: 굵은 명조체로 통일 (표지 · 예배 순서 설교 줄 · 설교 요약) ── */
+  .cover h1, #sermon .card-head h2, .ws-list li.ws-hl .ws-sermon-ti{
+    font-family:"Noto Serif KR","Gowun Batang","Nanum Myeongjo","AppleMyungjo",serif;
+    font-weight:800;
+  }
+  .ws-list li.ws-hl .ws-sermon-ti{letter-spacing:-.01em;}
+  @media (max-width:400px){
+    .ws-list li.ws-hl{padding:9px 10px 9px 11px; gap:8px;}
+    .ws-list li.ws-hl .ws-k, .ws-list li.ws-hl .ws-v{font-size:1.08em;}
+  }
+
+  /* ── 2026-12-20 시안: 특별 안내 강조 박스 ── */
+  .special-box.star{
+    position:relative; margin-top:18px; padding:18px 16px 16px; border-radius:16px;
+    border:2px solid #c08a2a; border-left:6px solid #a3272f;
+    background:linear-gradient(135deg,#fffaf0 0%, #fcecc6 55%, #f7d998 100%);
+    box-shadow:0 8px 22px rgba(163,60,30,.16);
+  }
+  .special-box.star .sp-badge{
+    display:inline-flex; align-items:center; gap:5px; margin-bottom:8px;
+    padding:4px 12px; border-radius:999px; font-size:.78em; font-weight:800; letter-spacing:.05em;
+    color:#fff; background:linear-gradient(135deg,#a3272f 0%,#cf4a2e 100%);
+    box-shadow:0 3px 8px rgba(163,39,47,.28);
+  }
+  .special-box.star .sp-ti{font-size:1.30em; font-weight:800; color:#5c1a1f; margin:0 0 6px; letter-spacing:-.01em;}
+  .special-box.star .sp-when{display:inline-block; font-size:.9em; font-weight:800; color:#8a4a10;
+    background:rgba(255,255,255,.75); border:1px solid rgba(192,138,42,.55); border-radius:999px; padding:3px 11px; margin:0 0 9px;}
+  .special-box.star .sp-de{font-size:.92em; color:#3c2410; line-height:1.62;}
+  .special-box.star .sp-de b{color:#8a2a1f;}
+  .special-box.lecture{
+    position:relative; margin-top:14px; padding:18px 16px 16px; border-radius:16px;
+    border:2px solid #c9a95a; border-left:6px solid #e7c980;
+    background:linear-gradient(135deg,#241746 0%, #3b2160 55%, #4f2f81 100%);
+    box-shadow:0 8px 22px rgba(36,20,70,.28);
+  }
+  .special-box.lecture .sp-badge{
+    display:inline-flex; align-items:center; gap:5px; margin-bottom:8px;
+    padding:4px 12px; border-radius:999px; font-size:.78em; font-weight:800; letter-spacing:.05em;
+    color:#2a1749; background:linear-gradient(135deg,#f3dfa4 0%,#e7c980 100%);
+  }
+  .special-box.lecture .sp-ti{font-size:1.28em; font-weight:800; color:#fff; margin:0 0 6px;}
+  .special-box.lecture .sp-when{display:inline-block; font-size:.9em; font-weight:800; color:#f3dfa4;
+    background:rgba(255,255,255,.10); border:1px solid rgba(231,201,128,.55); border-radius:999px; padding:3px 11px; margin:0 0 9px;}
+  .special-box.lecture .sp-de{font-size:.92em; color:#f2eaff; line-height:1.62;}
+  .special-box.lecture .sp-de b{color:#f3dfa4;}
+  /* ── 송구영신예배 강조 박스 (밤하늘·별빛) ── */
+  .special-box.watchnight{
+    position:relative; margin-top:14px; padding:18px 16px 16px; border-radius:16px; overflow:hidden;
+    border:2px solid #d9b25a; border-left:6px solid #f0cf7a;
+    background:
+      radial-gradient(1.6px 1.6px at 12% 20%, rgba(255,246,208,.95), transparent 60%),
+      radial-gradient(1.3px 1.3px at 26% 12%, rgba(255,246,208,.75), transparent 60%),
+      radial-gradient(1.5px 1.5px at 84% 18%, rgba(255,246,208,.9), transparent 60%),
+      radial-gradient(1.2px 1.2px at 92% 56%, rgba(255,246,208,.7), transparent 60%),
+      radial-gradient(1.3px 1.3px at 8% 78%, rgba(255,246,208,.6), transparent 60%),
+      radial-gradient(140px 100px at 86% 4%, rgba(255,224,138,.30), transparent 70%),
+      linear-gradient(150deg,#0f1a3d 0%, #1c2c62 55%, #34306f 100%);
+    box-shadow:0 8px 22px rgba(15,26,61,.34);
+  }
+  .special-box.watchnight::after{
+    content:"✦　✧　✦"; position:absolute; top:13px; right:14px;
+    font-size:.8em; letter-spacing:.12em; color:rgba(255,233,168,.78); pointer-events:none;
+  }
+  .special-box.watchnight .sp-badge{
+    display:inline-flex; align-items:center; gap:5px; margin-bottom:8px;
+    padding:4px 12px; border-radius:999px; font-size:.78em; font-weight:800; letter-spacing:.05em;
+    color:#2a2050; background:linear-gradient(135deg,#fbe9b0 0%,#e9c66c 100%);
+    box-shadow:0 3px 8px rgba(0,0,0,.25);
+  }
+  .special-box.watchnight .sp-ti{font-size:1.30em; font-weight:800; color:#fff; margin:0 0 6px; letter-spacing:-.01em;}
+  .special-box.watchnight .sp-when{display:inline-block; font-size:.9em; font-weight:800; color:#ffe6a3;
+    background:rgba(255,255,255,.10); border:1px solid rgba(240,207,122,.6); border-radius:999px; padding:3px 11px; margin:0 0 9px;}
+  .special-box.watchnight .sp-de{font-size:.92em; color:#e8ecff; line-height:1.62;}
+  .special-box.watchnight .sp-prep{
+    display:inline-flex; align-items:center; gap:6px; margin-top:10px; padding:6px 12px;
+    border-radius:10px; background:rgba(240,207,122,.14); border:1px dashed rgba(240,207,122,.7);
+    color:#ffe9a8; font-size:.88em; font-weight:700;
+  }
+  .special-box.watchnight .sp-prep b{
+    display:inline-block; padding:1px 7px; border-radius:6px;
+    background:#f0cf7a; color:#2a2050; font-size:.88em; font-weight:800;
+  }
+
+  /* ── 후원 감사 인사 카드 ── */
+  .thanks-box{
+    margin-top:4px; padding:20px 16px 16px; border-radius:16px; text-align:center;
+    background:linear-gradient(160deg,#fbf8f1 0%, #f5eefb 60%, #efe4fa 100%);
+    border:1.5px solid var(--gold);
+  }
+  .thanks-heart{font-size:1.5em; color:#c09a4e; line-height:1;}
+  .thanks-title{
+    font-family:"Gowun Batang","Noto Serif KR","Nanum Myeongjo","AppleMyungjo",serif;
+    font-size:1.8em; font-weight:700; margin:4px 0 12px; letter-spacing:.08em;
+    background:linear-gradient(180deg,#5a3a1e 0%, #a8742a 55%, #c79a44 100%);
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  }
+  .thanks-box p{margin:0 0 10px; font-size:.95em; text-align:left; line-height:1.68;}
+  .thanks-box p b{color:var(--deep);}
+  .thanks-quote{
+    margin-top:12px; padding:12px 14px; border-radius:12px; background:#fff;
+    border:1px dashed var(--gold); font-size:.9em; color:#4a3813; font-weight:600; line-height:1.6;
+  }
+
+  /* ── 교회 소식: 온라인 재정 열람 사이트 개설 안내 (QR·바로가기) ── */
+  .news-list li.news-fin{
+    padding:14px 14px 13px 15px; border-left:5px solid #7b4fa8; border-radius:14px;
+    background:linear-gradient(135deg,#fbf7ff 0%, #f3eafc 52%, #fbf3e2 100%);
+    box-shadow:0 5px 14px rgba(59,33,96,.10);
+  }
+  .news-fin .nf-head{display:flex; align-items:center; gap:7px; flex-wrap:wrap;}
+  .news-fin .nf-ti{font-weight:800; color:var(--deep); font-size:1.04em;}
+  .news-fin .nf-pill{
+    display:inline-block; padding:2px 9px; border-radius:999px; font-size:.68em; font-weight:800;
+    color:#fff; background:linear-gradient(135deg,#4d2c78 0%,#7b4fa8 100%); letter-spacing:.02em;
+  }
+  .news-fin .nf-de{margin:6px 0 10px; font-size:.93em; line-height:1.66; color:var(--ink);}
+  .news-fin .nf-qrrow{
+    display:flex; align-items:center; gap:12px; padding:10px 12px;
+    background:rgba(255,255,255,.82); border:1px solid var(--line); border-radius:12px;
+  }
+  .news-fin .nf-qr{
+    width:86px; height:86px; flex:none; display:block; background:#fff; padding:4px;
+    border:1px solid var(--line); border-radius:10px;
+  }
+  .news-fin .nf-qrnote{min-width:0;}
+  .news-fin .nf-qrnote .nf-ey{display:block; font-size:.70em; font-weight:800; color:#8f691b; letter-spacing:.06em;}
+  .news-fin .nf-qrnote b{display:block; font-size:.92em; color:var(--deep); margin:2px 0 3px; line-height:1.4;}
+  .news-fin .nf-qrnote span:not(.nf-ey){display:block; font-size:.82em; color:var(--muted); line-height:1.5;}
+  .news-fin .nf-btn{margin:10px 0 0; padding:12px 14px; font-size:.92em;}
+  .news-fin .nf-more{margin:8px 0 0; text-align:center; font-size:.8em; color:var(--muted);}
+  .news-fin .nf-more a{color:var(--deep); font-weight:800; text-decoration:underline; text-underline-offset:2px;}
+
+  /* ── 2027 보라! 캠프 포스터: iOS 사파리에서 둥근 overflow:hidden 카드에 잘리지 않도록
+        카드 클립을 끄고 이미지를 width 100%·height auto로 온전히 보여 준다 (2026-12-18) ── */
+  #camp-poster{overflow:visible; isolation:auto;}
+  #camp-poster .img-cap{border-radius:17px 17px 0 0;}
+  #camp-poster img.camp-poster-img{display:block; width:100%; max-width:100%; height:auto; min-height:0;}
+  #camp-poster img.camp-poster-img + img.camp-poster-img{margin-top:0;}
+  #camp-poster img.full{border-radius:0 0 18px 18px;}
+
+  /* ── 2026-12-19 확정: 악보 섹션(날것 악보 + 교회 로고 워터마크) — 타이틀바 아래 ~1cm, 악보 아래 ~1cm ── */
+  .img-card.score-raw .score-body{padding:36px 0 22px; background:#fff;}
+  .img-card.score-raw .score-body img.score-sheet{display:block; width:100%; height:auto;}
+  /* 악보 바로 아래(16px) 설명 박스 — 카드형과 같은 흰 상자 + 금색 왼줄, 우측 키 표기 */
+  .img-card.score-raw .score-med{margin:16px 10px 0; padding:10px 12px 12px 13px; background:#fff; font-size:1em;
+    border-left:4px solid #c9a227; border-top:1px solid #ebe3f4;
+    border-right:1px solid #ebe3f4; border-bottom:1px solid #ebe3f4;}
+  .img-card.score-raw .score-key{margin:0 2px 5px 0; text-align:right; font-size:.8em; line-height:1.3;
+    color:#7a5ca0; letter-spacing:.02em;}
+  .img-card.score-raw .score-med p{margin:0; font-size:1em; line-height:1.58; color:#3b3346;}
+  .img-card.score-raw .score-key,
+  .img-card.score-raw .score-med{font-family:"NanumMyeongjoScore","Nanum Myeongjo","Noto Serif KR",serif; font-weight:700;}
+  .img-card.score-raw .img-cap{border-bottom:2px solid var(--gold);}
+  /* 악보 섹션 제목·부제·설명은 나눔명조 Bold (배포: assets/fonts/NanumMyeongjo-Bold.ttf) */
+  @font-face{font-family:"NanumMyeongjoScore"; src:url("../assets/fonts/NanumMyeongjo-Bold.ttf") format("truetype"); font-weight:700 900; font-display:swap;}
+  .img-card.score-raw .img-cap .card-ey,
+  .img-card.score-raw .img-cap h2,
+  .img-card.score-raw .img-cap p{font-family:"NanumMyeongjoScore","Nanum Myeongjo","Noto Serif KR",serif; font-weight:700;}
+
+  /* ── 2026-12-19 추가: 2026 성탄절 선물 나눔 안내 (work/gift_preview/web390_gift.html 확정 시안) ── */
+  #christmas-gift .card-head h2{font-family:"NanumMyeongjoScore","Nanum Myeongjo","Noto Serif KR",serif; font-weight:700;}
+  .g-hello{font-size:1em; font-weight:800; color:var(--deep); text-align:center; line-height:1.5; margin:0 0 4px;}
+  .g-intro{font-size:.93em; color:var(--ink); line-height:1.64; margin:0; text-align:center;}
+  .g-orn{display:flex; align-items:center; justify-content:center; gap:8px; margin:11px 0 10px;
+    color:#c09a4e; font-size:12px; line-height:1;}
+  .g-orn span{display:block; width:74px; height:1px; background:linear-gradient(90deg,rgba(192,154,78,0),#c09a4e);}
+  .g-orn span:last-child{background:linear-gradient(90deg,#c09a4e,rgba(192,154,78,0));}
+  .gift-list{list-style:none; margin:0; padding:0; display:grid; gap:7px;}
+  .gift-list li{
+    display:flex; align-items:flex-start; gap:9px;
+    padding:9px 11px 9px 10px; border-radius:12px; border-left:4px solid #c9b5e6;
+    background:#f6f1fc; font-size:.92em; line-height:1.56; color:var(--ink);
+  }
+  .gift-list li:nth-child(4n+2){background:#fdf6ea; border-left-color:#e2c37d;}
+  .gift-list li:nth-child(4n+3){background:#eef7f3; border-left-color:#8ec5ae;}
+  .gift-list li:nth-child(4n+4){background:#fef1f4; border-left-color:#e4a8b6;}
+  .g-no{
+    flex:none; width:22px; height:22px; border-radius:50%; margin-top:2px;
+    display:flex; align-items:center; justify-content:center;
+    background:linear-gradient(135deg,#3b2160,#6b4a92); color:#f8e7bd;
+    font-size:.74em; font-weight:800; line-height:1;
+  }
+  .gift-list li > div{text-wrap:balance;}
+  .g-k{font-weight:800; color:var(--deep); margin-right:4px;}
+  .g-k::after{content:":"; color:#c09a4e; margin-left:1px;}
+  .g-bye{
+    margin:12px 0 0; padding:12px 14px; border-radius:12px; text-align:center;
+    background:linear-gradient(135deg, var(--deep) 0%, #4f2f81 100%);
+    color:#fdfbf6; font-size:.93em; line-height:1.6; box-shadow:0 6px 16px rgba(59,33,96,.18);
+  }
+  .g-bye b{display:block; margin-top:1px; font-family:"NanumMyeongjoScore","Nanum Myeongjo","Noto Serif KR",serif;
+    font-weight:700; font-size:1.18em; color:#e7c980; letter-spacing:.01em;}
+  .g-art{
+    height:236px; margin:14px -18px -20px; position:relative; z-index:0;
+    background:url("../assets/christmas_gift_bg.png") center bottom/100% auto no-repeat;
+    -webkit-mask-image:linear-gradient(to bottom, transparent 0%, #000 30%, #000 100%);
+    mask-image:linear-gradient(to bottom, transparent 0%, #000 30%, #000 100%);
+  }
+
+  /* ══════ 2026-12-25 성탄감사예배 특별 주보 시안 추가분 (표지·타이틀 바: 올려주신 원본 사진의 딥 에메랄드/딥 틸 + 샴페인 골드 · 페이지 배경/카드: 연한 파스텔 화이트·민트) ══════ */
+  /* 2026-12-23 수정(목사님 지시): 사진 위로 글자를 중간 부분까지 끌어올리고, 사진과 배경이 겹치는 경계를 다중 스톱 그라데이션으로 자연스럽게 잇는다.
+     · 표지 사진은 카드 상단에 절대배치(전폭·원본 비율 714:400)로 깔고, 글자 묶음(.cover-body)은 padding-top(가로폭의 %)만큼 내려와 사진 중간(약 40% 지점)부터 사진 위에 겹쳐 올라간다.
+     · 사진 하단에는 투명 → 반투명 → 불투명 짙은 초록(#0b2b2e) 다중 스톱 그라데이션을 덮어, 사진이 끝나는 경계선 없이 카드 배경으로 이어지게 하고 원본 사진 맨 아래의 잔재(하단 2.5% 갈색 띠)도 가린다.
+     · 카드 바탕의 위쪽은 사진 끝 색(#0b2b2e)과 같게 두어 경계에서 색 차이가 나지 않는다. */
+  .cover.cover-christmas{
+    position:relative; isolation:isolate;
+    padding:22.5% 20px 24px;
+    background:
+      radial-gradient(320px 220px at 12% 76%, rgba(66,128,120,.22), transparent 72%),
+      radial-gradient(260px 180px at 90% 72%, rgba(44,108,102,.16), transparent 72%),
+      radial-gradient(380px 250px at 50% 112%, rgba(24,84,82,.34), transparent 76%),
+      linear-gradient(180deg, #0b2b2e 0%, #0b2b2e 64%, #0a282b 84%, #072023 100%);
+    color:#f4f8f6;
+    border:1px solid rgba(242,214,138,.58);
+    box-shadow:0 14px 34px rgba(9,34,37,.34);
+  }
+  /* 표지 아트 — 원본 사진을 전폭·원본 비율(714:400) 그대로 카드 상단에 깔아 상단 전나무 가지·골드 오너먼트·빛망울이 잘리지 않게 유지 */
+  .cover.cover-christmas .cover-art{
+    position:absolute; top:0; left:0; right:0; margin:0; z-index:0;
+    aspect-ratio:714 / 400; overflow:hidden; pointer-events:none;
+  }
+  .cover.cover-christmas .cover-art img{
+    position:absolute; inset:0; display:block; width:100%; height:100%;
+    max-height:none; object-fit:cover; object-position:center top;
+    -webkit-mask-image:none; mask-image:none;
+  }
+  /* 사진 하단 페더링 — 투명(0~32%) → 반투명 → 불투명 짙은 초록(90%~). 사진 아래 경계가 보이지 않게 카드 바탕색과 정확히 맞춘다. */
+  .cover.cover-christmas .cover-art::after{
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background:linear-gradient(to bottom,
+      rgba(11,43,46,0) 0%,
+      rgba(11,43,46,0) 32%,
+      rgba(11,43,46,.16) 40%,
+      rgba(11,43,46,.36) 48%,
+      rgba(11,43,46,.56) 56%,
+      rgba(11,43,46,.75) 64%,
+      rgba(11,43,46,.89) 73%,
+      rgba(11,43,46,.96) 82%,
+      #0b2b2e 90%,
+      #0b2b2e 100%);
+  }
+  /* 글자 묶음 — 사진 위로 올라온다(z-index 2). */
+  .cover.cover-christmas .cover-body{position:relative; z-index:2;}
+  /* 인쇄된 성탄 카드처럼 안쪽 샴페인 골드 해어라인 둘레 */
+  .cover.cover-christmas::before{
+    content:""; position:absolute; inset:7px; border-radius:14px;
+    border:1px solid rgba(242,214,138,.42); pointer-events:none; z-index:3;
+  }
+  .cover.cover-christmas .welcome-wrap{margin:0 auto 8px;}
+  .cover .cover-orn{
+    font-size:1.45em; letter-spacing:.42em; color:#f2d68a; line-height:1;
+    margin:2px 0 4px; text-shadow:0 1px 10px rgba(0,0,0,.35);
+  }
+  .cover.cover-christmas .cover-orn{font-size:1.05em; margin:1px 0 7px; text-shadow:0 1px 10px rgba(0,0,0,.62);}
+  .cover .welcome-line{background:linear-gradient(90deg, transparent, rgba(242,214,138,.88));}
+  .cover .welcome-line.right{background:linear-gradient(90deg, rgba(242,214,138,.88), transparent);}
+  .cover .welcome{
+    background:linear-gradient(180deg,#fffdf5 0%, #f7e2a6 55%, #e2bd6c 100%);
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+    filter:drop-shadow(0 2px 10px rgba(0,0,0,.55)) drop-shadow(0 1px 2px rgba(0,0,0,.38));
+  }
+  .cover .slogan{color:#f3e7c2; text-shadow:0 1px 8px rgba(0,0,0,.62);}
+  .cover h1{text-shadow:0 2px 18px rgba(0,0,0,.55), 0 1px 3px rgba(0,0,0,.45); color:#ffffff;}
+  .cover .cover-tag{
+    display:inline-block; margin:12px auto 0; padding:4px 14px; border-radius:999px;
+    font-size:.8em; font-weight:800; letter-spacing:.06em; color:#0f3235;
+    background:linear-gradient(135deg,#f8ebc2 0%,#e7cf90 100%);
+    box-shadow:0 3px 12px rgba(0,0,0,.34);
+  }
+  .cover .season{
+    color:#f6f3e6; border:1px solid rgba(255,255,255,.44);
+    background:rgba(9,34,37,.52);
+    text-shadow:0 1px 5px rgba(0,0,0,.5);
+  }
+  .cover .ref{color:#f2d68a; text-shadow:0 1px 8px rgba(0,0,0,.6);}
+  .cover .cta{color:rgba(255,255,255,.94); text-shadow:0 1px 8px rgba(0,0,0,.58);}
+  .cover .cta b{display:block; margin-top:3px; color:#ffffff; font-weight:800;}
+  .cover .cta .cta-flow{display:block; margin-top:7px; font-size:.9em; color:#f2d68a; font-weight:700;}
+  .cover .btn-gold{background:linear-gradient(135deg,#f4e0a4 0%,#dcbf74 100%); color:#0f3235; box-shadow:0 4px 14px rgba(0,0,0,.30);}
+  .cover .btn-line{background:rgba(255,255,255,.10); color:#ffffff; border:1px solid rgba(242,214,138,.62);}
+  .cover .foot img.cover-banner{box-shadow:0 4px 14px rgba(0,0,0,.36); border:1px solid rgba(242,214,138,.30);}
+
+  /* 찬송 확정 전 자리 표시 */
+  .ph{
+    display:inline-block; padding:1px 7px; border-radius:999px;
+    font-size:.76em; font-weight:700; color:#8f691b;
+    background:#fbf3e0; border:1px dashed #d9b25a; white-space:nowrap;
+  }
+  .ph-empty{padding:30px 18px 28px; text-align:center;}
+  .ph-empty .ph-k{
+    display:inline-block; font-size:.82em; font-weight:800; letter-spacing:.04em; color:#8f691b;
+    background:#fbf3e0; border:1px dashed #d9b25a; border-radius:999px; padding:4px 12px;
+  }
+  .ph-empty .ph-ti{
+    font-family:"NanumMyeongjoScore","Nanum Myeongjo","Noto Serif KR",serif; font-weight:700;
+    font-size:1.16em; color:var(--deep); margin:12px 0 6px;
+  }
+  .ph-empty p{margin:0 auto; max-width:470px; font-size:.94em; color:var(--muted); line-height:1.66;}
+
+  /* 예배 마침 후 순서 (2부 선물교환 → 3부 밥상공동체) */
+  .x-divider{
+    display:flex; align-items:center; gap:10px; margin:20px 0 12px;
+    color:#8a4a10; font-size:.8em; font-weight:800; letter-spacing:.06em; white-space:nowrap;
+  }
+  .x-divider::before, .x-divider::after{content:""; flex:1 1 auto; height:1.5px; border-radius:2px;
+    background:linear-gradient(90deg, rgba(192,138,42,.12), rgba(192,138,42,.6));}
+  .x-divider::after{background:linear-gradient(90deg, rgba(192,138,42,.6), rgba(192,138,42,.12));}
+  .x-steps{list-style:none; margin:0; padding:0; display:grid; gap:9px;}
+  .x-step{
+    display:flex; align-items:flex-start; gap:12px; padding:13px 14px; border-radius:14px;
+    background:linear-gradient(135deg,#fffaf0 0%, #fcecc6 100%);
+    border:1.5px solid #d9b25a; border-left:5px solid #a3272f;
+  }
+  .x-no{
+    flex:none; width:26px; height:26px; border-radius:50%; margin-top:1px;
+    display:flex; align-items:center; justify-content:center;
+    background:linear-gradient(135deg,#a3272f 0%,#cf4a2e 100%); color:#fff;
+    font-size:.82em; font-weight:800; line-height:1; box-shadow:0 3px 8px rgba(163,39,47,.25);
+  }
+  .x-step .x-ti{font-weight:800; font-size:1.04em; color:#5c1a1f; margin:0 0 2px;}
+  .x-step .x-de{font-size:.92em; color:#3c2410; line-height:1.58;}
+  .x-ti .x-who{
+    display:inline-block; margin-left:5px; padding:1px 9px; border-radius:999px;
+    font-size:.76em; font-weight:800; letter-spacing:.01em; vertical-align:.14em; white-space:nowrap;
+    color:#123c3f; background:linear-gradient(135deg,#f6e9c2 0%,#e7d091 100%); border:1px solid rgba(201,168,94,.55);
+  }
+  #scripture .vn{min-width:2.5em;}
+
+  /* ══════ 성탄절 예전색(흰색) 전체 테마 — 대림절 보라 제거 · 연한 파스텔 틸/세이지 + 샴페인 골드 ══════ */
+  :root{
+    --deep:#17423f; --deep2:#0f3133; --mid:#2d6a66; --gold:#c9a85e; --gold-soft:#faf4e2;
+    --paper:#f3faf7; --card:#ffffff; --ink:#22322f; --muted:#5d746f; --line:#dcebe5;
+  }
+  body{background:linear-gradient(180deg,#fbfefc 0%, #f2f9f6 46%, #edf7f3 100%);}
+  .topbar{background:rgba(250,253,251,.94); border-bottom:1px solid rgba(201,168,94,.55); box-shadow:0 1px 0 rgba(201,168,94,.14);}
+  .tb-date{color:#7a6327;}
+  .nav-arrow{box-shadow:0 1px 3px rgba(31,74,71,.10);}
+  .pager button{background:rgba(255,255,255,.78); color:rgba(18,60,63,.74); border:1px solid rgba(150,196,186,.55);}
+  .pager button.on{background:linear-gradient(135deg,#123c3f 0%,#286362 100%); color:#f8edc9; border-color:rgba(217,189,124,.92); box-shadow:0 0 0 1px rgba(217,189,124,.34);}
+  .card{box-shadow:0 4px 14px rgba(31,74,71,.06);}
+  .img-card{box-shadow:0 4px 14px rgba(31,74,71,.07);}
+  /* 타이틀 바 — 올려주신 사진에서 뽑은 딥 에메랄드/딥 틸 그라데이션 + 흰 제목 · 연한 민트/샴페인 골드 부제 · 샴페인 골드 하단선 */
+  .card-head, .img-card .img-cap{
+    background:
+      radial-gradient(240px 120px at 90% -12%, rgba(242,214,138,.16), transparent 70%),
+      linear-gradient(135deg, #123c3f 0%, #1d5254 58%, #286362 100%);
+    border-bottom:2px solid #d9bd7c;
+  }
+  .card-ey{color:#f2d68a;}
+  .card-head h2, .img-card .img-cap h2{color:#ffffff;}
+  .card-head .sub, .img-card .img-cap p{color:#cfe6df;}
+  .card-head .sub-time{color:#f2d68a;}
+  .img-card.score-raw .img-cap{border-bottom:2px solid #d9bd7c;}
+  .ws-link{color:#14514c; text-decoration-color:#8ec3b8; -webkit-tap-highlight-color:rgba(20,81,76,.12);}
+  .ws-link:hover, .ws-link:active{color:#0f3c39; text-decoration-color:#0f3c39;}
+  .ws-link::after{color:#2a766e;}
+  .ws-list li.ws-hl{
+    background:linear-gradient(135deg,#f7fdfb 0%, #e9f6f2 55%, #dff1ec 100%);
+    border:1px solid #cfe7e0; border-left:5px solid #1d5254;
+    box-shadow:0 3px 10px rgba(18,60,63,.10);
+  }
+  .ws-list li.ws-hl .ws-k{color:#143f3d;}
+  .ws-list li.ws-hl .ws-v{color:var(--deep);}
+  .ws-list li.ws-hl .ws-who{color:#4f7772;}
+  .close-box{background:#eff8f5; border:1px solid #d5e9e3;}
+  /* 예배 및 모임 안내 — 요일·구분 타이틀을 황토색 글자 대신 연한 파스텔 바로 */
+  #meetings .sec-tag{
+    display:flex; align-items:center; gap:8px;
+    margin:16px 0 8px; padding:6px 12px 6px 11px; border-radius:10px;
+    font-size:.82em; font-weight:800; letter-spacing:.05em;
+    color:#134b46; background:linear-gradient(135deg,#e9f6f2 0%,#d6eee8 100%);
+    border:1px solid #bae0d6; border-left:4px solid #3d8079;
+  }
+  #meetings .sec-tag.st-christmas{
+    background:linear-gradient(135deg,#fbf6e9 0%,#f5e9cf 100%);
+    border-color:#e6d5ad; border-left-color:#c9a85e;
+  }
+  #meetings .sec-tag.st-sunday{
+    background:linear-gradient(135deg,#e9f6f2 0%,#d6eee8 100%);
+    border-color:#bae0d6; border-left-color:#3d8079;
+  }
+  #meetings .sec-tag.st-wednesday{
+    background:linear-gradient(135deg,#eef8f1 0%,#ddf1e5 100%);
+    border-color:#c2e2cc; border-left-color:#5a9e86;
+  }
+  #meetings .sec-tag.st-weekly{
+    background:linear-gradient(135deg,#eaf5f6 0%,#d9eef0 100%);
+    border-color:#bfe0e4; border-left-color:#4a8f96;
+  }
+  .news-list li{background:#eef8f5; border-left-color:#94c8bd;}
+  .news-list li:nth-child(4n+2){background:#fdf7ea; border-left-color:#dfc17c;}
+  .news-list li:nth-child(4n+3){background:#f0f8f1; border-left-color:#9ac7a8;}
+  .news-list li:nth-child(4n+4){background:#fdf1f3; border-left-color:#e4adb9;}
+  .special-box.lecture{
+    background:linear-gradient(135deg,#f6fcfa 0%, #e7f5f0 55%, #fbf6e8 100%);
+    border:2px solid #d6c08b; border-left:6px solid #6fa79d;
+    box-shadow:0 8px 22px rgba(31,74,71,.10);
+  }
+  .special-box.lecture .sp-badge{color:#1d3f3b; background:linear-gradient(135deg,#f5e7bd 0%,#e3c97e 100%);}
+  .special-box.lecture .sp-ti{color:#1b4441;}
+  .special-box.lecture .sp-when{color:#87671f; background:rgba(255,255,255,.78); border:1px solid rgba(200,166,85,.6);}
+  .special-box.lecture .sp-de{color:#2c4b47;}
+  .special-box.lecture .sp-de b{color:#1b5a52;}
+  .special-box.watchnight{
+    border:2px solid #d9c188; border-left:6px solid #e6cd90;
+    background:
+      radial-gradient(1.6px 1.6px at 12% 20%, rgba(255,246,208,.95), transparent 60%),
+      radial-gradient(1.3px 1.3px at 26% 12%, rgba(255,246,208,.75), transparent 60%),
+      radial-gradient(1.5px 1.5px at 84% 18%, rgba(255,246,208,.9), transparent 60%),
+      radial-gradient(1.2px 1.2px at 92% 56%, rgba(255,246,208,.7), transparent 60%),
+      radial-gradient(1.3px 1.3px at 8% 78%, rgba(255,246,208,.6), transparent 60%),
+      radial-gradient(140px 100px at 86% 4%, rgba(255,224,138,.30), transparent 70%),
+      linear-gradient(150deg,#0e2a2d 0%, #164447 55%, #245b56 100%);
+    box-shadow:0 8px 22px rgba(14,42,45,.32);
+  }
+  .special-box.watchnight .sp-badge{color:#173a37; background:linear-gradient(135deg,#fbe9b0 0%,#e9c66c 100%);}
+  .special-box.watchnight .sp-when{color:#ffe6a3; border:1px solid rgba(240,207,122,.6);}
+  .news-list li.news-fin{
+    border-left:5px solid #6fa79d;
+    background:linear-gradient(135deg,#f7fdfb 0%, #e9f6f2 52%, #fbf5e6 100%);
+    box-shadow:0 5px 14px rgba(31,74,71,.10);
+  }
+  .news-fin .nf-pill{color:#1b423e; background:linear-gradient(135deg,#e8d391 0%, #cdb063 100%);}
+  .news-fin .nf-more a{color:#1e5f58;}
+  .give-card{background:linear-gradient(135deg,#fbfaf2 0%, #eef8f4 100%);}
+  .fin-btn{background:linear-gradient(135deg,#123c3f 0%, #286362 100%); box-shadow:0 6px 16px rgba(18,60,63,.22);}
+  .ch-home{background:linear-gradient(135deg,#123c3f,#286362);}
+  .thanks-box{background:linear-gradient(160deg,#fbfaf2 0%, #f0f9f5 60%, #e6f4ef 100%);}
+  .img-card.score-raw .score-med{border-top:1px solid var(--line); border-right:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .img-card.score-raw .score-key{color:#3f7a72;}
+  .img-card.score-raw .score-med p{color:#2f4340;}
+  .gift-list li{background:#eef8f5; border-left-color:#94c8bd;}
+  .g-no{background:linear-gradient(135deg,#1d5254,#3d8079); color:#f7e8bd;}
+  .g-bye{background:linear-gradient(135deg,#123c3f 0%, #286362 100%); box-shadow:0 6px 16px rgba(18,60,63,.20);}
+  /* 특별 안내 박스 — 파스텔 틸·골드 */
+  .special-box.star{
+    border:2px solid #d3ba80; border-left:6px solid #5f9e94;
+    background:linear-gradient(135deg,#fbfefd 0%, #eef8f4 55%, #fbf3df 100%);
+    box-shadow:0 8px 22px rgba(31,74,71,.12);
+  }
+  .special-box.star .sp-badge{
+    color:#1b423e; background:linear-gradient(135deg,#f0dfa8 0%,#d9bd72 100%);
+    box-shadow:0 3px 8px rgba(180,150,80,.28);
+  }
+  .special-box.star .sp-ti{color:#1b4441;}
+  .special-box.star .sp-when{color:#87671f; background:rgba(255,255,255,.8); border:1px solid rgba(200,166,85,.55);}
+  .special-box.star .sp-de{color:#2c4b47;}
+  .special-box.star .sp-de b{color:#1b5a52;}
+  .x-divider{color:#8a6c2c;}
+  .x-step{
+    background:linear-gradient(135deg,#fbfefc 0%, #eef8f4 100%);
+    border:1.5px solid #d3ba80; border-left:5px solid #5f9e94;
+  }
+  .x-no{background:linear-gradient(135deg,#1d5254 0%,#357872 100%); color:#fff; box-shadow:0 3px 8px rgba(18,60,63,.25);}
+  .x-step .x-ti{color:#1b4441;}
+  .x-step .x-de{color:#2c4b47;}
+
+  /* ══════ 찬송 악보 섹션 — 설교후찬양 「우리 오늘 눈물로」(#tears) · 2부 찬양 「예수 우리들의 밝은 빛」(#bright-light) · 주기도문송 635장(#hymn635) ══════ */
+  /* 악보 좌우 여백 — 악보가 너무 크게 보이지 않고 안정감 있게 좌우 20px를 둔다.
+     · 기준: .score-wide/.score-body 좌우 패딩 20px + 악보 이미지 width 100% (설명 상자도 같은 20px 선에 맞춤).
+     · 모바일(≤740px)은 카드가 화면 좌우 끝까지 닿아 우측 고정 페이지 번호(.pager, 폭 약 23px·right 6px)가 악보 위에 겹치므로
+       같은 카드 안쪽 기준 좌우 30px로 넓힌다(pager가 우측 여백 안에 들어와 글자·세로줄과 겹치지 않음).
+     · 악보 그림은 좌우 흰 여백 없이 판면이 패딩 선을 꽉 채우므로 width:100% 그대로 둔다.
+     · 2026-12-24: 3쪽 악보를 설교후찬양 「예수 우리들의 밝은 빛」(#bright-light)으로 교체했고, 저녁에 4쪽 주기도문송 635장(#hymn635)을 더했다.
+     · 2026-12-25: 1부 설교후찬양을 「우리 오늘 눈물로」(원제: 우리 함께 보리라 · 고형원)로 바꾸며 3쪽 악보 섹션을 #tears로 교체했다(4쪽 #bright-light는 2부 선물교환 찬양, 5쪽 #hymn635). */
+  .img-card.score-wide .score-body{padding:12px 20px 10px; background:#fff;}
+  .img-card.score-raw .score-body{padding:26px 20px 18px; background:#fff; overflow:hidden;}
+  .img-card.score-raw .score-med{margin:16px 0 0;}
+
+  /* 로고 워터마크는 메인 주보처럼 악보 판면(.score-frame) 정중앙에 오도록 카드(body) 기준 워터마크는 끈다.
+     (메인 규칙: .img-card.has-wmk::after{top:56%} — 카드 높이의 56%가 워터마크 중심 → body 기준 calc(56% - 46px), 46px=타이틀바 높이의 44%) */
+  #tears.has-wmk::after, #bright-light.has-wmk::after, #hymn635.has-wmk::after{display:none;}
+  #tears .score-body, #bright-light .score-body, #hymn635 .score-body{padding:26px 20px 18px; position:relative; isolation:isolate;}
+  /* 악보는 가운데 정렬로 폭을 제한해 한눈에 편안하게.
+     · 데스크톱: 악보 최대 500px. · 모바일(≤740px): 최대 292px — 가사·음표 가독성 유지.
+     · 악보가 작아진 만큼 아래 설명 상자(.score-med)도 같은 폭으로 맞추고, 로고 워터마크는 .score-frame(악보 그림) 정중앙에 깔린다.
+     · 2026-12-23 확정: 설교후찬양 악보(#tears)에 이 축소 크기 규칙을 적용하고, 2026-12-24 설교후찬양 「예수 우리들의 밝은 빛」(#bright-light)과 주기도문송 635장(#hymn635)도 같은 규격을 따른다. */
+  #tears .score-frame, #bright-light .score-frame, #hymn635 .score-frame{position:relative; max-width:500px; margin:0 auto;}
+  #tears .score-frame img.score-sheet, #bright-light .score-frame img.score-sheet, #hymn635 .score-frame img.score-sheet{display:block; width:100%; height:auto;}
+  #tears .score-frame::after, #bright-light .score-frame::after, #hymn635 .score-frame::after{
+    content:""; position:absolute; left:50%; top:50%;
+    width:min(240px, 58%); aspect-ratio:1 / 1;
+    transform:translate(-50%,-50%);
+    background:url("../assets/watermark_logo.png") center/contain no-repeat;
+    pointer-events:none; z-index:2;
+  }
+  /* 2026-12-24 「예수 우리들의 밝은 빛」은 8장을 4장씩 두 판면(.score-frame)으로 나눠 실었다.
+     판면마다 로고 워터마크가 그 판면 정중앙에 오도록 하고, 두 판면 사이에는 악보 섹션 공통의 점선 구분선을 둔다. */
+  #bright-light .score-frame + .score-frame{margin-top:14px; padding-top:14px; border-top:1px dashed var(--line);}
+  #tears .score-body::after, #bright-light .score-body::after, #hymn635 .score-body::after{display:none;}
+  #tears .score-med, #bright-light .score-med, #hymn635 .score-med{max-width:500px; margin-left:auto; margin-right:auto;}
+  /* 2026-12-23: 2페이지 예배 순서 카드 — 성탄 축제 안내가 붙어 카드가 길어지면서 기본 56% 위치가 목록 아래쪽으로 처져 보인다.
+     로고 워터마크 중심을 예배 순서 목록(.ws-list)의 시각적 정중앙에 둔다. (모바일 390 기준 목록 중심 ≈ 카드 높이의 38%) */
+  #worship::after{top:38%;}
+  /* 모바일(≤740px): 카드가 화면 끝까지 닿아 우측 pager가 카드 안쪽 약 27px를 덮는다 → 좌우 30px 여백으로 pager 비겹침(설명 상자도 같은 선). */
+  @media (max-width:740px){
+    #tears .score-body, #bright-light .score-body, #hymn635 .score-body{padding:26px 30px 18px;}
+    #tears .score-frame, #bright-light .score-frame, #hymn635 .score-frame{max-width:292px;}
+    #tears .score-med, #bright-light .score-med, #hymn635 .score-med{margin:16px auto 0;}
+  }
+
+  /* ══════ 2026-12-24: 예배 순서 전면 개정(1부·2부·3부) + 유치부 말씀읽기 카드 ══════ */
+  .part-head{
+    display:flex; align-items:center; gap:8px; margin:16px 0 4px; padding:7px 12px; border-radius:12px;
+    background:linear-gradient(135deg,#123c3f 0%,#1d5254 60%,#286362 100%);
+    border:1px solid rgba(217,189,124,.62); box-shadow:0 3px 10px rgba(18,60,63,.14);
+  }
+  #worship .card-head + .part-head{margin-top:0;}
+  .part-no{
+    flex:none; display:inline-flex; align-items:center; justify-content:center; padding:1px 9px; border-radius:999px;
+    font-size:.76em; font-weight:800; letter-spacing:.02em; line-height:1.55;
+    color:#123c3f; background:linear-gradient(135deg,#f6e9c2 0%,#e7d091 100%); border:1px solid rgba(201,168,94,.6);
+  }
+  .part-ti{font-weight:800; font-size:1.02em; color:#ffffff; letter-spacing:.01em;}
+  .part-who{margin-left:auto; font-size:.8em; font-weight:700; color:#f2d68a; white-space:nowrap;}
+  .ws-list.ws-num{counter-reset:wsn;}
+  .ws-list.ws-num > li.ws-item{counter-increment:wsn; gap:9px;}
+  .ws-list.ws-num > li.ws-item::before{
+    content:counter(wsn); flex:none; width:21px; height:21px; margin-top:1px; border-radius:50%;
+    display:inline-flex; align-items:center; justify-content:center; font-size:.7em; font-weight:800; line-height:1;
+    color:#123c3f; background:linear-gradient(135deg,#f6e9c2 0%,#e7d091 100%); border:1px solid rgba(201,168,94,.62);
+  }
+  .ws-list.ws-num > li.ws-item .ws-v{margin-left:auto;}
+  .ws-list.part-list{margin-top:2px;}
+  .ws-ver{
+    display:inline-block; margin-left:3px; padding:0 7px; border-radius:999px; font-size:.74em; font-weight:800; letter-spacing:.01em;
+    vertical-align:.1em; color:#1b5a52; background:#e9f6f2; border:1px solid #b9ddd4; white-space:nowrap;
+  }
+  .ws-extra{flex:1 1 100%; display:block; margin-top:2px; font-size:.86em; font-weight:600; color:#2f4f4b; text-align:right;}
+  .ws-list > li.ws-has-extra{flex-wrap:wrap; align-items:center; row-gap:2px;}
+  .ws-list > li.ws-has-extra .ws-v{margin-left:auto;}
+  .ws-extra .ws-link{font-weight:700; white-space:nowrap;}
+  /* 2026-12-25: 모바일에서 예배 순서 값이 길어져도 카드 밖·우측 페이저와 겹치지 않게 줄바꿈 (설교후찬양 등) */
+  .ws-br-m{display:none;}
+  @media (max-width:740px){
+    .ws-v{min-width:0;}
+    .ws-v .ws-link{white-space:normal; word-break:keep-all; overflow-wrap:break-word;}
+    .ws-br-m{display:inline;}
+  }
+  .ws-list li.ws-hl .ws-ver{color:#143f3d; background:#e0f2ed; border-color:#a9d6cb;}
+  .part-de{
+    margin:4px 0 0; padding:11px 14px; border-radius:12px; font-size:.95em; color:#2c4b47; line-height:1.68;
+    background:linear-gradient(135deg,#fbfefc 0%, #eef8f4 100%); border:1.5px solid #d3ba80; border-left:5px solid #5f9e94;
+  }
+  /* 유치부 말씀읽기 카드 — 화자(세아·수호·이안) 칩으로 구분, 큰 글씨 */
+  #kids .kid-list{display:grid; gap:12px;}
+  #kids .kid-blk{
+    padding:14px 16px 14px 15px; border-radius:14px; border:1px solid #cfe7e0; border-left:5px solid #1d5254;
+    background:linear-gradient(135deg,#f7fdfb 0%, #eaf6f2 100%); box-shadow:0 3px 10px rgba(18,60,63,.08);
+  }
+  #kids .kid-blk:nth-child(even){
+    border-left-color:#c9a85e; border-color:#ecdfbd; background:linear-gradient(135deg,#fdfbf3 0%, #fbf3dd 100%);
+  }
+  #kids .kid-who{display:flex; flex-wrap:wrap; gap:5px; margin:0 0 7px;}
+  #kids .kid-chip{
+    display:inline-block; padding:1px 11px; border-radius:999px; font-size:.84em; font-weight:800; letter-spacing:.02em; line-height:1.6;
+  }
+  #kids .kid-chip.k-sea{color:#ffffff; background:linear-gradient(135deg,#1d5254 0%,#357872 100%);}
+  #kids .kid-chip.k-suho{color:#4a3813; background:linear-gradient(135deg,#f6e9c2 0%,#e3c97e 100%); border:1px solid rgba(201,168,94,.6);}
+  #kids .kid-chip.k-ian{color:#6b2436; background:linear-gradient(135deg,#fbe4ea 0%,#f3c3cf 100%); border:1px solid rgba(214,140,160,.55);}
+  #kids .kid-tx{margin:0; font-size:1.1em; font-weight:700; color:#173a37; line-height:1.85; word-break:keep-all;}
+  #kids .kid-ref{display:block; margin-top:5px; font-size:.86em; font-weight:700; color:#8a6c2c;}
+
+</style>
+
+<style>
+  #worship .ws-list li.praise-sub { padding-left: 14px; border-bottom: 1px dashed rgba(30,95,88,.14); }
+  #worship .ws-list li.praise-sub .ws-k { font-size: .82em; color: #587a74; min-width: 44px; }
+  .draft-badge { display:inline-block; background:#fff6de; color:#8a6e2c; border:1px solid #d9bd7c; border-radius:999px; padding:2px 9px; font-size:.48em; font-weight:800; margin-left:6px; vertical-align:middle; }
+  .img-card.score-raw .score-body { padding: 12px 20px 14px; position: relative; z-index: 3; }
+  @media (max-width:740px) { .img-card.score-raw .score-body { padding: 12px 30px 14px; } }
+  .img-card.score-raw .score-body img { width:100%; height:auto; display:block; border-radius:0; }
+  .score-med { margin-top: 12px; background:#fff; border-left:3.5px solid #c9a654; border-radius:8px; padding:9px 12px; box-shadow:0 1px 4px rgba(0,0,0,.05); font-size:1em; line-height:1.55; color:#2b2b2b; }
+  .score-med .score-key { font-size:.8em; font-weight:700; color:#8a6e2c; margin-bottom:2px; }
+  .score-med p { margin:0; }
+</style>
+
+</head>
+<body>
+<header class="topbar">
+  <div class="tb-inner">
+    <div class="tb-row1">
+      <img class="logo" src="assets/logo.png" alt="광양사랑의교회">
+      <img class="wm" src="assets/wordmark_christmas.png" alt="광양사랑의교회">
+      <span class="tb-date">2026.12.25 · 성탄절</span>
+    </div>
+    <div class="tb-row2">
+      <span class="sz-label">글자 크기</span>
+      <div class="sz-group" role="group" aria-label="글자 크기 선택">
+        <button type="button" class="sz-btn" data-sz="normal" aria-pressed="true">보통</button>
+        <button type="button" class="sz-btn" data-sz="large" aria-pressed="false">크게</button>
+        <button type="button" class="sz-btn" data-sz="xlarge" aria-pressed="false">아주 크게</button>
+      </div>
+      <a class="mode-link" href="../assets/archives/2026-12-20/index.html">지난 주보 보기</a>
+    </div>
+    <div class="nav-wrap">
+      <button type="button" class="nav-arrow nav-prev" id="navPrev" aria-label="메뉴 왼쪽으로 이동"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <nav class="nav-pills" aria-label="주보 차례">
+      <a href="#worship">예배순서</a>
+      <a href="#praise1">찬양 1–5</a>
+      <a href="#scripture">말씀</a>
+      <a href="#sermon">설교요약</a>
+      <a href="#bible">매일성경</a>
+      <a href="#news">소식</a>
+      <a href="#giving">담당·헌금</a>
+      <a href="#camp-poster">캠프</a>
+      <a href="#finance-week">재정</a>
+      <a href="#channels">채널</a>
+    </nav>
+      <button type="button" class="nav-arrow nav-next" id="navNext" aria-label="메뉴 오른쪽으로 이동"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <a class="tb-worship" id="backToWorship" href="#worship" aria-label="예배 순서로 이동"><span class="tb-w-ar" aria-hidden="true">↑</span>예배 순서</a>
+    </div>
+  </div>
+</header>
+
+
+<main>
+<section class="cover cover-christmas" id="cover" data-page="1" aria-label="표지">
+    <div class="cover-art">
+      <img src="../assets/cover_christmas_card.jpg" alt="상록 전나무 가지와 금빛 오너먼트, 부드러운 빛망울이 어우러진 딥 틸 성탄 배경 사진">
+    </div>
+    <div class="cover-body">
+    <div class="cover-orn" aria-hidden="true">✦　✧　✦</div>
+    <div class="welcome-wrap" aria-label="환영 인사">
+      <span class="welcome-line" aria-hidden="true"></span>
+      <div class="welcome">환영합니다</div>
+      <span class="welcome-line right" aria-hidden="true"></span>
+    </div>
+    <div class="slogan">주님이 꿈꾸시는 교회 · 성령님이 춤추시는 교회</div>
+    <div class="cover-tag">나눔과감사로드리는온가족예배 <span class="draft-badge">시안</span> · 특별 주보</div>
+    <div class="season">성탄절 · 2026년 12월 25일(금) 오전 11시</div>
+    <h1>은혜의 해가<br>시작되었다</h1>
+    <div class="ref">본문 · 이사야 63:1–14 · 송년주일</div>
+    <p class="cta">성탄에 오신 주님과 함께, 은혜의 해를 걷습니다<b>성탄절 후 첫 번째 주일</b>
+      <span class="cta-flow">1부 나눔과감사로드리는온가족예배 <span class="draft-badge">시안</span> → 2부 선물교환 → 3부 밥상공동체</span>
+    </p>
+    <div class="btns">
+      <a class="btn-gold" href="https://www.youtube.com/@gysarangch/streams" target="_blank" rel="noopener">▶ 유튜브 실시간 예배</a>
+      <a class="btn-line" href="http://kysarang.org" target="_blank" rel="noopener">교회 홈페이지</a>
+    </div>
+    <div class="foot">
+      <img class="cover-banner" src="../assets/banner_2016.jpg" alt="푸른풀밭 &amp; 쉴만한물가 광양사랑의교회">
+    </div>
+    </div>
+  </section>
+
+  <section class="card" id="worship" data-page="2">
+    <div class="card-head">
+      <div class="card-ey">ORDER OF WORSHIP</div>
+      <h2>나눔과감사로드리는온가족예배</h2>
+      <p class="sub"><span class="sub-time">주일낮예배 오전 10:45</span> · 하늘소리찬양단 (인도 · 정진식 집사)</p>
+    </div>
+    <ul class="ws-list">
+      <li><span class="ws-k">입례송</span><span class="ws-v"><a href="#scores" class="ws-link" title="입례송 「예배합니다」 악보 보기">예배합니다</a> <span class="ws-who">(다함께)</span></span></li>
+      <li><span class="ws-k">예배의 부름</span><span class="ws-v">주의 목전에는 천 년이 지나간 어제 같으며 밤의 한 순간 같을 뿐임이니이다 우리에게 우리 날 계수함을 가르치사 지혜로운 마음을 얻게 하소서 (시편 90:4, 12)</span></li>
+      <li><span class="ws-k">예배 기원</span><span class="ws-v">영원부터 영원까지 우리의 거처가 되시는 하나님 아버지께 2026년 한 해의 인도하심을 감사드리며 새해를 향한 지혜로운 마음을 구합니다</span></li>
+      <li><span class="ws-k">경배와 찬양</span><span class="ws-v"><strong>하늘소리찬양단</strong> <span class="ws-who">인도 · 정진식 집사</span></span></li>
+      <li class="praise-sub"><span class="ws-k">찬양 1</span><span class="ws-v"><a href="#praise1" class="ws-link">사랑하는 나의 아버지</a> <span class="ws-who">(C Key)</span></span></li>
+      <li class="praise-sub"><span class="ws-k">찬양 2</span><span class="ws-v"><a href="#praise2" class="ws-link">나보다 나를 잘 아시는 주님 (시편 139편)</a> <span class="ws-who">(A Key)</span></span></li>
+      <li class="praise-sub"><span class="ws-k">찬양 3</span><span class="ws-v"><a href="#praise3" class="ws-link">주는 완전합니다</a> <span class="ws-who">(A Key)</span></span></li>
+      <li class="praise-sub"><span class="ws-k">찬양 4</span><span class="ws-v"><a href="#praise4" class="ws-link">마음이 상한 자를</a> <span class="ws-who">(F Key)</span></span></li>
+      <li class="praise-sub"><span class="ws-k">찬양 5</span><span class="ws-v"><a href="#praise5" class="ws-link">하나님은 너를 지키시는 자 (시편 121편)</a> <span class="ws-who">(E Key)</span></span></li>
+      <li><span class="ws-k">신앙고백</span><span class="ws-v">사도신경 (나는 → 우리는) <span class="ws-who">(다함께)</span></span></li>
+      <li><span class="ws-k">기도인도</span><span class="ws-v">최영희 집사</span></li>
+      <li><span class="ws-k">묵상나눔</span><span class="ws-v">준비된 가족 순으로 <span class="ws-who">(다함께)</span></span></li>
+      <li class="ws-hl"><span class="ws-k">성경봉독</span><span class="ws-v"><a href="#scripture" class="ws-link">이사야 63장 1–14절 (새번역)</a> <span class="ws-who">정다애 어린이</span></span></li>
+      <li class="ws-hl"><span class="ws-k">설교</span><span class="ws-v"><strong class="sermon-t">기억된 인자가 내일을 연다</strong> <span class="ws-who">라종렬 목사</span></span></li>
+      <li><span class="ws-k">결단·합심기도</span><span class="ws-v">함께 결단하며 기도합니다 <span class="ws-who">(다함께)</span></span></li>
+      <li><span class="ws-k">봉헌·축도</span><span class="ws-v">봉헌기도 및 강복선언 <span class="ws-who">라종렬 목사</span></span></li>
+      <li><span class="ws-k">주기도문송</span><span class="ws-v"><a href="#hymn635" class="ws-link">새찬송가 635장 · 하늘에 계신 우리 아버지</a> <span class="ws-who">(다함께)</span></span></li>
+      <li><span class="ws-k">나눔&amp;환영</span><span class="ws-v">성도의 교제 <span class="ws-who">(다함께)</span></span></li>
+    </ul>
+    <p class="ws-note" style="margin-top:12px;font-size:.86em;color:#587a74;line-height:1.6">예배 반주 · 임성희 집사 · 김세화 집사 &nbsp;|&nbsp; 입례송 「예배합니다」 작사·작곡 김세화 집사</p>
+  </section>
+
+  <section class="img-card score-wide score-raw has-wmk" id="scores" data-page="3">
+    <div class="img-cap">
+      <div class="card-ey">OPENING HYMN</div>
+      <h2>입례송 · 예배합니다</h2>
+      <p class="sub">우리 교회에서 지은 노래 · 작사·작곡 김세화 집사</p>
+    </div>
+    <div class="score-body">
+      <img src="../assets/scores/score_advent_raw.png" alt="입례송 · 예배합니다 악보">
+      <div class="score-med">
+        <div class="score-key">C Key · 김세화 집사</div>
+        <p>주님 앞에 나아가며 예배의 마음을 모읍니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="img-card score-wide score-raw has-wmk" id="praise1" data-page="4">
+    <div class="img-cap">
+      <div class="card-ey">PRAISE 1</div>
+      <h2>사랑하는 나의 아버지</h2>
+      <p class="sub">Blessed be the lord, God Almighty · Bob Fitts / 예수전도단 역</p>
+    </div>
+    <div class="score-body">
+      <img src="../assets/scores/1227/praise1_father.png" alt="사랑하는 나의 아버지 악보">
+      <div class="score-med">
+        <div class="score-key">C Key · 경배와 찬양 1</div>
+        <p>전능하신 하나님, 언제나 동일하신 주님의 이름을 높여 드립니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="img-card score-wide score-raw has-wmk" id="praise2" data-page="5">
+    <div class="img-cap">
+      <div class="card-ey">PRAISE 2</div>
+      <h2>나보다 나를 잘 아시는 주님</h2>
+      <p class="sub">원제: 시편 139편 · 주민정</p>
+    </div>
+    <div class="score-body">
+      <img src="../assets/scores/1227/praise2_psalm139.png" alt="나보다 나를 잘 아시는 주님 악보">
+      <div class="score-med">
+        <div class="score-key">A Key · 경배와 찬양 2</div>
+        <p>창세 전부터 나를 계획하시고 영원한 길로 인도하시는 주님을 찬양합니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="img-card score-wide score-raw has-wmk" id="praise3" data-page="6">
+    <div class="img-cap">
+      <div class="card-ey">PRAISE 3</div>
+      <h2>주는 완전합니다</h2>
+      <p class="sub">함은진 / 소진영</p>
+    </div>
+    <div class="score-body">
+      <img src="../assets/scores/1227/praise3_complete.png" alt="주는 완전합니다 악보">
+      <div class="score-med">
+        <div class="score-key">A Key · 경배와 찬양 3</div>
+        <p>연약한 우리를 그 날에 온전히 이루실 완전하신 주님을 바라봅니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="img-card score-wide score-raw has-wmk" id="praise4" data-page="7">
+    <div class="img-cap">
+      <div class="card-ey">PRAISE 4</div>
+      <h2>마음이 상한 자를</h2>
+      <p class="sub">Stacy Swalley / 올네이션스 역</p>
+    </div>
+    <div class="score-body">
+      <img src="../assets/scores/1227/praise4_brokenheart.png" alt="마음이 상한 자를 악보">
+      <div class="score-med">
+        <div class="score-key">F Key · 경배와 찬양 4</div>
+        <p>마음 상한 자를 고치시고 성령의 기름으로 새 날을 열어 주시길 구합니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="img-card score-wide score-raw has-wmk" id="praise5" data-page="8">
+    <div class="img-cap">
+      <div class="card-ey">PRAISE 5</div>
+      <h2>하나님은 너를 지키시는 자</h2>
+      <p class="sub">시편 121편 · 정성실 곡</p>
+    </div>
+    <div class="score-body">
+      <img src="../assets/scores/1227/praise5_keeper.png" alt="하나님은 너를 지키시는 자 악보">
+      <div class="score-med">
+        <div class="score-key">E Key · 경배와 찬양 5</div>
+        <p>낮의 해와 밤의 달도 해치 못하게 우리의 출입을 지키시는 여호와를 노래합니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="img-card score-wide score-raw has-wmk" id="hymn635" data-page="9">
+    <div class="img-cap">
+      <div class="card-ey">THE LORD'S PRAYER</div>
+      <h2>주기도문송 · 새찬송가 635장</h2>
+      <p class="sub">하늘에 계신 우리 아버지 · 예배 마침 송영</p>
+    </div>
+    <div class="score-body">
+      <img src="../assets/scores/score_hymn635.png" alt="주기도문송 · 새찬송가 635장 악보">
+      <div class="score-med">
+        <div class="score-key">새찬송가 635장</div>
+        <p>모든 영광과 권능을 하나님께 올려 드리며 한 주간의 삶으로 나아갑니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="scripture" data-page="10">
+    <div class="card-head">
+      <div class="card-ey">SCRIPTURE READING</div>
+      <h2>이사야 63장 1–14절</h2>
+      <p class="sub">새번역성경 · 봉독 정다애 어린이</p>
+    </div>
+    <div class="scripture-box">
+      <p class="verse"><b>1</b> 에돔에서 오시는 이분은 누구신가? 붉게 물든 옷을 입고 보스라에서 오시는 이분은 누구신가? 화려한 옷차림으로 권세 당당하게 걸어오시는 이분은 누구신가? 그는 바로 나다. 의를 말하는 자요, 구원의 권능을 가진 자다.</p>
+      <p class="verse"><b>2</b> 어찌하여 네 옷이 붉으며, 어찌하여 포도주 틀을 밟는 사람의 옷과 같으냐?</p>
+      <p class="verse"><b>3</b> 나는 혼자서 포도주 틀을 밟듯이 민족들을 짓밟았다. 민족들 가운데서 나를 도와 함께 일한 자가 아무도 없었다. 내가 분내어 민족들을 짓밟았고, 내가 격하여 그들을 짓밟았다. 그들의 피가 내 옷에 튀어 내 옷이 온통 피로 물들었다.</p>
+      <p class="verse"><b>4</b> 복수할 날이 다가왔고, 구원의 해가 이르렀다는 생각이 들었으나,</p>
+      <p class="verse"><b>5</b> 아무리 살펴보아도 나를 도와서 나와 함께 일할 사람이 없었다. 나를 거들어 주는 사람이 없다니, 놀라운 일이었다. 그러나 분노가 나를 강하게 하였고, 나 혼자서 승리를 쟁취하였다.</p>
+      <p class="verse"><b>6</b> 내가 분노하여 민족들을 짓밟았으며, 내가 진노하여 그들이 취하여 비틀거리게 하였고, 그들의 피가 땅에 쏟아지게 하였다.</p>
+      <p class="verse"><b>7</b> 나는 주님께서 베풀어 주신 변함없는 사랑을 말하고, 주님께서 우리에게 하여 주신 일로 주님을 찬양하였습니다. 주님께서 우리 모두에게 베푸신 은혜, 그의 긍휼과 그의 풍성한 자비를 따라서 이스라엘 집에 베푸신 크신 은총을 내가 전하렵니다.</p>
+      <p class="verse"><b>8</b> 주님께서 이르시기를 &ldquo;그들은 나의 백성이며, 그들은 나를 속이지 않는 자녀들이다&rdquo; 하셨습니다. 그런 다음에 그들의 구원자가 되어 주셨습니다.</p>
+      <p class="verse"><b>9</b> 주님께서는, 그들이 고난을 받을 때에 주님께서도 친히 고난을 받으셨습니다. 천사를 보내셔서 그들을 구하게 하시지 않고 주님께서 친히 그들을 구해 주셨습니다. 사랑과 긍휼로 그들을 구하여 주시고, 옛적 오랜 세월 동안 그들을 치켜들고 안아 주셨습니다.</p>
+      <p class="verse"><b>10</b> 그러나 그들은 반역하고, 그의 거룩하신 영을 근심하게 했습니다. 그러므로 그는 도리어 그들의 대적이 되셔서, 친히 그들과 싸우셨습니다.</p>
+      <p class="verse"><b>11</b> 그들은, 지난날 곧 주님의 종 모세의 날을 생각하며 물었습니다. &ldquo;그의 백성 곧 양 떼의 목자들을 바다로부터 올라오게 하신 그분이, 이제는 어디에 계시는가? 그들에게 그의 거룩한 영을 넣어 주신 그분이, 이제는 어디에 계시는가?</p>
+      <p class="verse"><b>12</b> 그의 영광스러운 팔로, 모세를 시켜서, 오른손으로 그들을 이끌게 하시며, 그들 앞에서 물을 갈라지게 하셔서, 그의 이름을 영원히 빛나게 하신 그분이 이제는 어디에 계시는가?</p>
+      <p class="verse"><b>13</b> 말이 광야에서 달리듯이, 그들을 깊은 바다로 걸어가게 하신 그분이, 이제는 어디에 계시는가?</p>
+      <p class="verse"><b>14</b> 주님의 영이 그들을, 마치 골짜기로 내려가는 가축 떼처럼, 편히 쉬게 하시지 않았던가?&rdquo; 주님께서 이렇게 주님의 백성을 인도하셔서, 주님의 이름을 영광스럽게 하셨습니다.</p>
+    </div>
+  </section>
+
+  <section class="card" id="sermon" data-page="11">
+    <div class="card-head">
+      <div class="card-ey">SERMON SUMMARY</div>
+      <h2>기억된 인자가 내일을 연다</h2>
+      <p class="sub">송년주일 · 이사야 63:1–14 · 라종렬 목사</p>
+    </div>
+    <div class="sermon-body">
+      <div class="s-q" style="background:#f3faf7;border-left:4px solid #2e6e66;padding:10px 13px;border-radius:10px;margin-bottom:14px;font-weight:700;color:#1b4441">
+        한 해를 마감하며 우리가 기억해야 할 하나님의 인자는 어떤 것입니까?
+      </div>
+      <p style="margin:0 0 12px;line-height:1.7">송년의 자리에 서면 상처는 저절로 기억되고 은혜는 애써 기억해야 합니다. 아직 오지 않은 내일을 열려면 먼저 지나온 어제에서 하나님의 인자를 기억해야 합니다.</p>
+      <div class="s-pts" style="display:grid;gap:10px;margin-bottom:14px">
+        <div style="background:#fbfefc;border:1px solid #d7e8e3;border-radius:12px;padding:11px 13px">
+          <div style="font-weight:800;color:#1b4441;margin-bottom:4px">1. 주님은 홀로 싸우셨습니다 (1–6절)</div>
+          <div style="font-size:.93em;line-height:1.65">구원은 우리 안에서 자라나는 것이 아니라 성벽 밖에서 걸어옵니다. 아무도 돕는 이 없는 자리에서 홀로 싸우신 붉은 옷의 주님은 십자가에서 자신의 피로 우리를 구원하신 그리스도이십니다.</div>
+        </div>
+        <div style="background:#fbfefc;border:1px solid #d7e8e3;border-radius:12px;padding:11px 13px">
+          <div style="font-weight:800;color:#1b4441;margin-bottom:4px">2. 주님은 함께 아파하셨습니다 (7–9절)</div>
+          <div style="font-size:.93em;line-height:1.65">하나님은 멀리서 지켜보시지 않고 천사를 보내는 대신 친히 고난에 동참하셨으며, 옛적 오랜 세월 동안 우리를 치켜들고 안아 주셨습니다.</div>
+        </div>
+        <div style="background:#fbfefc;border:1px solid #d7e8e3;border-radius:12px;padding:11px 13px">
+          <div style="font-weight:800;color:#1b4441;margin-bottom:4px">3. 주님은 바다에 길을 내셨습니다 (10–14절)</div>
+          <div style="font-size:.93em;line-height:1.65">성령을 근심하게 한 자리를 돌아볼 때, 바다를 가르고 골짜기의 가축 떼처럼 편히 쉬게 하신 주님의 기억이 기도와 내일의 소망이 됩니다.</div>
+        </div>
+      </div>
+      <div style="background:#fbf5e6;border:1px solid #dcc58a;border-radius:12px;padding:11px 13px;font-size:.93em;line-height:1.65;color:#2c2618">
+        <b>결론</b> · 올해 우리가 세어야 할 첫 번째 목록은 상처가 아니라 하나님의 인자입니다. 성령님이 주시는 쉼 안에서 새해에도 그의 나라와 의를 먼저 구하는 광양사랑의교회가 되기를 축복합니다.
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="bible" data-page="12">
+    <div class="card-head">
+      <div class="card-ey">DAILY MEDITATION</div>
+      <h2>모든 성도가 매일성경으로<br>묵상하는 교회</h2>
+      <p class="sub">12월 27일(주일) · 이사야 63:1–14</p>
+    </div>
+    <p style="margin:0 0 10px;line-height:1.7">광양사랑의교회는 모든 모임과 예배가 당일 『매일성경』 본문으로 이어집니다. 하루 한 모금이라도 말씀 앞에서 주님의 인자를 기억하며 한 해를 마감합시다.</p>
+    <p style="margin:0;padding:10px 12px;background:#f3faf7;border-radius:10px;font-size:.9em;color:#1b4441;line-height:1.65">
+      ※ 지난 주 수요오전·수요저녁 모임은 모두 쉬어 별도 나눔 요약 페이지는 생략합니다.<br>
+      ※ 주중 묵상글과 에세이는 <a href="https://kysarang.org" class="ws-link" style="display:inline">광양사랑의교회 홈페이지 (kysarang.org)</a>와 밴드에서 이어집니다.
+    </p>
+  </section>
+
+  <section class="card" id="news" data-page="13">
+    <div class="card-head">
+      <div class="card-ey">CHURCH NEWS</div>
+      <h2>교회 소식</h2>
+      <p class="sub">2026년 12월 27일 · 송년주일</p>
+    </div>
+    <div style="background:linear-gradient(135deg,#0e2a2d,#245b56);color:#fff;border-radius:14px;padding:14px 16px;margin:0 0 12px;border:1px solid #d9bd7c">
+      <div style="color:#f2d68a;font-weight:800;font-size:.8em;letter-spacing:.08em;margin-bottom:4px">NEW YEAR&rsquo;S EVE SERVICE</div>
+      <div style="font-size:1.12em;font-weight:800;margin-bottom:6px">2026 송구영신예배</div>
+      <div style="font-size:.92em;line-height:1.65">
+        · 일시: <b>2026년 12월 31일(목) 밤 11시</b> (온가족 함께)<br>
+        · 본문: 이사야 66장<br>
+        · 준비물: <b>각자 LED등</b>을 준비해 주세요.
+      </div>
+    </div>
+    <div style="background:#fbf5e6;border:1px solid #dcc58a;border-radius:14px;padding:13px 15px;margin:0 0 14px;color:#2c2618">
+      <div style="color:#8a6e2c;font-weight:800;font-size:.8em;letter-spacing:.06em;margin-bottom:3px">SPECIAL SEMINAR</div>
+      <div style="font-size:1.06em;font-weight:800;margin-bottom:5px">김동주 목사님 「마태복음 산책」</div>
+      <div style="font-size:.92em;line-height:1.65">
+        · 일시: <b>2026년 12월 30일(수) 오전 10:00–12:30</b><br>
+        · 장소: 광양사랑의교회
+      </div>
+    </div>
+    <ul class="news-list" style="margin:0;padding-left:18px;line-height:1.8;font-size:.94em">
+      <li><b>새가족 환영</b> · 우리 교회에 처음 오신 분들을 환영합니다. 예배 후 목사님과 만남이 있습니다.</li>
+      <li><b>수요묵상나눔 안내</b> · <b>수요오전묵상나눔</b>만 당분간 방학이며, <b>수요저녁묵상나눔</b>은 정상 진행합니다.</li>
+      <li><b>찬양의골방</b> · 매주 화요일 저녁 9–10시 예배당에서 모입니다.</li>
+      <li><b>중보기도</b> · 연약한 지체들과 가족들의 건강·회복을 위해 함께 기도해 주세요.</li>
+      <li><b>하반기 필독서</b> · 《묵상을 다시 생각하다》, 《묵상의 여정》과 함께합니다.</li>
+      <li><b>온라인 재정 열람</b> · 아래 <a href="#finance-week" class="ws-link" style="display:inline">「이번 주 헌금·지출」</a>에서 주간 현황을 확인하실 수 있습니다.</li>
+      <li><b>다음 주일 예배</b> · 2027년 1월 3일(신년주일)은 <b>함께드리는예배</b>로 드립니다.</li>
+    </ul>
+  </section>
+
+<section class="card" id="giving" data-page="14">
+    <div class="card-head">
+      <div class="card-ey">ONLINE OFFERING</div>
+      <h2>온라인 헌금 안내</h2>
+      <p class="sub">아래 버튼을 누르면 계좌번호가 바로 복사됩니다</p>
+    </div>
+    <div class="give-card">
+      <div class="give-top">
+        <img class="give-qr" src="../assets/qr_giving.png" alt="헌금 계좌 QR">
+        <div class="give-info">
+          <div class="card-ey">NH농협</div>
+          <div class="give-ac" id="accNum">355-0033-2219-83</div>
+          <div class="give-ow">예금주 · 광양사랑의교회</div>
+        </div>
+      </div>
+      <button type="button" class="copy-btn" id="copyAcc">계좌번호 복사하기</button>
+    </div>
+  </section>
+
+<section class="img-card img-bleed" id="camp-poster" data-page="15">
+    <div class="img-cap">
+      <div class="card-ey">YOUTH &amp; YOUNG ADULT CAMP · 2027.1.25–28</div>
+      <h2>2027 보라! 청소년 &amp; 청년 캠프</h2>
+      <p>옥천 나실인 수양관 · 교회 단체 등록(7명 이상) 12월 말까지 마감</p>
+    </div>
+    <img class="camp-poster-img" src="../assets/poster_bora_camp_1.jpg" width="773" height="1090" alt="보라, 새것이 되었도다! 청소년 및 청년 캠프 포스터">
+    <img class="full camp-poster-img" src="../assets/poster_bora_camp_2.jpg" width="773" height="1093" alt="2027 보라! 청소년 및 청년 캠프 프로그램 상세 안내">
+  </section>
+
+<section class="card" id="meetings" data-page="16">
+    <div class="card-head">
+      <div class="card-ey">WORSHIP &amp; MEETINGS</div>
+      <h2>예배 및 모임 안내</h2>
+      <p class="sub">한 주의 리듬 · 함께 예배하고 함께 묵상합니다</p>
+    </div>
+    <div class="sec-tag st-christmas">성탄 주간 · CHRISTMAS</div>
+    <div class="m-row"><span>성탄감사예배 · 밥상공동체예배</span><span class="m-t">12월 25일(금) 오전 11:00</span></div>
+    <div class="m-row"><span>김동주 목사님 특별강좌 「마태복음 산책」</span><span class="m-t">12월 30일(수) 오전 10:00</span></div>
+    <div class="m-row"><span>송구영신예배</span><span class="m-t">12월 31일(목) 밤 11:00</span></div>
+
+    <div class="sec-tag st-sunday">주일 · SUNDAY</div>
+    <div class="m-row"><span>주일낮예배 · 경배와 찬양</span><span class="m-t">오전 10:45</span></div>
+    <div class="m-row"><span>어린이·청소년</span><span class="m-t">오전 11:00</span></div>
+    <div class="m-row"><span>주일오후 코이노니아</span><span class="m-t">오후 12:00–15:00</span></div>
+    <div class="m-row"><span>청년 모임</span><span class="m-t">오후 1:30</span></div>
+
+    <div class="sec-tag st-wednesday">수요일 · WEDNESDAY</div>
+    <div class="m-row"><span>수요오전묵상나눔 · 『묵상을 다시 생각하다』</span><span class="m-t">당분간 방학</span></div>
+    <div class="m-row"><span>수요저녁묵상나눔 · 『묵상의 여정』</span><span class="m-t">저녁 19:30</span></div>
+
+    <div class="sec-tag st-weekly">그 밖의 모임 · EVERY WEEK</div>
+    <div class="m-row"><span>찬양의 골방 · 예배당</span><span class="m-t">화요일 21:00–22:00</span></div>
+    <div class="m-row"><span>첫시간 묵상 · 매일성경 이사야</span><span class="m-t">매일 개인별 첫시간</span></div>
+    <div class="duty-box" style="margin-top:12px">수요오전묵상나눔은 <b>당분간 방학</b>합니다. 수요저녁묵상나눔은 매주 수요일 저녁 7:30에 정상 진행합니다.</div>
+  </section>
+
+<section class="card" id="finance-week" data-page="17"><div class="card-head"><div class="card-ey">WEEKLY FINANCE</div><h2>이번 주 헌금 · 지출</h2><p class="sub">12월 셋째 주 · 12.20 ~ 12.26 (2026.12.20 주일)</p></div><div style="position:relative;z-index:3"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 14px"><div style="background:#fbf9fd;border:1px solid var(--line,#e6ddf2);border-radius:12px;padding:9px 11px"><div style="font-size:.78em;color:var(--muted,#685d77)">지난 이월</div><b style="font-size:1.12em">2,010,230원</b></div><div style="background:#fbf9fd;border:1px solid var(--line,#e6ddf2);border-radius:12px;padding:9px 11px"><div style="font-size:.78em;color:var(--muted,#685d77)">이번 주 수입</div><b style="font-size:1.12em;color:#2e7d4f">306,000원</b></div><div style="background:#fbf9fd;border:1px solid var(--line,#e6ddf2);border-radius:12px;padding:9px 11px"><div style="font-size:.78em;color:var(--muted,#685d77)">이번 주 지출</div><b style="font-size:1.12em;color:#b4553c">300,650원</b></div><div style="background:#fbf9fd;border:1px solid var(--line,#e6ddf2);border-radius:12px;padding:9px 11px;background:var(--gold-soft,#f7eed9)"><div style="font-size:.78em;color:var(--muted,#685d77)">잔액</div><b style="font-size:1.12em">2,015,580원</b></div></div><div style="font-weight:800;color:var(--deep,#3b2160);margin:0 0 4px;font-size:.95em">수입</div><table style="width:100%;border-collapse:collapse;font-size:.92em;margin:0 0 12px"><tr><td style="padding:6px 0;border-bottom:1px dashed var(--line,#e6ddf2)">십일조</td><td style="padding:6px 0;border-bottom:1px dashed var(--line,#e6ddf2);text-align:right;white-space:nowrap;vertical-align:top;font-weight:700;color:#2e7d4f">16,000원</td></tr><tr><td style="padding:6px 0;border-bottom:1px dashed var(--line,#e6ddf2)">주일헌금</td><td style="padding:6px 0;border-bottom:1px dashed var(--line,#e6ddf2);text-align:right;white-space:nowrap;vertical-align:top;font-weight:700;color:#2e7d4f">290,000원</td></tr></table><div style="font-weight:800;color:var(--deep,#3b2160);margin:0 0 4px;font-size:.95em">지출</div><table style="width:100%;border-collapse:collapse;font-size:.92em;margin:0 0 12px"><tr><td style="padding:6px 0;border-bottom:1px dashed var(--line,#e6ddf2)">사역비</td><td style="padding:6px 0;border-bottom:1px dashed var(--line,#e6ddf2);text-align:right;white-space:nowrap;vertical-align:top;font-weight:700;color:#b4553c">272,700원</td></tr><tr><td style="padding:6px 0;border-bottom:1px dashed var(--line,#e6ddf2)">부식비</td><td style="padding:6px 0;border-bottom:1px dashed var(--line,#e6ddf2);text-align:right;white-space:nowrap;vertical-align:top;font-weight:700;color:#b4553c">27,950원</td></tr></table><div style="font-size:.84em;color:var(--muted,#685d77);border-top:1px solid var(--line,#e6ddf2);padding-top:9px;line-height:1.7"><b style="color:var(--ink,#241c30)">2027회기 누계</b> · 수입 3,346,000원 (예산의 5%) · 지출 1,870,650원 (예산의 3%)<br>자세한 내용은 아래 버튼으로 확인하실 수 있습니다.</div><a class="fin-btn" href="https://kysarang.org/xe/finance/index.php?p=login" target="_blank" rel="noopener">상세내역 보기 (로그인)<span class="fin-ar">→</span></a><p class="fin-note">성도 로그인 후 열람 · 교회 홈페이지 「교회 재정」</p></div></section>
+
+<section class="img-card" id="channels" data-page="18">
+    <div class="img-cap">
+      <div class="card-ey">ONLINE CHANNELS</div>
+      <h2>광양사랑의교회 온라인 채널</h2>
+      <p>어디서나 만나는 우리 교회 · 손끝에서 열리는 채널</p>
+    </div>
+    <div class="ch-grid">
+      <a class="ch-box wide ch-home" href="http://kysarang.org" target="_blank" rel="noopener">
+        <span class="ch-ico"><img src="../assets/logo.png" alt=""></span>
+        <span class="ch-name">광양사랑의교회</span>
+        <span class="ch-sub">홈페이지 · kysarang.org</span>
+      </a>
+      <a class="ch-box ch-yt" href="https://www.youtube.com/@gysarangch" target="_blank" rel="noopener">
+        <span class="ch-ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7s-.2-1.7-1-2.4c-.9-1-1.9-1-2.4-1C16.2 3.3 12 3.3 12 3.3s-4.2 0-7.6.3c-.5.1-1.5.1-2.4 1C1.2 5.3 1 7 1 7S.8 9 .8 11v1.9C.8 15 1 17 1 17s.2 1.7 1 2.4c.9 1 2.1.9 2.6 1 1.9.2 7.4.3 7.4.3s4.2 0 7.6-.3c.5-.1 1.5-.1 2.4-1 .8-.7 1-2.4 1-2.4s.2-2 .2-4.1V11c0-2-.2-4-.2-4zM9.8 14.8V8.8l6.2 3-6.2 3z"/></svg></span>
+        <span class="ch-name">유튜브</span>
+        <span class="ch-sub">@gysarangch</span>
+      </a>
+      <a class="ch-box ch-band" href="https://band.us/band/449229" target="_blank" rel="noopener">
+        <span class="ch-ico"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="18" height="18" rx="5" fill="#fff"/><text x="12" y="15" text-anchor="middle" font-size="6.2" font-weight="800" fill="#00c73c" font-family="sans-serif">BAND</text></svg></span>
+        <span class="ch-name">네이버 밴드</span>
+        <span class="ch-sub">광양사랑의교회가족</span>
+      </a>
+      <a class="ch-box ch-fbp" href="https://www.facebook.com/gysarangch" target="_blank" rel="noopener">
+        <span class="ch-ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg></span>
+        <span class="ch-name">페이스북 페이지</span>
+        <span class="ch-sub">gysarangch</span>
+      </a>
+      <a class="ch-box ch-fbg" href="https://www.facebook.com/groups/175117155948579" target="_blank" rel="noopener">
+        <span class="ch-ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg></span>
+        <span class="ch-name">페이스북 그룹</span>
+        <span class="ch-sub">광양사랑의교회</span>
+      </a>
+      <a class="ch-box ch-ig" href="https://www.instagram.com/gysarangch3927/" target="_blank" rel="noopener">
+        <span class="ch-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor" stroke="none"/></svg></span>
+        <span class="ch-name">인스타그램</span>
+        <span class="ch-sub">gysarangch3927</span>
+      </a>
+      <a class="ch-box ch-br" href="https://brunch.co.kr/@smileman" target="_blank" rel="noopener">
+        <span class="ch-ico"><svg viewBox="0 0 24 24" fill="currentColor"><text x="12" y="18" text-anchor="middle" font-size="18" font-weight="900" font-family="Georgia,serif">b</text><circle cx="17.5" cy="7" r="1.7"/></svg></span>
+        <span class="ch-name">브런치</span>
+        <span class="ch-sub">@smileman</span>
+      </a>
+      <a class="ch-box ch-nb" href="https://blog.naver.com/pilgrimofpeace" target="_blank" rel="noopener">
+        <span class="ch-ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-6l-4 3v-3H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" fill="#fff"/><path d="M9 14.5V9.5h1.6l2.4 3.1V9.5h1.5v5h-1.6L10.5 11.4v3.1H9z" fill="#03c75a"/></svg></span>
+        <span class="ch-name">네이버 블로그</span>
+        <span class="ch-sub">평화의길벗</span>
+      </a>
+      <a class="ch-box ch-ts" href="https://book-love-pl.tistory.com" target="_blank" rel="noopener">
+        <span class="ch-ico"><svg viewBox="0 0 24 24" fill="currentColor"><text x="12" y="18" text-anchor="middle" font-size="18" font-weight="900" font-family="sans-serif">T</text></svg></span>
+        <span class="ch-name">티스토리</span>
+        <span class="ch-sub">매일성경묵상</span>
+      </a>
+      <a class="ch-box ch-ks" href="https://story.kakao.com/ch/daily-bible365" target="_blank" rel="noopener">
+        <span class="ch-ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.5c-5.5 0-9.5 3.4-9.5 7.6 0 2.6 1.7 4.9 4.3 6.3l-.9 3.4c-.1.4.3.7.7.5l4-2.6c.5.1 1 .1 1.4.1 5.5 0 9.5-3.4 9.5-7.6S17.5 3.5 12 3.5z"/><circle cx="8.5" cy="11.1" r="1.2" fill="#fee500"/><circle cx="12" cy="11.1" r="1.2" fill="#fee500"/><circle cx="15.5" cy="11.1" r="1.2" fill="#fee500"/></svg></span>
+        <span class="ch-name">카카오 스토리채널</span>
+        <span class="ch-sub">매일성경 묵상 · @daily-bible365</span>
+      </a>
+      <a class="ch-box ch-pb" href="https://www.podbbang.com/channels/1775681" target="_blank" rel="noopener">
+        <span class="ch-ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"/></svg></span>
+        <span class="ch-name">팟빵</span>
+        <span class="ch-sub">매일성경 묵상 · 팟캐스트</span>
+      </a>
+    </div>
+    <p class="ch-note">배너를 누르면 해당 채널이 바로 열립니다</p>
+  </section>
+
+</main>
+
+
+<nav class="pager" id="pager" aria-label="주보 페이지 바로가기"></nav>
+
+<footer>
+  <img class="wm" src="assets/wordmark_christmas.png" alt="광양사랑의교회">
+  전남광주통합특별시 광양시 중촌길 39<br>
+  <a class="home-btn" href="http://kysarang.org" target="_blank" rel="noopener">교회 홈페이지 · kysarang.org</a>
+</footer>
+
+<div class="toast" id="toast">계좌번호가 복사되었습니다</div>
+
+<script>
+(function(){
+  var root = document.documentElement;
+  var btns = document.querySelectorAll(".sz-btn");
+  function applySize(sz){
+    if (sz === "large" || sz === "xlarge") root.setAttribute("data-size", sz);
+    else root.removeAttribute("data-size");
+    btns.forEach(function(b){
+      b.setAttribute("aria-pressed", b.dataset.sz === sz ? "true" : "false");
+    });
+    try { localStorage.setItem("jubo_font_size", sz); } catch(e){}
+  }
+  var saved = "normal";
+  try { saved = localStorage.getItem("jubo_font_size") || "normal"; } catch(e){}
+  applySize(saved);
+  btns.forEach(function(b){
+    b.addEventListener("click", function(){ applySize(b.dataset.sz); });
+  });
+
+  /* ── 상단 메뉴 좌우 이동 버튼 ── */
+  var navPills = document.getElementById("navPills");
+  var navPrev = document.getElementById("navPrev");
+  var navNext = document.getElementById("navNext");
+  function updateNavArrows(){
+    var max = navPills.scrollWidth - navPills.clientWidth;
+    var x = navPills.scrollLeft;
+    navPrev.disabled = x <= 1;
+    navNext.disabled = x >= max - 1;
+  }
+  function navScrollBy(dir){
+    var step = Math.max(180, Math.round(navPills.clientWidth * 0.6));
+    if (navPills.scrollBy) navPills.scrollBy({ left: dir * step, behavior: "smooth" });
+    else navPills.scrollLeft += dir * step;
+  }
+  navPrev.addEventListener("click", function(){ navScrollBy(-1); });
+  navNext.addEventListener("click", function(){ navScrollBy(1); });
+  navPills.addEventListener("scroll", updateNavArrows, { passive: true });
+  window.addEventListener("resize", updateNavArrows, { passive: true });
+  window.addEventListener("load", updateNavArrows);
+  updateNavArrows();
+
+  var copyBtn = document.getElementById("copyAcc");
+  var toast = document.getElementById("toast");
+  var timer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add("show");
+    clearTimeout(timer);
+    timer = setTimeout(function(){ toast.classList.remove("show"); }, 2000);
+  }
+  copyBtn.addEventListener("click", function(){
+    var num = "355-0033-2219-83";
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(num).then(function(){
+        showToast("농협 계좌번호가 복사되었습니다");
+      }, function(){
+        showToast("계좌번호: " + num);
+      });
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = num; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); showToast("농협 계좌번호가 복사되었습니다"); }
+      catch(e){ showToast("계좌번호: " + num); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  /* ── 오른편 세로 원형 페이지 바로가기 (1~15) ── */
+  var sections = Array.prototype.slice.call(document.querySelectorAll("main > section[data-page]"));
+  var pager = document.getElementById("pager");
+  var pageBtns = [];
+  var pageLabels = {
+    "cover": "표지", "worship": "성탄감사예배 순서",
+    "tears": "설교후찬양 · 우리 오늘 눈물로",
+    "bright-light": "2부 찬양 · 예수 우리들의 밝은 빛",
+    "hymn635": "주기도문송 · 하늘에 계신 우리 아버지",
+    "kids": "어린이들 말씀읽기 · 세아·수호·이안",
+    "scripture": "성경 본문 · 이사야 61장", "sermon": "설교 요약 · 은혜의 해가 시작되었다",
+    "bible": "성탄절 매일성경", "news": "교회 소식",
+    "giving": "온라인 헌금", "camp-poster": "보라 캠프",
+    "meetings": "예배·모임 안내", "finance-week": "헌금·지출", "channels": "온라인 채널"
+  };
+  function pageLabel(sec, idx){
+    var label = pageLabels[sec.id];
+    if (!label) {
+      var h = sec.querySelector("h2, h1");
+      label = (h ? h.textContent : (sec.getAttribute("aria-label") || "")).replace(/\s+/g, " ").trim();
+      if (!label) label = (idx + 1) + "번 페이지";
+    }
+    return label;
+  }
+
+  /* 페이지 번호 말풍선 (한 줄 타이틀) */
+  var pagerTip = document.createElement("div");
+  pagerTip.className = "pager-tip";
+  pagerTip.setAttribute("aria-hidden", "true");
+  document.body.appendChild(pagerTip);
+  var tipTimer = null;
+  var tipHover = false;
+  function hidePagerTip(){
+    clearTimeout(tipTimer); tipTimer = null;
+    pagerTip.classList.remove("show");
+  }
+  function showPagerTip(btn, label, duration){
+    clearTimeout(tipTimer); tipTimer = null;
+    pagerTip.textContent = label;
+    pagerTip.classList.add("show");
+    var r = btn.getBoundingClientRect();
+    var tw = pagerTip.offsetWidth, th = pagerTip.offsetHeight;
+    var left = Math.round(r.left - tw - 12);
+    if (left < 6) left = 6;
+    var top = Math.round(r.top + r.height / 2 - th / 2);
+    if (top > window.innerHeight - th - 6) top = window.innerHeight - th - 6;
+    if (top < 6) top = 6;
+    pagerTip.style.left = left + "px";
+    pagerTip.style.top = top + "px";
+    if (duration) tipTimer = setTimeout(hidePagerTip, duration);
+  }
+  window.addEventListener("resize", hidePagerTip, { passive: true });
+
+  sections.forEach(function(sec, idx){
+    var b = document.createElement("button");
+    var label = pageLabel(sec, idx);
+    b.type = "button";
+    b.textContent = String(idx + 1);
+    b.setAttribute("aria-label", label + " · " + (idx + 1) + "번 섹션으로 이동");
+    b.addEventListener("click", function(){
+      var topbar = document.querySelector(".topbar");
+      var offset = topbar ? topbar.offsetHeight + 10 : 120;
+      var y = sec.getBoundingClientRect().top + window.pageYOffset - offset;
+      window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+      showPagerTip(b, label, tipHover ? 0 : 1800);
+    });
+    b.addEventListener("pointerenter", function(e){
+      if (e.pointerType === "mouse"){ tipHover = true; showPagerTip(b, label, 0); }
+    });
+    b.addEventListener("pointerleave", function(e){
+      if (e.pointerType === "mouse"){ tipHover = false; hidePagerTip(); }
+    });
+    b.addEventListener("focus", function(){
+      if (b.matches && b.matches(":focus-visible")) showPagerTip(b, label, 0);
+    });
+    b.addEventListener("blur", hidePagerTip);
+    pager.appendChild(b);
+    pageBtns.push(b);
+  });
+
+  function updatePager(){
+    var topbar = document.querySelector(".topbar");
+    var anchorY = (topbar ? topbar.offsetHeight : 120) + 40;
+    var activeIdx = 0;
+    for (var i = 0; i < sections.length; i++){
+      var rect = sections[i].getBoundingClientRect();
+      if (rect.top <= anchorY) activeIdx = i;
+    }
+    if ((window.innerHeight + window.pageYOffset) >= document.documentElement.scrollHeight - 24) {
+      activeIdx = sections.length - 1;
+    }
+    pageBtns.forEach(function(b, i){
+      b.classList.toggle("on", i === activeIdx);
+    });
+  }
+  window.addEventListener("scroll", updatePager, { passive: true });
+  window.addEventListener("resize", updatePager, { passive: true });
+  updatePager();
+})();
+</script>
+</body>
+</html>
