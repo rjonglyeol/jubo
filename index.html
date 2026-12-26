@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>광양사랑의교회 주보 · 2026년 12월 25일 성탄감사예배</title>
+<title>광양사랑의교회 · 2026년 12월 27일 송년주일 주보</title>
 <meta name="theme-color" content="#f4faf7">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
@@ -1021,16 +1021,43 @@
   #kids .kid-tx{margin:0; font-size:1.1em; font-weight:700; color:#173a37; line-height:1.85; word-break:keep-all;}
   #kids .kid-ref{display:block; margin-top:5px; font-size:.86em; font-weight:700; color:#8a6c2c;}
 
-</style>
-</head>
 
+  /* ── 2026 성탄감사예배 사진 콜라주 ── */
+  .col-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:2px 0 12px;}
+  .col-tile{position:relative;overflow:hidden;border-radius:10px;background:#eaf2f0;box-shadow:0 2px 6px rgba(15,49,51,.08);}
+  .col-tile img{width:100%;height:100%;object-fit:cover;object-position:center 28%;display:block;}
+  .col-wide{grid-column:span 6;aspect-ratio:16/9;}
+  .col-half{grid-column:span 3;aspect-ratio:4/3;}
+  .col-third{grid-column:span 2;aspect-ratio:4/3;}
+  .col-tall{grid-column:span 2;aspect-ratio:3/4;}
+  .col-span4{grid-column:span 4;aspect-ratio:16/10;}
+  .col-cap{font-size:.82em;color:#4f7772;text-align:center;line-height:1.55;margin:4px 0 10px;}
+  .col-yt{display:flex;align-items:center;justify-content:center;gap:6px;margin:0 auto;padding:10px 14px;border-radius:12px;
+    background:linear-gradient(135deg,#0f3133,#245b56);color:#f7e4b0;font-weight:800;font-size:.9em;text-decoration:none;border:1px solid #c9a85e;}
+  .col-yt:hover{opacity:.93;}
+
+</style>
+
+<style>
+  #worship .ws-list li.praise-sub { padding-left: 14px; border-bottom: 1px dashed rgba(30,95,88,.14); }
+  #worship .ws-list li.praise-sub .ws-k { font-size: .82em; color: #587a74; min-width: 44px; }
+  .draft-badge { display:inline-block; background:#fff6de; color:#8a6e2c; border:1px solid #d9bd7c; border-radius:999px; padding:2px 9px; font-size:.48em; font-weight:800; margin-left:6px; vertical-align:middle; }
+  .img-card.score-raw .score-body { padding: 12px 20px 14px; position: relative; z-index: 3; }
+  @media (max-width:740px) { .img-card.score-raw .score-body { padding: 12px 30px 14px; } }
+  .img-card.score-raw .score-body img { width:100%; height:auto; display:block; border-radius:0; }
+  .score-med { margin-top: 12px; background:#fff; border-left:3.5px solid #c9a654; border-radius:8px; padding:9px 12px; box-shadow:0 1px 4px rgba(0,0,0,.05); font-size:1em; line-height:1.55; color:#2b2b2b; }
+  .score-med .score-key { font-size:.8em; font-weight:700; color:#8a6e2c; margin-bottom:2px; }
+  .score-med p { margin:0; }
+</style>
+
+</head>
 <body>
 <header class="topbar">
   <div class="tb-inner">
     <div class="tb-row1">
       <img class="logo" src="assets/logo.png" alt="광양사랑의교회">
       <img class="wm" src="assets/wordmark_christmas.png" alt="광양사랑의교회">
-      <span class="tb-date">2026.12.25 · 성탄절</span>
+      <span class="tb-date">2026.12.27 · 송년주일</span>
     </div>
     <div class="tb-row2">
       <span class="sz-label">글자 크기</span>
@@ -1039,21 +1066,22 @@
         <button type="button" class="sz-btn" data-sz="large" aria-pressed="false">크게</button>
         <button type="button" class="sz-btn" data-sz="xlarge" aria-pressed="false">아주 크게</button>
       </div>
-      <a class="mode-link" href="assets/archives/2026-12-20/index.html">지난 주보 보기</a>
+      <a class="mode-link" href="assets/archives/2026-12-25/index.html">지난 주보 보기</a>
     </div>
     <div class="nav-wrap">
       <button type="button" class="nav-arrow nav-prev" id="navPrev" aria-label="메뉴 왼쪽으로 이동"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <nav class="nav-pills" id="navPills" aria-label="주보 바로가기">
-      <a href="#worship">예배 순서</a>
-      <a href="#tears">찬송 악보</a>
+    <nav class="nav-pills" id="navPills" aria-label="주보 차례">
+      <a href="#worship">예배순서</a>
+      <a href="#praise1">찬양·찬송</a>
       <a href="#scripture">말씀</a>
       <a href="#sermon">설교요약</a>
       <a href="#bible">매일성경</a>
-      <a href="#news">교회 소식</a>
-      <a href="#giving">헌금</a>
-      <a href="#meetings">모임 안내</a>
+      <a href="#news">소식</a>
+      <a href="#christmas-collage">성탄사진</a>
+      <a href="#giving">담당·헌금</a>
+      <a href="#camp-poster">캠프</a>
       <a href="#finance-week">재정</a>
-      <a href="#channels">온라인</a>
+      <a href="#channels">채널</a>
     </nav>
       <button type="button" class="nav-arrow nav-next" id="navNext" aria-label="메뉴 오른쪽으로 이동"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <a class="tb-worship" id="backToWorship" href="#worship" aria-label="예배 순서로 이동"><span class="tb-w-ar" aria-hidden="true">↑</span>예배 순서</a>
@@ -1061,11 +1089,11 @@
   </div>
 </header>
 
+
 <main>
-  <!-- 1. 표지 -->
-  <section class="cover cover-christmas" id="cover" data-page="1" aria-label="표지">
+<section class="cover cover-christmas" id="cover" data-page="1" aria-label="표지">
     <div class="cover-art">
-      <img src="assets/cover_christmas_card.jpg" alt="상록 전나무 가지와 금빛 오너먼트, 부드러운 빛망울이 어우러진 딥 틸 성탄 배경 사진">
+      <img src="assets/cover_christmas_card.jpg" alt="광양사랑의교회 송년주일 배경 사진">
     </div>
     <div class="cover-body">
     <div class="cover-orn" aria-hidden="true">✦　✧　✦</div>
@@ -1075,16 +1103,14 @@
       <span class="welcome-line right" aria-hidden="true"></span>
     </div>
     <div class="slogan">주님이 꿈꾸시는 교회 · 성령님이 춤추시는 교회</div>
-    <div class="cover-tag">성탄감사예배 · 특별 주보</div>
-    <div class="season">성탄절 · 2026년 12월 25일(금) 오전 11시</div>
-    <h1>은혜의 해가<br>시작되었다</h1>
-    <div class="ref">본문 · 이사야 61:1–11</div>
-    <p class="cta">성탄에 오신 주님과 함께, 은혜의 해를 걷습니다<b>밥상공동체예배</b>
-      <span class="cta-flow">1부 성탄감사예배 → 2부 선물교환 → 3부 밥상공동체</span>
-    </p>
+    <div class="cover-tag">나눔과감사로드리는온가족예배</div>
+    <div class="season">송년주일 · 2026년 12월 27일(주일) 오전 10:45</div>
+    <h1>기억된 인자가<br>내일을 연다</h1>
+    <div class="ref">본문 · 이사야 63:1–14 · 송년주일</div>
+    <p class="cta">한 해 동안 함께하신 하나님의 인자를 기억하며,<br>새해를 향한 소망으로 예배합니다.</p>
     <div class="btns">
       <a class="btn-gold" href="https://www.youtube.com/@gysarangch/streams" target="_blank" rel="noopener">▶ 유튜브 실시간 예배</a>
-      <a class="btn-line" href="http://kysarang.org" target="_blank" rel="noopener">교회 홈페이지</a>
+      <a class="btn-line" href="https://kysarang.org" target="_blank" rel="noopener">교회 홈페이지</a>
     </div>
     <div class="foot">
       <img class="cover-banner" src="assets/banner_2016.jpg" alt="푸른풀밭 &amp; 쉴만한물가 광양사랑의교회">
@@ -1092,240 +1118,313 @@
     </div>
   </section>
 
-  <!-- 2. 성탄감사예배 순서 (2026-12-24 전면 개정 — 1부 성탄감사예배 · 2부 선물교환 · 3부 밥상공동체) -->
-  <section class="card" id="worship" data-page="2">
+    <section class="card" id="worship" data-page="2">
     <div class="card-head">
-      <div class="card-ey">CHRISTMAS WORSHIP</div>
-      <h2>성탄감사예배 순서</h2>
-      <p class="sub sub-row"><span>인도 · 김병욱 집사</span><span class="sub-time">12월 25일(금) 오전 11시</span></p>
+      <div class="card-ey">ORDER OF WORSHIP</div>
+      <h2>나눔과감사로드리는온가족예배</h2>
+      <p class="sub"><span class="sub-time">주일낮예배 오전 10:45</span> · 하늘소리찬양단 (인도 · 정진식 집사)</p>
     </div>
-
-    <div class="part-head"><span class="part-no">1부</span><span class="part-ti">성탄감사예배</span></div>
     <ul class="ws-list">
-      <li class="ws-item"><span class="ws-k">성경읽기</span><span class="ws-v"><a href="https://bible.bskorea.or.kr/bible/RNKSV/REV.4" class="ws-link" target="_blank" rel="noopener" title="대한성서공회 성경플랫폼 — 새번역 요한계시록 4장 (새 창)">요한계시록 4–5장</a> <span class="ws-ver">새번역</span></span></li>
-      <li class="ws-item"><span class="ws-k">예수님께 드리는 편지</span><span class="ws-v">정이안 어린이</span></li>
-      <li class="ws-item"><span class="ws-k">오픈 핸드벨찬양</span><span class="ws-v">성탄찬양메들리 고등부</span></li>
-      <li class="ws-item"><span class="ws-k">사도신경</span><span class="ws-v">다함께</span></li>
-      <li class="ws-item"><span class="ws-k">찬양</span><span class="ws-v">성탄메들리합창 어린이·청소년</span></li>
-      <li class="ws-item"><span class="ws-k">말씀읽기</span><span class="ws-v"><a href="#kids" class="ws-link" title="어린이들 말씀읽기 전문 보기">어린이들(세아, 수호, 이안)</a></span></li>
-      <li class="ws-item ws-hl"><span class="ws-k">설교본문</span><span class="ws-v"><a href="#scripture" class="ws-link" title="성경 본문 이사야 61장 1절부터 11절까지 (새번역) 보기">이사야 61:1–11</a> <span class="ws-ver">새번역</span> 다함께</span></li>
-      <li class="ws-item ws-hl ws-hl-sermon"><span class="ws-k">설교</span><span class="ws-v"><span class="ws-sermon-ti">은혜의 해가 시작되었다</span> 라종렬 목사</span></li>
-      <li class="ws-item"><span class="ws-k">설교후기도</span><span class="ws-v">설교자</span></li>
-      <li class="ws-item"><span class="ws-k">설교후찬양</span><span class="ws-v"><a href="#tears" class="ws-link" title="설교후찬양 「우리 오늘 눈물로」 악보 보기">「우리 오늘 눈물로」</a> 다함께</span></li>
-      <li class="ws-item"><span class="ws-k">봉헌기도</span><span class="ws-v">라종렬 목사</span></li>
-      <li class="ws-item"><span class="ws-k">축도</span><span class="ws-v">라종렬 목사</span></li>
-      <li class="ws-item"><span class="ws-k">주기도문송</span><span class="ws-v"><a href="#hymn635" class="ws-link" title="주기도문송 새찬송가 635장 악보 보기">새찬송가 635장</a> 다함께</span></li>
+      <li><span class="ws-k">입례송</span><span class="ws-v"><a href="#scores" class="ws-link" title="입례송 「예배합니다」 악보 보기">예배합니다</a> <span class="ws-who">(다함께)</span></span></li>
+      <li><span class="ws-k">경배와 찬양</span><span class="ws-v"><strong>하늘소리찬양단</strong> <span class="ws-who">인도 · 정진식 집사</span></span></li>
+      <li style="display:block;text-align:center;padding:8px 6px 10px;border-bottom:1px solid var(--line,#dceae6);line-height:1.85">
+        <a href="#praise1" class="ws-link" style="display:inline;margin:0 4px">사랑하는 나의 아버지</a> ·
+        <a href="#praise2" class="ws-link" style="display:inline;margin:0 4px">나보다 나를 잘 아시는 주님</a> ·
+        <a href="#praise3" class="ws-link" style="display:inline;margin:0 4px">주는 완전합니다</a><br>
+        <a href="#praise4" class="ws-link" style="display:inline;margin:0 4px">마음이 상한 자를</a> ·
+        <a href="#praise5" class="ws-link" style="display:inline;margin:0 4px">하나님은 너를 지키시는 자</a>
+      </li>
+      <li><span class="ws-k">신앙고백</span><span class="ws-v">사도신경 (나는 → 우리는) <span class="ws-who">(다함께)</span></span></li>
+      <li><span class="ws-k">기도인도</span><span class="ws-v">최영희 집사</span></li>
+      <li><span class="ws-k">묵상나눔</span><span class="ws-v">준비된 가족 순으로 <span class="ws-who">(다함께)</span></span></li>
+      <li class="ws-hl"><span class="ws-k">성경봉독</span><span class="ws-v"><a href="#scripture" class="ws-link">이사야 63장 1–14절 (새번역)</a> <span class="ws-who">정다애 어린이</span></span></li>
+      <li class="ws-hl"><span class="ws-k">설교</span><span class="ws-v"><strong class="sermon-t">기억된 인자가 내일을 연다</strong> <span class="ws-who">라종렬 목사</span></span></li>
+      <li><span class="ws-k">결단·합심기도</span><span class="ws-v">함께 결단하며 기도합니다 <span class="ws-who">(다함께)</span></span></li>
+      <li><span class="ws-k">찬송</span><span class="ws-v"><a href="#hymn63" class="ws-link">새찬송가 63장 · 주가 세상을 다스리니</a> <span class="ws-who">(다함께)</span></span></li>
+      <li><span class="ws-k">봉헌·축도</span><span class="ws-v">봉헌기도 및 강복선언 <span class="ws-who">라종렬 목사</span></span></li>
+      <li><span class="ws-k">주기도문송</span><span class="ws-v"><a href="#hymn635" class="ws-link">새찬송가 635장 · 하늘에 계신 우리 아버지</a> <span class="ws-who">(다함께)</span></span></li>
+      <li><span class="ws-k">나눔&amp;환영</span><span class="ws-v">성도의 교제 <span class="ws-who">(다함께)</span></span></li>
     </ul>
-
-    <div class="part-head"><span class="part-no">2부</span><span class="part-ti">선물교환</span><span class="part-who">진행 · 김병욱</span></div>
-    <ul class="ws-list part-list">
-      <li><span class="ws-k">찬양</span><span class="ws-v"><a href="#bright-light" class="ws-link" title="2부 선물교환 찬양 「예수 우리들의 밝은 빛」 악보 보기">예수 우리들의 밝은 빛</a> 다함께</span></li>
-      <li><span class="ws-k">선물교환</span><span class="ws-v">온가족 선물교환</span></li>
-    </ul>
-
-    <div class="part-head"><span class="part-no">3부</span><span class="part-ti">밥상공동체</span></div>
-    <p class="part-de">가정마다 한 가지씩 준비한 음식을 한 상에 모아, 한 가족처럼 나누는 성탄 감사 식사입니다.</p>
-
-    <div class="team-note">예배 반주 · 임성희 집사 · 김세화 집사</div>
+    <p class="ws-note" style="margin-top:12px;font-size:.86em;color:#587a74;line-height:1.6">예배 반주 · 임성희 집사 · 김세화 집사 </p>
   </section>
 
-  <!-- 3. 설교후찬양 — 「우리 오늘 눈물로」(원제: 우리 함께 보리라 · 고형원) 악보 (A Key · 4/4 · 다함께) -->
-  <section class="img-card score-wide score-raw has-wmk" id="tears" data-page="3">
+  <section class="img-card score-wide score-raw has-wmk" id="scores" data-page="3">
     <div class="img-cap">
-      <div class="card-ey">PRAISE · 설교후찬양</div>
-      <h2>설교후찬양 · 우리 오늘 눈물로</h2>
-      <p>원제: 우리 함께 보리라 · 고형원</p>
+      <div class="card-ey">OPENING HYMN</div>
+      <h2>입례송 · 예배합니다</h2>
+      <p class="sub">우리 교회에서 지은 노래 · 작사·작곡 김세화 집사</p>
     </div>
     <div class="score-body">
-      <div class="score-frame"><img class="score-sheet" src="assets/scores/score_tears.png?v=1225d" alt="우리 오늘 눈물로(원제: 우리 함께 보리라 · 고형원) 악보" loading="lazy"></div>
+      <img src="assets/scores/score_advent_1225.png" alt="입례송 · 예배합니다 악보">
       <div class="score-med">
-        <div class="score-key">A Key · 4/4 · 다함께</div>
-        <p>눈물로 씨앗을 심고 소망의 길을 만들며, 오래 황폐했던 땅에 의의 나무가 가득한 세상—우리가 함께 주님을 보리라 고백하는 찬양입니다.</p>
+        <div class="score-key">C Key · 김세화 집사</div>
+        <p>주님 앞에 나아가며 예배의 마음을 모읍니다.</p>
       </div>
     </div>
   </section>
 
-  <!-- 4. 2부 선물교환 찬양 「예수 우리들의 밝은 빛」 악보 (A Key · 4/4 · 다함께) — 와이드 PPTX 8장을 4장씩 두 판면으로 -->
-  <section class="img-card score-wide score-raw has-wmk" id="bright-light" data-page="4">
+  <section class="img-card score-wide score-raw has-wmk" id="praise1" data-page="4">
     <div class="img-cap">
-      <div class="card-ey">PRAISE · 2부 선물교환 찬양</div>
-      <h2>찬양 · 예수 우리들의 밝은 빛</h2>
-      <p>2부 선물교환 찬양 · 다함께</p>
+      <div class="card-ey">PRAISE 1</div>
+      <h2>사랑하는 나의 아버지</h2>
+      <p class="sub">Blessed be the lord, God Almighty · Bob Fitts / 예수전도단 역</p>
     </div>
     <div class="score-body">
-      <div class="score-frame"><img class="score-sheet" src="assets/scores/score_bright_light_1.png" alt="예수 우리들의 밝은 빛 악보 1 (1/8~4/8)" loading="lazy"></div>
-      <div class="score-frame"><img class="score-sheet" src="assets/scores/score_bright_light_2.png" alt="예수 우리들의 밝은 빛 악보 2 (5/8~8/8)" loading="lazy"></div>
+      <img src="assets/scores/1227/praise1_father.png" alt="사랑하는 나의 아버지 악보">
       <div class="score-med">
-        <div class="score-key">A Key · 4/4 · 다함께</div>
-        <p>어둠을 밝히고 새 생명을 주시는 예수님, 은혜와 긍휼을 베푸시는 주님의 영광을 함께 노래합니다.</p>
+        <div class="score-key">C Key · 경배와 찬양 1</div>
+        <p>전능하신 하나님, 언제나 동일하신 주님의 이름을 높여 드립니다.</p>
       </div>
     </div>
   </section>
 
-  <!-- 5. 주기도문송 — 새찬송가 635장 「하늘에 계신 우리 아버지」 악보 -->
-  <section class="img-card score-wide score-raw has-wmk" id="hymn635" data-page="5">
+  <section class="img-card score-wide score-raw has-wmk" id="praise2" data-page="5">
     <div class="img-cap">
-      <div class="card-ey">LORD'S PRAYER · 주기도문송</div>
-      <h2>주기도문송 · 하늘에 계신 우리 아버지</h2>
-      <p>새찬송가 635장 · 다함께</p>
+      <div class="card-ey">PRAISE 2</div>
+      <h2>나보다 나를 잘 아시는 주님</h2>
+      <p class="sub">원제: 시편 139편 · 주민정</p>
     </div>
     <div class="score-body">
-      <div class="score-frame"><img class="score-sheet" src="assets/scores/score_hymn635.png" alt="새찬송가 635장 하늘에 계신 우리 아버지(주기도문송) 악보" loading="lazy"></div>
+      <img src="assets/scores/1227/praise2_psalm139.png" alt="나보다 나를 잘 아시는 주님 악보">
       <div class="score-med">
-        <div class="score-key">B♭ Key · 새찬송가 635장 · 다함께</div>
-        <p>예수님께서 가르쳐 주신 기도로, 하늘에 계신 아버지께 우리의 삶을 올려드리며 함께 기도합니다.</p>
+        <div class="score-key">A Key · 경배와 찬양 2</div>
+        <p>창세 전부터 나를 계획하시고 영원한 길로 인도하시는 주님을 찬양합니다.</p>
       </div>
     </div>
   </section>
 
-  <!-- 6. 어린이들 말씀읽기 (세아 · 수호 · 이안) — 2026-12-24 목사님 첨부 사진 원문 그대로 -->
-  <section class="card kids" id="kids" data-page="6">
+  <section class="img-card score-wide score-raw has-wmk" id="praise3" data-page="6">
+    <div class="img-cap">
+      <div class="card-ey">PRAISE 3</div>
+      <h2>주는 완전합니다</h2>
+      <p class="sub">함은진 / 소진영</p>
+    </div>
+    <div class="score-body">
+      <img src="assets/scores/1227/praise3_complete.png" alt="주는 완전합니다 악보">
+      <div class="score-med">
+        <div class="score-key">A Key · 경배와 찬양 3</div>
+        <p>연약한 우리를 그 날에 온전히 이루실 완전하신 주님을 바라봅니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="img-card score-wide score-raw has-wmk" id="praise4" data-page="7">
+    <div class="img-cap">
+      <div class="card-ey">PRAISE 4</div>
+      <h2>마음이 상한 자를</h2>
+      <p class="sub">Stacy Swalley / 올네이션스 역</p>
+    </div>
+    <div class="score-body">
+      <img src="assets/scores/1227/praise4_brokenheart.png" alt="마음이 상한 자를 악보">
+      <div class="score-med">
+        <div class="score-key">F Key · 경배와 찬양 4</div>
+        <p>마음 상한 자를 고치시고 성령의 기름으로 새 날을 열어 주시길 구합니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="img-card score-wide score-raw has-wmk" id="praise5" data-page="8">
+    <div class="img-cap">
+      <div class="card-ey">PRAISE 5</div>
+      <h2>하나님은 너를 지키시는 자</h2>
+      <p class="sub">시편 121편 · 정성실 곡</p>
+    </div>
+    <div class="score-body">
+      <img src="assets/scores/1227/praise5_keeper.png" alt="하나님은 너를 지키시는 자 악보">
+      <div class="score-med">
+        <div class="score-key">E Key · 경배와 찬양 5</div>
+        <p>낮의 해와 밤의 달도 해치 못하게 우리의 출입을 지키시는 여호와를 노래합니다.</p>
+      </div>
+    </div>
+  </section>
+
+    <section class="img-card score-wide score-raw has-wmk" id="hymn63" data-page="9">
+    <div class="img-cap">
+      <div class="card-ey">HYMN 63</div>
+      <h2>찬송 · 새찬송가 63장 · 주가 세상을 다스리니</h2>
+      <p class="sub">결단·합심기도 후 찬송 · 온 땅 위에 가득한 주님의 영광</p>
+    </div>
+    <div class="score-body">
+      <img src="assets/scores/1227/hymn63_cropped.png" alt="새찬송가 63장 주가 세상을 다스리니 악보">
+      <div class="score-med">
+        <div class="score-key">새찬송가 63장 · A Key</div>
+        <p>세상을 창조하시고 지금도 다스리시는 주님께 큰 영광을 올려 드립니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="img-card score-wide score-raw has-wmk" id="hymn635" data-page="10">
+    <div class="img-cap">
+      <div class="card-ey">THE LORD'S PRAYER</div>
+      <h2>주기도문송 · 새찬송가 635장</h2>
+      <p class="sub">하늘에 계신 우리 아버지 · 예배 마침 송영</p>
+    </div>
+    <div class="score-body">
+      <img src="assets/scores/score_hymn635.png" alt="주기도문송 · 새찬송가 635장 악보">
+      <div class="score-med">
+        <div class="score-key">새찬송가 635장</div>
+        <p>모든 영광과 권능을 하나님께 올려 드리며 한 주간의 삶으로 나아갑니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="scripture" data-page="11">
     <div class="card-head">
-      <div class="card-ey">CHILDREN'S SCRIPTURE READING</div>
-      <h2>말씀읽기 · 어린이들</h2>
-      <p class="sub">세아 · 수호 · 이안</p>
+      <div class="card-ey">SCRIPTURE READING</div>
+      <h2>이사야 63장 1–14절</h2>
+      <p class="sub">새번역성경 · 봉독 정다애 어린이</p>
     </div>
-    <div class="kid-list">
-      <div class="kid-blk">
-        <div class="kid-who"><span class="kid-chip k-sea">세아</span><span class="kid-chip k-suho">수호</span></div>
-        <p class="kid-tx">천사가 그들에게 말했습니다.<br>두려워마라 보아라 모든 백성을 위한 큰 기쁨의 소식을<br>가지고 왔다.</p>
-      </div>
-      <div class="kid-blk">
-        <div class="kid-who"><span class="kid-chip k-sea">세아</span></div>
-        <p class="kid-tx">오늘 다윗의 마을에 너희를 위하여 구세주께서<br>태어나셨다.<br>그는 곧 그리스도 주님이시다<br><span class="kid-ref">(누가복음 2장 10절, 11절 말씀) 아멘</span></p>
-      </div>
-      <div class="kid-blk">
-        <div class="kid-who"><span class="kid-chip k-suho">수호</span></div>
-        <p class="kid-tx">지극히 높은 곳에서는 하나님께 영광이요<br>땅에서는 하나님께서 기뻐하시는 사람들에게 평화로다<br><span class="kid-ref">(누가복음 2장 14절 말씀) 아멘</span></p>
-      </div>
-      <div class="kid-blk">
-        <div class="kid-who"><span class="kid-chip k-sea">세아</span><span class="kid-chip k-suho">수호</span><span class="kid-chip k-ian">이안</span></div>
-        <p class="kid-tx">이와 같이 하나님께서는 세상을 사랑하여 독생자를 주셨다<br>이는 누구든지 하나님의 아들을 믿는 사람은<br>멸망하지 않고 영생을 얻게 하려 하심이다.<br><span class="kid-ref">(요한복음 3장 16절 말씀) 아멘</span></p>
-      </div>
+    <div class="scripture-box">
+      <p class="verse"><b>1</b> 에돔에서 오시는 이분은 누구신가? 붉게 물든 옷을 입고 보스라에서 오시는 이분은 누구신가? 화려한 옷차림으로 권세 당당하게 걸어오시는 이분은 누구신가? 그는 바로 나다. 의를 말하는 자요, 구원의 권능을 가진 자다.</p>
+      <p class="verse"><b>2</b> 어찌하여 네 옷이 붉으며, 어찌하여 포도주 틀을 밟는 사람의 옷과 같으냐?</p>
+      <p class="verse"><b>3</b> 나는 혼자서 포도주 틀을 밟듯이 민족들을 짓밟았다. 민족들 가운데서 나를 도와 함께 일한 자가 아무도 없었다. 내가 분내어 민족들을 짓밟았고, 내가 격하여 그들을 짓밟았다. 그들의 피가 내 옷에 튀어 내 옷이 온통 피로 물들었다.</p>
+      <p class="verse"><b>4</b> 복수할 날이 다가왔고, 구원의 해가 이르렀다는 생각이 들었으나,</p>
+      <p class="verse"><b>5</b> 아무리 살펴보아도 나를 도와서 나와 함께 일할 사람이 없었다. 나를 거들어 주는 사람이 없다니, 놀라운 일이었다. 그러나 분노가 나를 강하게 하였고, 나 혼자서 승리를 쟁취하였다.</p>
+      <p class="verse"><b>6</b> 내가 분노하여 민족들을 짓밟았으며, 내가 진노하여 그들이 취하여 비틀거리게 하였고, 그들의 피가 땅에 쏟아지게 하였다.</p>
+      <p class="verse"><b>7</b> 나는 주님께서 베풀어 주신 변함없는 사랑을 말하고, 주님께서 우리에게 하여 주신 일로 주님을 찬양하였습니다. 주님께서 우리 모두에게 베푸신 은혜, 그의 긍휼과 그의 풍성한 자비를 따라서 이스라엘 집에 베푸신 크신 은총을 내가 전하렵니다.</p>
+      <p class="verse"><b>8</b> 주님께서 이르시기를 &ldquo;그들은 나의 백성이며, 그들은 나를 속이지 않는 자녀들이다&rdquo; 하셨습니다. 그런 다음에 그들의 구원자가 되어 주셨습니다.</p>
+      <p class="verse"><b>9</b> 주님께서는, 그들이 고난을 받을 때에 주님께서도 친히 고난을 받으셨습니다. 천사를 보내셔서 그들을 구하게 하시지 않고 주님께서 친히 그들을 구해 주셨습니다. 사랑과 긍휼로 그들을 구하여 주시고, 옛적 오랜 세월 동안 그들을 치켜들고 안아 주셨습니다.</p>
+      <p class="verse"><b>10</b> 그러나 그들은 반역하고, 그의 거룩하신 영을 근심하게 했습니다. 그러므로 그는 도리어 그들의 대적이 되셔서, 친히 그들과 싸우셨습니다.</p>
+      <p class="verse"><b>11</b> 그들은, 지난날 곧 주님의 종 모세의 날을 생각하며 물었습니다. &ldquo;그의 백성 곧 양 떼의 목자들을 바다로부터 올라오게 하신 그분이, 이제는 어디에 계시는가? 그들에게 그의 거룩한 영을 넣어 주신 그분이, 이제는 어디에 계시는가?</p>
+      <p class="verse"><b>12</b> 그의 영광스러운 팔로, 모세를 시켜서, 오른손으로 그들을 이끌게 하시며, 그들 앞에서 물을 갈라지게 하셔서, 그의 이름을 영원히 빛나게 하신 그분이 이제는 어디에 계시는가?</p>
+      <p class="verse"><b>13</b> 말이 광야에서 달리듯이, 그들을 깊은 바다로 걸어가게 하신 그분이, 이제는 어디에 계시는가?</p>
+      <p class="verse"><b>14</b> 주님의 영이 그들을, 마치 골짜기로 내려가는 가축 떼처럼, 편히 쉬게 하시지 않았던가?&rdquo; 주님께서 이렇게 주님의 백성을 인도하셔서, 주님의 이름을 영광스럽게 하셨습니다.</p>
     </div>
   </section>
 
-  <!-- 7. 성경 본문 (새번역 이사야 61:1–11) -->
-  <section class="card" id="scripture" data-page="7">
-    <div class="card-head">
-      <div class="card-ey">성경 본문 · 새번역</div>
-      <h2>이사야 61:1–11</h2>
-      <p class="sub">“주님께서 나에게 기름을 부으시니”</p>
-    </div>
-    <p class="verse"><span class="vn">61:1</span>주님께서 나에게 기름을 부으시니, 주 하나님의 영이 나에게 임하셨다. 주님께서 나를 보내셔서, 가난한 사람들에게 기쁜 소식을 전하고, 상한 마음을 싸매어 주고, 포로에게 자유를 선포하고, 갇힌 사람에게 석방을 선언하고,</p>
-    <p class="verse"><span class="vn">61:2</span>주님의 은혜의 해와 우리 하나님의 보복의 날을 선언하고, 모든 슬퍼하는 사람들을 위로하게 하셨다.</p>
-    <p class="verse"><span class="vn">61:3</span>시온에서 슬퍼하는 사람들에게 재 대신에 화관을 씌워 주시며, 슬픔 대신에 기쁨의 기름을 발라 주시며, 괴로운 마음 대신에 찬송이 마음에 가득 차게 하셨다. 그리하여 사람들은 그들을 가리켜, 의의 나무, 주님께서 스스로 영광을 나타내시려고 손수 심으신 나무라고 부른다.</p>
-    <p class="verse"><span class="vn">61:4</span>그들은 오래 전에 황폐해진 곳을 쌓으며, 오랫동안 무너져 있던 곳도 세울 것이다. 황폐한 성읍들을 새로 세우며, 대대로 무너진 채로 버려져 있던 곳을 다시 세울 것이다.</p>
-    <p class="verse"><span class="vn">61:5</span>낯선 사람들이 나서서 너희 양 떼를 먹이며, 다른 나라 사람들이 와서 너희의 농부와 포도원지기가 될 것이다.</p>
-    <p class="verse"><span class="vn">61:6</span>사람들은 너희를 ‘주님의 제사장’이라고 부를 것이며, ‘우리 하나님의 봉사자’라고 일컬을 것이다. 열방의 재물이 너희 것이 되어 너희가 마음껏 쓸 것이고, 그들의 부귀영화가 바로 너의 것임을 너희가 자랑할 것이다.</p>
-    <p class="verse"><span class="vn">61:7</span>너희가 받은 수치를 갑절이나 보상받으며, 부끄러움을 당한 대가로 받은 몫을 기뻐할 것이다. 그러므로 너희가 땅에서 갑절의 상속을 받으며, 영원한 기쁨을 차지할 것이다.</p>
-    <p class="verse"><span class="vn">61:8</span>“나 주는 공평을 사랑하고, 불의와 약탈을 미워한다. 나는 그들의 수고를 성실히 보상하여 주고, 그들과 영원한 언약을 세우겠다.</p>
-    <p class="verse"><span class="vn">61:9</span>그들의 자손이 열방에 알려지며, 그들의 자손이 만민 가운데 알려질 것이다. 그들을 보는 사람마다, 그들이 나 주의 복을 받은 자손임을 인정할 것이다.”</p>
-    <p class="verse"><span class="vn">61:10</span>신랑에게 제사장의 관을 씌우듯이, 신부를 패물로 단장시키듯이, 주님께서 나에게 구원의 옷을 입혀 주시고, 의의 겉옷으로 둘러 주셨으니, 내가 주님 안에서 크게 기뻐하며, 내 영혼이 하나님 안에서 즐거워할 것이다.</p>
-    <p class="verse"><span class="vn">61:11</span>땅이 싹을 내며, 동산이 거기에 뿌려진 것을 움트게 하듯이, 주 하나님께서도 모든 나라 앞에서 의와 찬송을 샘 솟듯이 솟아나게 하실 것이다.”</p>
-    <div class="src-note">새번역 · 대한성서공회</div>
-  </section>
-
-  <!-- 8. 설교 요약 -->
-  <section class="card" id="sermon" data-page="8">
+  <section class="card" id="sermon" data-page="12">
     <div class="card-head">
       <div class="card-ey">SERMON SUMMARY</div>
-      <h2>은혜의 해가 시작되었다</h2>
-      <p class="sub">이사야 61:1–11 · 라종렬 목사</p>
+      <h2>기억된 인자가 내일을 연다</h2>
+      <p class="sub">송년주일 · 이사야 63:1–14 · 라종렬 목사</p>
     </div>
-    <p class="lead">성탄에 오신 주님으로 은혜의 해가 시작되었다는 것은 무엇을 뜻합니까? 성령으로 기름 부음 받은 이가 오셔서 가난한 자에게 아름다운 소식을 선포하셨으므로, 그분을 맞은 우리 교회는 은혜의 해를 사는 의의 나무가 됩니다.</p>
-    <div class="point">
-      <div class="p-no">첫째 대지 · 1–3a절</div>
-      <div class="p-ti">주님이 기쁜 소식을 전하셨다</div>
-      <div class="p-de">가난한 자에게 아름다운 소식, 마음이 상한 자의 치유, 포로된 자의 자유, 은혜의 해의 선포, 슬픈 자의 위로. 성탄은 이 다섯 가지가 한 아기의 이름으로 이 땅에 내려온 날입니다. 재 대신 화관, 슬픔 대신 기쁨의 기름, 근심 대신 찬송의 옷을 입혀 주십니다.</div>
-    </div>
-    <div class="point">
-      <div class="p-no">둘째 대지 · 3b–9절</div>
-      <div class="p-ti">우리가 의의 나무로 섰다</div>
-      <div class="p-de">위로받은 사람들은 ‘여호와의 심은 의의 나무’가 되어 오래 황폐하였던 곳을 다시 쌓고, ‘여호와의 제사장’이라 일컬어집니다. 하나님나라는 구경하는 나라가 아니라 재건에 참여하는 나라입니다.</div>
-    </div>
-    <div class="point">
-      <div class="p-no">셋째 대지 · 10–11절</div>
-      <div class="p-ti">하나님이 구원의 옷을 입히셨다</div>
-      <div class="p-de">신랑과 신부처럼 하나님이 입히신 옷으로 기뻐하고, 땅이 싹을 내듯 공의와 찬송을 솟아나게 하십니다. 구원은 우리가 짜는 옷이 아니라 입혀 주시는 선물입니다.</div>
-    </div>
-    <div class="close-box">
-      <div class="c-ti">나아가며 · 결론</div>
-      <p>주님이 꿈꾸시는 교회는 이 다섯 사명을 이어 사는 교회이고, 성령님이 춤추시는 교회는 재가 화관으로 바뀌는 기쁨이 있는 교회입니다. 성탄에 오신 주님과 함께 우리 교회가 가난하고 마음 상한 이웃에게 은혜의 해를 선포하는 교회가 됩시다.</p>
+    <div class="sermon-body">
+      <div class="s-q" style="background:#f3faf7;border-left:4px solid #2e6e66;padding:10px 13px;border-radius:10px;margin-bottom:14px;font-weight:700;color:#1b4441">
+        한 해를 마감하며 우리가 기억해야 할 하나님의 인자는 어떤 것입니까?
+      </div>
+      <p style="margin:0 0 12px;line-height:1.7">송년의 자리에 서면 상처는 저절로 기억되고 은혜는 애써 기억해야 합니다. 아직 오지 않은 내일을 열려면 먼저 지나온 어제에서 하나님의 인자를 기억해야 합니다.</p>
+      <div class="s-pts" style="display:grid;gap:10px;margin-bottom:14px">
+        <div style="background:#fbfefc;border:1px solid #d7e8e3;border-radius:12px;padding:11px 13px">
+          <div style="font-weight:800;color:#1b4441;margin-bottom:4px">1. 주님은 홀로 싸우셨습니다 (1–6절)</div>
+          <div style="font-size:.93em;line-height:1.65">구원은 우리 안에서 자라나는 것이 아니라 성벽 밖에서 걸어옵니다. 아무도 돕는 이 없는 자리에서 홀로 싸우신 붉은 옷의 주님은 십자가에서 자신의 피로 우리를 구원하신 그리스도이십니다.</div>
+        </div>
+        <div style="background:#fbfefc;border:1px solid #d7e8e3;border-radius:12px;padding:11px 13px">
+          <div style="font-weight:800;color:#1b4441;margin-bottom:4px">2. 주님은 함께 아파하셨습니다 (7–9절)</div>
+          <div style="font-size:.93em;line-height:1.65">하나님은 멀리서 지켜보시지 않고 천사를 보내는 대신 친히 고난에 동참하셨으며, 옛적 오랜 세월 동안 우리를 치켜들고 안아 주셨습니다.</div>
+        </div>
+        <div style="background:#fbfefc;border:1px solid #d7e8e3;border-radius:12px;padding:11px 13px">
+          <div style="font-weight:800;color:#1b4441;margin-bottom:4px">3. 주님은 바다에 길을 내셨습니다 (10–14절)</div>
+          <div style="font-size:.93em;line-height:1.65">성령을 근심하게 한 자리를 돌아볼 때, 바다를 가르고 골짜기의 가축 떼처럼 편히 쉬게 하신 주님의 기억이 기도와 내일의 소망이 됩니다.</div>
+        </div>
+      </div>
+      <div style="background:#fbf5e6;border:1px solid #dcc58a;border-radius:12px;padding:11px 13px;font-size:.93em;line-height:1.65;color:#2c2618">
+        <b>결론</b> · 올해 우리가 세어야 할 첫 번째 목록은 상처가 아니라 하나님의 인자입니다. 성령님이 주시는 쉼 안에서 새해에도 그의 나라와 의를 먼저 구하는 광양사랑의교회가 되기를 축복합니다.
+      </div>
     </div>
   </section>
 
-  <!-- 9. 성탄절 매일성경 -->
-  <section class="card" id="bible" data-page="9">
+      <section class="card" id="bible" data-page="13">
     <div class="card-head">
-      <div class="card-ey">DAILY BIBLE · 2026.12.25 성탄절</div>
+      <div class="card-ey">DAILY MEDITATION</div>
       <h2>모든 성도가 매일성경으로<br>묵상하는 교회</h2>
-      <p class="sub">성탄절의 말씀 · 이사야 61:1–11</p>
+      <p class="sub">이번 주 매일성경 본문 · 2026.12.27 ~ 2027.01.02</p>
     </div>
-    <div class="day-box">
-      <div class="day-h">12.25 금 · 이사야 61:1–11 (성탄절)</div>
-      <p class="day-p">기름 부음 받은 종은 상한 마음을 싸매고 포로에게 자유를 선포합니다. 구원의 옷을 입은 백성이 의와 찬송을 세상 앞에 피워 냅니다.</p>
+    <p style="margin:0 0 12px;line-height:1.7">광양사랑의교회는 모든 모임과 예배가 당일 『매일성경』 본문으로 이어집니다. 이번 주 이사야 말씀을 마무리하고, 새해 첫날부터 마태복음으로 새로운 묵상의 길을 엽니다.</p>
+    <div style="display:grid;gap:8px;margin:0 0 12px">
+      <div style="background:#f3faf7;border:1px solid #cfe3dd;border-left:4px solid #1b4441;border-radius:10px;padding:9px 12px">
+        <div style="font-weight:800;color:#1b4441;font-size:.93em">12월 27일 (주일) · 이사야 63:1–14</div>
+        <div style="font-size:.87em;color:#334845;line-height:1.55;margin-top:2px">붉은 옷을 입고 홀로 싸우신 주님께서 백성의 고난에 친히 동참하시고 안아 주셨으며, 바다를 갈라 쉼으로 이끄신 옛 인자를 기억합니다.</div>
+      </div>
+      <div style="background:#fbfefc;border:1px solid #d7e8e3;border-radius:10px;padding:9px 12px">
+        <div style="font-weight:800;color:#1b4441;font-size:.93em">12월 28일 (월) · 이사야 63:15–64:12</div>
+        <div style="font-size:.87em;color:#334845;line-height:1.55;margin-top:2px">하늘을 가르시고 내려오시길 구하며, 우리는 진흙이요 주님은 토기장이심을 고백하고 회복의 긍휼을 간구하는 탄식 기도입니다.</div>
+      </div>
+      <div style="background:#fbfefc;border:1px solid #d7e8e3;border-radius:10px;padding:9px 12px">
+        <div style="font-weight:800;color:#1b4441;font-size:.93em">12월 29일 (화) · 이사야 65:1–16</div>
+        <div style="font-size:.87em;color:#334845;line-height:1.55;margin-top:2px">우상을 따라 반역한 자들에 대한 심판 속에서도, 주님을 찾는 종들을 지키시고 새 복을 주시는 하나님의 신실하심을 선포합니다.</div>
+      </div>
+      <div style="background:#fbfefc;border:1px solid #d7e8e3;border-radius:10px;padding:9px 12px">
+        <div style="font-weight:800;color:#1b4441;font-size:.93em">12월 30일 (수) · 이사야 65:17–25</div>
+        <div style="font-size:.87em;color:#334845;line-height:1.55;margin-top:2px">새 하늘과 새 땅을 창조하실 약속입니다. 울음과 탄식이 그치고, 이리와 어린 양이 함께 풀을 먹는 온전한 평화가 펼쳐집니다.</div>
+      </div>
+      <div style="background:#fbfefc;border:1px solid #d7e8e3;border-radius:10px;padding:9px 12px">
+        <div style="font-weight:800;color:#1b4441;font-size:.93em">12월 31일 (목) · 이사야 66:1–24</div>
+        <div style="font-size:.87em;color:#334845;line-height:1.55;margin-top:2px">이사야의 대미를 장식하며, 마음이 가난하고 말씀 앞에 떨며 겸손히 서는 이들을 돌아보시고 영원한 예배로 모으시는 하나님을 노래합니다.</div>
+      </div>
+      <div style="background:#fbf5e6;border:1px solid #dcc58a;border-left:4px solid #b8923e;border-radius:10px;padding:9px 12px">
+        <div style="font-weight:800;color:#6e5216;font-size:.93em">1월 1일 (금) · 마태복음 1:1–17</div>
+        <div style="font-size:.87em;color:#3d3525;line-height:1.55;margin-top:2px">아브라함과 다윗의 자손으로 오신 예수 그리스도의 족보입니다. 상처와 실패가 섞인 역사 속에서도 언약을 신실하게 이루시는 은혜를 봅니다.</div>
+      </div>
+      <div style="background:#fbf5e6;border:1px solid #dcc58a;border-radius:10px;padding:9px 12px">
+        <div style="font-weight:800;color:#6e5216;font-size:.93em">1월 2일 (토) · 마태복음 1:18–25</div>
+        <div style="font-size:.87em;color:#3d3525;line-height:1.55;margin-top:2px">자기 백성을 죄에서 구원할 ‘예수’, 곧 우리와 함께 계시는 하나님 ‘임마누엘’의 탄생 소식 앞에 순종한 요셉의 믿음을 묵상합니다.</div>
+      </div>
     </div>
-    <div class="quote-bar">은혜의 해가 시작되었다 · 주님이 기쁜 소식을 전하셨다</div>
-    <div class="duty-box" style="margin-top:12px">이번 주 매일성경 말씀의 길은 <b>이사야 56:9–62:12</b>입니다. 오늘 성탄절 본문은 <b>이사야 61장 1–11절</b>입니다.</div>
+    <p style="margin:0;padding:10px 12px;background:#f3faf7;border-radius:10px;font-size:.9em;color:#1b4441;line-height:1.65">
+      ※ 지난 주 수요오전·수요저녁 모임은 모두 쉬어 별도 나눔 요약 페이지는 생략합니다.<br>
+      ※ 주중 묵상글과 에세이는 <a href="https://kysarang.org" class="ws-link" style="display:inline">광양사랑의교회 홈페이지 (kysarang.org)</a>와 밴드에서 이어집니다.
+    </p>
   </section>
 
-  <!-- 10. 교회 소식 -->
-  <section class="card" id="news" data-page="10">
+  <section class="card" id="news" data-page="14">
     <div class="card-head">
       <div class="card-ey">CHURCH NEWS</div>
       <h2>교회 소식</h2>
-      <p class="sub">함께 기도하고, 함께 읽고, 함께 걸어갑니다</p>
+      <p class="sub">2026년 12월 27일 · 송년주일</p>
     </div>
-    <ul class="news-list">
-      <li><span class="news-k">성탄 축하</span>오늘 우리를 위해 오신 예수님의 탄생을 온 성도와 함께 축하합니다. 메리 크리스마스!</li>
-      <li><span class="news-k">새가족 환영</span>우리 교회에 처음 오신 분들을 환영합니다. 예배 후 목사님과 면담이 있습니다.</li>
-      <li class="news-fin">
-        <div class="nf-head"><span class="nf-ti">온라인 재정 열람 사이트 개설</span><span class="nf-pill">장년 성도</span></div>
-        <p class="nf-de">온라인 재정 열람 사이트가 개설되었습니다. 장년 성도님들께 접속 아이디와 비밀번호를 보내드립니다. 접속 후에 비밀번호를 변경해 주시고, 앞으로는 교회 홈페이지나 주보를 통해 상세 페이지로 들어가시면 우리 교회의 재정 현황을 열람하실 수 있습니다. 귀한 헌금에 감사드립니다.</p>
-        <div class="nf-qrrow">
-          <img class="nf-qr" src="assets/qr_finance.png" alt="온라인 재정 열람 사이트 접속 QR 코드" loading="lazy">
-          <div class="nf-qrnote"><span class="nf-ey">QR 접속</span><b>휴대폰 카메라로 QR을 찍어 접속하세요</b><span>접속 아이디·비밀번호로 로그인한 뒤 비밀번호를 변경해 주세요.</span></div>
-        </div>
-        <a class="fin-btn nf-btn" href="https://smileman.info/xe/finance/index.php?p=login" target="_blank" rel="noopener">온라인 재정 열람 바로가기<span class="fin-ar">→</span></a>
-        <p class="nf-more">이번 주 헌금·지출 내역은 아래 <a href="#finance-week">「이번 주 헌금·지출」</a>에서도 보실 수 있습니다.</p>
-      </li>
-      <li><span class="news-k">중보기도 요청</span>가족들의 건강과 회복을 위해 중보해 주세요.</li>
-      <li><span class="news-k">말씀 묵상</span>밴드를 통해 다양한 묵상이 진행되고 있습니다. 하루 한 모금이라도 말씀을 드시길 바랍니다.</li>
-      <li><span class="news-k">하반기 필독서</span>《묵상을 다시 생각하다》, 《묵상의 여정》 함께 읽어요.</li>
-      <li><span class="news-k">찬양의 골방</span>매주 화요일 저녁 9–10시, 예배당에서 진행합니다.</li>
-      <li><span class="news-k">감사</span>오늘 성탄 밥상공동체를 위해 정성껏 음식을 준비해 주신 모든 가정에 감사드립니다.</li>
-      <li><span class="news-k">청소년·청년 캠프</span>2027년 1월 25일(월)–28일(목) 옥천 나실인 수양관에서 「보라, 새것이 되었도다!」 캠프가 열립니다. 아래 포스터와 상세 안내를 참고해 주세요.</li>
-      <li><span class="news-k">수요 묵상나눔</span>수요오전묵상나눔은 당분간 방학합니다. 수요저녁묵상나눔은 매주 수요일 저녁 7:30에 정상 진행합니다.</li>
-      <li><span class="news-k">다음 주일</span>12월 27일은 성탄절 후 첫 번째 주일(나눔과감사로드리는온가족예배)입니다. 인도: 하늘소리찬양단 · 기도: 최영희 집사 · 성경봉독: 정다애 어린이.</li>
+    <div style="background:linear-gradient(135deg,#0e2a2d,#245b56);color:#fff;border-radius:14px;padding:14px 16px;margin:0 0 12px;border:1px solid #d9bd7c">
+      <div style="color:#f2d68a;font-weight:800;font-size:.8em;letter-spacing:.08em;margin-bottom:4px">NEW YEAR&rsquo;S EVE SERVICE</div>
+      <div style="font-size:1.12em;font-weight:800;margin-bottom:6px">2026 송구영신예배</div>
+      <div style="font-size:.92em;line-height:1.65">
+        · 일시: <b>2026년 12월 31일(목) 밤 11시</b> (온가족 함께)<br>
+        · 본문: 이사야 66장<br>
+        · 준비물: <b>각자 LED등</b>을 준비해 주세요.
+      </div>
+    </div>
+    <div style="background:#fbf5e6;border:1px solid #dcc58a;border-radius:14px;padding:13px 15px;margin:0 0 14px;color:#2c2618">
+      <div style="color:#8a6e2c;font-weight:800;font-size:.8em;letter-spacing:.06em;margin-bottom:3px">SPECIAL SEMINAR</div>
+      <div style="font-size:1.06em;font-weight:800;margin-bottom:5px">김동주 목사님 「마태복음 산책」</div>
+      <div style="font-size:.92em;line-height:1.65">
+        · 일시: <b>2026년 12월 30일(수) 오전 10:00–12:30</b><br>
+        · 장소: 광양사랑의교회
+      </div>
+    </div>
+    <ul class="news-list" style="margin:0;padding-left:18px;line-height:1.8;font-size:.94em">
+      <li><b>새가족 환영</b> · 우리 교회에 처음 오신 분들을 환영합니다. 예배 후 목사님과 만남이 있습니다.</li>
+      <li><b>수요묵상나눔 안내</b> · <b>수요오전묵상나눔</b>만 당분간 방학이며, <b>수요저녁묵상나눔</b>은 정상 진행합니다.</li>
+      <li><b>찬양의골방</b> · 매주 화요일 저녁 9–10시 예배당에서 모입니다.</li>
+      <li><b>중보기도</b> · 연약한 지체들과 가족들의 건강·회복을 위해 함께 기도해 주세요.</li>
+      <li><b>하반기 필독서</b> · 《묵상을 다시 생각하다》, 《묵상의 여정》과 함께합니다.</li>
+      <li><b>온라인 재정 열람</b> · 아래 <a href="#finance-week" class="ws-link" style="display:inline">「이번 주 헌금·지출」</a>에서 주간 현황을 확인하실 수 있습니다.</li>
+      <li><b>다음 주일 예배</b> · 2027년 1월 3일(신년주일)은 <b>함께드리는예배</b>로 드립니다.</li>
     </ul>
-
-    <div class="special-box lecture">
-      <div class="sp-badge">✦ 특별강좌</div>
-      <div class="sp-ti">김동주 목사님 「마태복음 산책」</div>
-      <div class="sp-when">12월 30일(수) 오전 10:00–12:30 · 광양사랑의교회</div>
-      <div class="sp-de">말씀을 깊이 산책하는 시간에 많은 관심과 참여 바랍니다.</div>
-    </div>
-
-    <div class="special-box watchnight">
-      <div class="sp-badge">✦ 특별예배</div>
-      <div class="sp-ti">송구영신예배</div>
-      <div class="sp-when">12월 31일(목) 밤 11시 · 광양사랑의교회</div>
-      <div class="sp-de">한 해를 마감하고 새해를 주님과 맞이하는 예배입니다. 온가족이 함께해요.</div>
-      <div class="sp-prep"><b>준비물</b> 각자 LED등을 준비합니다.</div>
-    </div>
-
-    <div class="duty-box">
-      <b>2026년 12월 주일예배 담당</b><br>
-      1주 함께드리는예배 · 인도 박다순 사모<br>
-      2주 묵상이담긴찬양예배 · 인도 김병욱 집사 · 기도 이혜향 집사<br>
-      3주 주일낮예배 · 기도 강혜숙 집사<br>
-      4주 나눔과 감사 · 인도 하늘소리찬양단 · 기도 최영희 집사 · 성경봉독 정다애 어린이
-    </div>
   </section>
 
-  <!-- 11. 헌금 계좌 -->
-  <section class="card" id="giving" data-page="11">
+  <section class="card" id="christmas-collage" data-page="15">
+    <div class="card-head">
+      <div class="card-ey">CHRISTMAS 2026 GALLERY</div>
+      <h2>함께 기뻐했던 성탄의 순간</h2>
+      <p class="sub">2026년 12월 25일 · 광양사랑의교회 온가족</p>
+    </div>
+    <div class="col-grid">
+      <div class="col-tile col-wide"><img src="assets/christmas_2026/03_choir_wide.jpg" alt="청소년·청년 성탄 찬양 메들리"></div>
+      <div class="col-tile col-half"><img src="assets/christmas_2026/01_duet.jpg" alt="어린이 성탄 특별 순서"></div>
+      <div class="col-tile col-half"><img src="assets/christmas_2026/02_cake.jpg" alt="성탄 축하 케이크"></div>
+      <div class="col-tile col-half"><img src="assets/christmas_2026/05_gift_hall.jpg" alt="2부 온가족 선물교환"></div>
+      <div class="col-tile col-half"><img src="assets/christmas_2026/06_gift_smile.jpg" alt="웃음 가득한 선물교환"></div>
+      <div class="col-tile col-third"><img src="assets/christmas_2026/04_kids_pose.jpg" alt="산타모자와 트리망토 어린이들" style="object-position:center 20%"></div>
+      <div class="col-tile col-third"><img src="assets/christmas_2026/07_gift_rps1.jpg" alt="가위바위보 선물교환"></div>
+      <div class="col-tile col-third"><img src="assets/christmas_2026/08_gift_rps2.jpg" alt="즐거운 선물교환"></div>
+      <div class="col-tile col-half"><img src="assets/christmas_2026/09_meal1.jpg" alt="밥상공동체 함께 식사"></div>
+      <div class="col-tile col-half"><img src="assets/christmas_2026/10_meal2.jpg" alt="밥상공동체 두 손 번쩍 기쁨"></div>
+    </div>
+    <p class="col-cap">어린이의 고백, 청소년·청년의 찬양, 온가족의 웃음과 밥상공동체 —<br>한 해의 끝자락에서 주님이 주신 따뜻한 하루를 기억합니다.</p>
+    <a class="col-yt" href="https://youtu.be/tGwJ9TOPBwM" target="_blank" rel="noopener">▶ 성탄감사예배 기념 영상 다시보기</a>
+  </section>
+
+
+
+<section class="card" id="giving" data-page="16">
     <div class="card-head">
       <div class="card-ey">ONLINE OFFERING</div>
       <h2>온라인 헌금 안내</h2>
@@ -1344,8 +1443,7 @@
     </div>
   </section>
 
-  <!-- 12. 2027 보라! 청소년 & 청년 캠프 안내 (포스터 2장) -->
-  <section class="img-card img-bleed" id="camp-poster" data-page="12">
+<section class="img-card img-bleed" id="camp-poster" data-page="17">
     <div class="img-cap">
       <div class="card-ey">YOUTH &amp; YOUNG ADULT CAMP · 2027.1.25–28</div>
       <h2>2027 보라! 청소년 &amp; 청년 캠프</h2>
@@ -1355,15 +1453,13 @@
     <img class="full camp-poster-img" src="assets/poster_bora_camp_2.jpg" width="773" height="1093" alt="2027 보라! 청소년 및 청년 캠프 프로그램 상세 안내">
   </section>
 
-  <!-- 13. 예배 및 모임 안내 -->
-  <section class="card" id="meetings" data-page="13">
+<section class="card" id="meetings" data-page="18">
     <div class="card-head">
       <div class="card-ey">WORSHIP &amp; MEETINGS</div>
       <h2>예배 및 모임 안내</h2>
       <p class="sub">한 주의 리듬 · 함께 예배하고 함께 묵상합니다</p>
     </div>
-    <div class="sec-tag st-christmas">성탄 주간 · CHRISTMAS</div>
-    <div class="m-row"><span>성탄감사예배 · 밥상공동체예배</span><span class="m-t">12월 25일(금) 오전 11:00</span></div>
+    <div class="sec-tag st-christmas">송년 주간 · YEAR-END</div>
     <div class="m-row"><span>김동주 목사님 특별강좌 「마태복음 산책」</span><span class="m-t">12월 30일(수) 오전 10:00</span></div>
     <div class="m-row"><span>송구영신예배</span><span class="m-t">12월 31일(목) 밤 11:00</span></div>
 
@@ -1383,11 +1479,9 @@
     <div class="duty-box" style="margin-top:12px">수요오전묵상나눔은 <b>당분간 방학</b>합니다. 수요저녁묵상나눔은 매주 수요일 저녁 7:30에 정상 진행합니다.</div>
   </section>
 
-  <!-- 14. 이번 주 헌금·지출 (12-23 22시 실시간 조회값 반영) -->
-  <section class="card" id="finance-week" data-page="14"><div class="card-head"><div class="card-ey">WEEKLY FINANCE</div><h2>이번 주 헌금 · 지출</h2><p class="sub">12월 셋째 주 · 12.20 ~ 12.26 (2026.12.20 주일)</p></div><div style="position:relative;z-index:3"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 14px"><div style="background:#fbf9fd;border:1px solid var(--line,#e6ddf2);border-radius:12px;padding:9px 11px"><div style="font-size:.78em;color:var(--muted,#685d77)">지난 이월</div><b style="font-size:1.12em">2,010,230원</b></div><div style="background:#fbf9fd;border:1px solid var(--line,#e6ddf2);border-radius:12px;padding:9px 11px"><div style="font-size:.78em;color:var(--muted,#685d77)">이번 주 수입</div><b style="font-size:1.12em;color:#2e7d4f">306,000원</b></div><div style="background:#fbf9fd;border:1px solid var(--line,#e6ddf2);border-radius:12px;padding:9px 11px"><div style="font-size:.78em;color:var(--muted,#685d77)">이번 주 지출</div><b style="font-size:1.12em;color:#b4553c">300,650원</b></div><div style="background:#fbf9fd;border:1px solid var(--line,#e6ddf2);border-radius:12px;padding:9px 11px;background:var(--gold-soft,#f7eed9)"><div style="font-size:.78em;color:var(--muted,#685d77)">잔액</div><b style="font-size:1.12em">2,015,580원</b></div></div><div style="font-weight:800;color:var(--deep,#3b2160);margin:0 0 4px;font-size:.95em">수입</div><table style="width:100%;border-collapse:collapse;font-size:.92em;margin:0 0 12px"><tr><td style="padding:6px 0;border-bottom:1px dashed var(--line,#e6ddf2)">십일조</td><td style="padding:6px 0;border-bottom:1px dashed var(--line,#e6ddf2);text-align:right;white-space:nowrap;vertical-align:top;font-weight:700;color:#2e7d4f">16,000원</td></tr><tr><td style="padding:6px 0;border-bottom:1px dashed var(--line,#e6ddf2)">주일헌금</td><td style="padding:6px 0;border-bottom:1px dashed var(--line,#e6ddf2);text-align:right;white-space:nowrap;vertical-align:top;font-weight:700;color:#2e7d4f">290,000원</td></tr></table><div style="font-weight:800;color:var(--deep,#3b2160);margin:0 0 4px;font-size:.95em">지출</div><table style="width:100%;border-collapse:collapse;font-size:.92em;margin:0 0 12px"><tr><td style="padding:6px 0;border-bottom:1px dashed var(--line,#e6ddf2)">사역비</td><td style="padding:6px 0;border-bottom:1px dashed var(--line,#e6ddf2);text-align:right;white-space:nowrap;vertical-align:top;font-weight:700;color:#b4553c">272,700원</td></tr><tr><td style="padding:6px 0;border-bottom:1px dashed var(--line,#e6ddf2)">부식비</td><td style="padding:6px 0;border-bottom:1px dashed var(--line,#e6ddf2);text-align:right;white-space:nowrap;vertical-align:top;font-weight:700;color:#b4553c">27,950원</td></tr></table><div style="font-size:.84em;color:var(--muted,#685d77);border-top:1px solid var(--line,#e6ddf2);padding-top:9px;line-height:1.7"><b style="color:var(--ink,#241c30)">2027회기 누계</b> · 수입 3,346,000원 (예산의 5%) · 지출 1,870,650원 (예산의 3%)<br>자세한 내용은 아래 버튼으로 확인하실 수 있습니다.</div><a class="fin-btn" href="https://smileman.info/xe/finance/index.php?p=login" target="_blank" rel="noopener">상세내역 보기 (로그인)<span class="fin-ar">→</span></a><p class="fin-note">성도 로그인 후 열람 · 교회 홈페이지 「교회 재정」</p></div></section>
+<section class="card" id="finance-week" data-page="19"><div class="card-head"><div class="card-ey">WEEKLY FINANCE</div><h2>이번 주 헌금 · 지출</h2><p class="sub">12월 셋째 주 · 12.20 ~ 12.26 (2026.12.20 주일)</p></div><div style="position:relative;z-index:3"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 14px"><div style="background:#fbf9fd;border:1px solid var(--line,#e6ddf2);border-radius:12px;padding:9px 11px"><div style="font-size:.78em;color:var(--muted,#685d77)">지난 이월</div><b style="font-size:1.12em">2,010,230원</b></div><div style="background:#fbf9fd;border:1px solid var(--line,#e6ddf2);border-radius:12px;padding:9px 11px"><div style="font-size:.78em;color:var(--muted,#685d77)">이번 주 수입</div><b style="font-size:1.12em;color:#2e7d4f">306,000원</b></div><div style="background:#fbf9fd;border:1px solid var(--line,#e6ddf2);border-radius:12px;padding:9px 11px"><div style="font-size:.78em;color:var(--muted,#685d77)">이번 주 지출</div><b style="font-size:1.12em;color:#b4553c">300,650원</b></div><div style="background:#fbf9fd;border:1px solid var(--line,#e6ddf2);border-radius:12px;padding:9px 11px;background:var(--gold-soft,#f7eed9)"><div style="font-size:.78em;color:var(--muted,#685d77)">잔액</div><b style="font-size:1.12em">2,015,580원</b></div></div><div style="font-weight:800;color:var(--deep,#3b2160);margin:0 0 4px;font-size:.95em">수입</div><table style="width:100%;border-collapse:collapse;font-size:.92em;margin:0 0 12px"><tr><td style="padding:6px 0;border-bottom:1px dashed var(--line,#e6ddf2)">십일조</td><td style="padding:6px 0;border-bottom:1px dashed var(--line,#e6ddf2);text-align:right;white-space:nowrap;vertical-align:top;font-weight:700;color:#2e7d4f">16,000원</td></tr><tr><td style="padding:6px 0;border-bottom:1px dashed var(--line,#e6ddf2)">주일헌금</td><td style="padding:6px 0;border-bottom:1px dashed var(--line,#e6ddf2);text-align:right;white-space:nowrap;vertical-align:top;font-weight:700;color:#2e7d4f">290,000원</td></tr></table><div style="font-weight:800;color:var(--deep,#3b2160);margin:0 0 4px;font-size:.95em">지출</div><table style="width:100%;border-collapse:collapse;font-size:.92em;margin:0 0 12px"><tr><td style="padding:6px 0;border-bottom:1px dashed var(--line,#e6ddf2)">사역비</td><td style="padding:6px 0;border-bottom:1px dashed var(--line,#e6ddf2);text-align:right;white-space:nowrap;vertical-align:top;font-weight:700;color:#b4553c">272,700원</td></tr><tr><td style="padding:6px 0;border-bottom:1px dashed var(--line,#e6ddf2)">부식비</td><td style="padding:6px 0;border-bottom:1px dashed var(--line,#e6ddf2);text-align:right;white-space:nowrap;vertical-align:top;font-weight:700;color:#b4553c">27,950원</td></tr></table><div style="font-size:.84em;color:var(--muted,#685d77);border-top:1px solid var(--line,#e6ddf2);padding-top:9px;line-height:1.7"><b style="color:var(--ink,#241c30)">2027회기 누계</b> · 수입 3,346,000원 (예산의 5%) · 지출 1,870,650원 (예산의 3%)<br>자세한 내용은 아래 버튼으로 확인하실 수 있습니다.</div><a class="fin-btn" href="https://kysarang.org/xe/finance/index.php?p=login" target="_blank" rel="noopener">상세내역 보기 (로그인)<span class="fin-ar">→</span></a><p class="fin-note">성도 로그인 후 열람 · 교회 홈페이지 「교회 재정」</p></div></section>
 
-  <!-- 15. 온라인 채널 -->
-  <section class="img-card" id="channels" data-page="15">
+<section class="img-card" id="channels" data-page="20">
     <div class="img-cap">
       <div class="card-ey">ONLINE CHANNELS</div>
       <h2>광양사랑의교회 온라인 채널</h2>
@@ -1452,6 +1546,7 @@
     </div>
     <p class="ch-note">배너를 누르면 해당 채널이 바로 열립니다</p>
   </section>
+
 </main>
 
 
@@ -1515,7 +1610,7 @@
     clearTimeout(timer);
     timer = setTimeout(function(){ toast.classList.remove("show"); }, 2000);
   }
-  copyBtn.addEventListener("click", function(){
+  if (copyBtn) copyBtn.addEventListener("click", function(){
     var num = "355-0033-2219-83";
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(num).then(function(){
@@ -1537,15 +1632,26 @@
   var pager = document.getElementById("pager");
   var pageBtns = [];
   var pageLabels = {
-    "cover": "표지", "worship": "성탄감사예배 순서",
-    "tears": "설교후찬양 · 우리 오늘 눈물로",
-    "bright-light": "2부 찬양 · 예수 우리들의 밝은 빛",
-    "hymn635": "주기도문송 · 하늘에 계신 우리 아버지",
-    "kids": "어린이들 말씀읽기 · 세아·수호·이안",
-    "scripture": "성경 본문 · 이사야 61장", "sermon": "설교 요약 · 은혜의 해가 시작되었다",
-    "bible": "성탄절 매일성경", "news": "교회 소식",
-    "giving": "온라인 헌금", "camp-poster": "보라 캠프",
-    "meetings": "예배·모임 안내", "finance-week": "헌금·지출", "channels": "온라인 채널"
+    "cover": "표지 · 송년주일",
+    "worship": "나눔과감사 예배 순서",
+    "scores": "입례송 · 예배합니다",
+    "praise1": "찬양 1 · 사랑하는 나의 아버지",
+    "praise2": "찬양 2 · 나보다 나를 잘 아시는 주님",
+    "praise3": "찬양 3 · 주는 완전합니다",
+    "praise4": "찬양 4 · 마음이 상한 자를",
+    "praise5": "찬양 5 · 하나님은 너를 지키시는 자",
+    "hymn63": "찬송 · 새찬송가 63장",
+    "hymn635": "주기도문송 · 새찬송가 635장",
+    "scripture": "성경 본문 · 이사야 63장",
+    "sermon": "설교 요약 · 기억된 인자가 내일을 연다",
+    "bible": "이번 주 매일성경 본문표",
+    "news": "교회 소식",
+    "christmas-collage": "성탄의 순간 · 사진 모음",
+    "giving": "예배 담당 · 온라인 헌금",
+    "camp-poster": "보라 캠프",
+    "meetings": "예배·모임 안내",
+    "finance-week": "헌금·지출",
+    "channels": "온라인 채널"
   };
   function pageLabel(sec, idx){
     var label = pageLabels[sec.id];
