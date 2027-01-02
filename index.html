@@ -1183,6 +1183,47 @@
     #family-pledges .fp-video-frame{flex:0 0 20%; max-width:150px;}
   }
 
+
+  /* ══════ 찬양의 골방 안내 카드 (2027-01-03 추가 · 원본 포스터 비율 그대로, 자르기 없음) ══════ */
+  #chanyang-golbang{
+    position:relative; z-index:3; margin:16px 0 0; border-radius:16px; overflow:hidden;
+    border:1px solid #e2c88c; background:#fff; text-align:center;
+    box-shadow:0 6px 18px rgba(16,48,72,.12);
+  }
+  #chanyang-golbang .cy-head{
+    padding:14px 16px 12px; color:#fff;
+    background:linear-gradient(135deg,#16384f 0%,#21506e 58%,#2e6889 100%);
+    border-bottom:2px solid var(--gold);
+  }
+  #chanyang-golbang .cy-ey{font-size:.68em; font-weight:800; letter-spacing:.14em; color:#f0d99e;}
+  #chanyang-golbang .cy-ti{
+    margin:2px 0 2px; font-family:"Gowun Batang","Noto Serif KR","Nanum Myeongjo",serif;
+    font-weight:800; font-size:1.5em; line-height:1.28; letter-spacing:.05em; color:#fff;
+  }
+  #chanyang-golbang .cy-sub{margin:0; font-size:.88em; color:#cfe2f0; line-height:1.5;}
+  #chanyang-golbang .cy-info{display:flex; flex-wrap:wrap; justify-content:center; gap:6px 8px; padding:11px 12px 0;}
+  #chanyang-golbang .cy-pill{
+    display:inline-flex; align-items:baseline; gap:6px; padding:5px 13px; border-radius:999px;
+    background:#f8f3e4; border:1px solid #e2c88c; font-size:.86em; line-height:1.4; white-space:nowrap;
+  }
+  #chanyang-golbang .cy-pill i{font-style:normal; font-weight:700; color:#8a6a2a; font-size:.86em; letter-spacing:.08em;}
+  #chanyang-golbang .cy-pill b{font-weight:800; color:#16384f;}
+  #chanyang-golbang .cy-poster{margin:11px 12px 0;}
+  #chanyang-golbang .cy-poster img{
+    display:block; width:100%; max-width:360px; height:auto; margin:0 auto; cursor:zoom-in;
+    border-radius:10px; border:1px solid #d7e4f0; box-shadow:0 4px 14px rgba(16,48,76,.16);
+  }
+  #chanyang-golbang .cy-cap{margin:9px 12px 13px; font-size:.84em; color:var(--muted); line-height:1.5;}
+  @media (max-width:400px){
+    #chanyang-golbang .cy-ti{font-size:1.42em;}
+    #chanyang-golbang .cy-poster{margin:9px 10px 0;}
+  }
+  @media print{
+    #chanyang-golbang{box-shadow:none; margin-top:12px;}
+    #chanyang-golbang .cy-cap{display:none !important;}
+    #chanyang-golbang .cy-poster img{max-width:420px; cursor:auto; box-shadow:none;}
+  }
+
 </style>
 
 </head>
@@ -1212,6 +1253,7 @@
       <a href="#sermon">설교</a>
       <a href="#bible">매일성경</a>
       <a href="#news">교회소식</a>
+      <a href="#chanyang-golbang">찬양골방</a>
       <a href="#family-pledges">가정다짐</a>
       <a href="#duty">제직담당</a>
       <a href="#giving">헌금</a>
@@ -1524,6 +1566,21 @@
       3주 (1/17) 밥상공동체예배 · 김세화 집사<br>
       4주 (1/24) 주일낮예배 · 박다순 사모<br>
       5주 (1/31) 나눔과감사로드는온가족예배 · 기도 최영희 집사 · 성경봉독 정다애 어린이
+    </div>
+    <div class="cy-card-wrap" id="chanyang-golbang">
+    <div class="cy-head">
+      <div class="cy-ey">PRAYER &amp; PRAISE · EVERY TUESDAY</div>
+      <h3 class="cy-ti">찬양의 골방</h3>
+      <p class="cy-sub">찬양과 기도가 고요히 흐르는 시간</p>
+    </div>
+    <div class="cy-info">
+      <span class="cy-pill"><i>일시</i><b>1월 매주 화요일</b></span>
+      <span class="cy-pill"><i>장소</i><b>광양사랑의교회</b></span>
+    </div>
+    <figure class="cy-poster">
+      <img src="assets/2027-01-03/poster_chanyang_golbang.jpg" width="1024" height="1536" loading="lazy" data-lb-cap="찬양의 골방 — 찬양과 기도가 고요히 흐르는 시간 · 일시 1월 매주 화요일 · 장소 광양사랑의교회" alt="찬양의 골방 포스터 — 찬양과 기도가 고요히 흐르는 시간, 일시 1월 매주 화요일, 장소 광양사랑의교회">
+    </figure>
+    <p class="cy-cap">포스터를 누르면 크게 보실 수 있습니다</p>
     </div>
   </section>
 
@@ -1935,12 +1992,13 @@
       document.body.style.overflow = "";
       if (lbImg && lbImg.parentNode){ lbImg.parentNode.removeChild(lbImg); lbImg = null; }
     }
-    var tiles = document.querySelectorAll("#family-pledges .fp-tile img");
+    var tiles = document.querySelectorAll("#family-pledges .fp-tile img, #chanyang-golbang .cy-poster img");
     Array.prototype.forEach.call(tiles, function(el){
       el.addEventListener("click", function(){
         var fig = el.closest ? el.closest(".fp-tile") : null;
         var fc = fig ? fig.querySelector("figcaption") : null;
         var capText = fc ? (fc.innerText || fc.textContent).replace(/\s+/g, " ").trim() : "";
+        if (!fig && el.getAttribute("data-lb-cap")){ capText = el.getAttribute("data-lb-cap"); }
         var nmEl = fig ? fig.querySelector(".fp-name") : null;
         if (nmEl){
           var nmText = (nmEl.innerText || nmEl.textContent).replace(/\s+/g, " ").trim();
