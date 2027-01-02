@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>광양사랑의교회 주보</title>
-<meta name="theme-color" content="#3b2160">
+<meta name="theme-color" content="#16384f">
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="../assets/favicon-192x192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
 <style>
   :root{
-    --deep:#3b2160; --mid:#6b4a92; --gold:#c09a4e; --paper:#f5effa;
-    --ink:#2c2338; --grey:#7d7289; --line:#e3d8ef; --hdr:52px;
+    --deep:#16384f; --mid:#356f92; --gold:#d4b77c; --paper:#eaf2fa;
+    --ink:#1e2f3e; --grey:#5a6f82; --line:#cfe0ee; --hdr:52px;
   }
   *{box-sizing:border-box}
   html,body{margin:0;padding:0;overflow-anchor:none;background:var(--paper);color:var(--ink);
@@ -28,7 +28,7 @@
 
   /* ── 이번 주 주보 (한 장 = 한 화면) ── */
   .viewer{position:sticky;top:var(--hdr);z-index:5;height:calc(100svh - var(--hdr));overflow-y:auto;scroll-snap-type:y mandatory;
-    -webkit-overflow-scrolling:touch;background:#efe7f6;}
+    -webkit-overflow-scrolling:touch;background:#e6f0f8;}
   .slide{height:calc(100svh - var(--hdr));scroll-snap-align:start;scroll-snap-stop:always;
     display:flex;align-items:center;justify-content:center;padding:6px;}
   .slide img{display:block;max-width:100%;max-height:100%;border-radius:6px;
@@ -52,7 +52,7 @@
     display:flex;align-items:center;justify-content:center;
     font:inherit;font-size:10px;font-weight:700;line-height:1;
     font-variant-numeric:tabular-nums;
-    background:rgba(255,255,255,.9);color:var(--mid);border:1px solid #b9a2d6;
+    background:rgba(255,255,255,.9);color:var(--mid);border:1px solid #9dc0dc;
     transition:background .18s,color .18s,border-color .18s,transform .18s;}
   .pager button:active{transform:scale(.92);}
   .pager button.on{background:var(--deep);color:#fff;border-color:var(--gold);
@@ -97,10 +97,10 @@
     font-size:13.5px;font-weight:700;text-decoration:none;letter-spacing:.01em;
     box-shadow:0 4px 14px rgba(59,33,96,.22);}
   footer .home:active{transform:scale(.98);}
-  footer .home .u{font-size:11.5px;font-weight:500;color:#e8c778;letter-spacing:.02em;}
+  footer .home .u{font-size:11.5px;font-weight:500;color:#f0d99e;letter-spacing:.02em;}
 
   /* ── 지난 주보 보기 (전체 화면) ── */
-  .sheet{position:fixed;inset:0;z-index:40;background:#efe7f6;display:none;flex-direction:column;}
+  .sheet{position:fixed;inset:0;z-index:40;background:#e6f0f8;display:none;flex-direction:column;}
   .sheet.open{display:flex;}
   .sheet .bar{height:var(--hdr);display:flex;align-items:center;gap:10px;padding:0 12px;
     background:rgba(245,239,250,.96);border-bottom:1px solid var(--line);}
@@ -117,7 +117,7 @@
   <img src="../assets/logo.png" alt="광양사랑의교회">
   <img class="wm" src="../assets/wordmark.png" alt="광양사랑의교회">
   <span class="t">주보</span>
-  <a href="../" style="margin-left:auto;font-size:11.5px;font-weight:700;color:#3b2160;text-decoration:none;padding:4px 10px;border-radius:999px;border:1px solid #d5c6e8;background:#fff;white-space:nowrap;">텍스트 보기</a><span class="n" style="margin-left:8px" id="counter"></span>
+  <a href="../" style="margin-left:auto;font-size:11.5px;font-weight:700;color:#16384f;text-decoration:none;padding:4px 10px;border-radius:999px;border:1px solid #9dc0dc;background:#fff;white-space:nowrap;">텍스트 보기</a><span class="n" style="margin-left:8px" id="counter"></span>
 </header>
 
 <div class="viewer" id="weekViewer"></div>
