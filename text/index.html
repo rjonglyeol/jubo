@@ -1705,7 +1705,7 @@
 
 <div class="fp-lb" id="fpLb" aria-hidden="true" role="dialog" aria-modal="true" aria-label="사진 크게 보기">
   <button type="button" class="fp-lb-close" id="fpLbClose" aria-label="닫기">✕</button>
-  <img class="fp-lb-img" id="fpLbImg" src="" alt="">
+  <div class="fp-lb-stage" id="fpLbStage"></div>
   <div class="fp-lb-cap" id="fpLbCap"></div>
 </div>
 
@@ -1889,10 +1889,17 @@
   (function(){
     var lb = document.getElementById("fpLb");
     if (!lb) return;
-    var lbImg = document.getElementById("fpLbImg");
+    var lbStage = document.getElementById("fpLbStage");
     var lbCap = document.getElementById("fpLbCap");
     var lbClose = document.getElementById("fpLbClose");
+    var lbImg = null;
     function openLb(src, capText, alt){
+      if (!lbImg){
+        lbImg = document.createElement("img");
+        lbImg.className = "fp-lb-img";
+        lbImg.id = "fpLbImg";
+        lbStage.appendChild(lbImg);
+      }
       lbImg.src = src;
       lbImg.alt = alt || "";
       lbCap.textContent = capText || "";
@@ -1904,8 +1911,7 @@
       lb.classList.remove("show");
       lb.setAttribute("aria-hidden", "true");
       document.body.style.overflow = "";
-      lbImg.removeAttribute("src");
-      lbImg.alt = "";
+      if (lbImg && lbImg.parentNode){ lbImg.parentNode.removeChild(lbImg); lbImg = null; }
     }
     var tiles = document.querySelectorAll("#family-pledges .fp-tile img");
     Array.prototype.forEach.call(tiles, function(el){
