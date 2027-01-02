@@ -1070,6 +1070,12 @@
   .grad-box .gb-ti{font-size:1.12em; font-weight:800; color:#1c4059; margin:3px 0 8px; letter-spacing:-.01em;}
   .grad-box .gb-orn{color:#d4b77c; font-size:.9em; vertical-align:.06em;}
   .grad-box .gb-names{display:inline-block; padding:8px 14px; border-radius:12px; background:rgba(255,255,255,.8); border:1px solid #e3d2a4; color:#2c4257; font-weight:800; font-size:.95em; line-height:1.65; word-break:keep-all;}
+  /* 졸업 명단: PC 2줄(6+6)·모바일 3줄(4+4+4) 반응형 표기 (2027-01-02 괄호 제거) */
+  .grad-box .gb-names .gb-mo{display:none;}
+  @media (max-width:480px){
+    .grad-box .gb-names .gb-pc{display:none;}
+    .grad-box .gb-names .gb-mo{display:inline;}
+  }
   .grad-box .gb-de{margin:9px 0 0; font-size:.86em; color:#6b5a2e; line-height:1.6;}
   #worship .ws-note{margin-top:12px; font-size:.86em; color:#567086; line-height:1.6;}
 
@@ -1500,7 +1506,7 @@
     <div class="grad-box">
       <div class="gb-ey">CONGRATULATIONS</div>
       <div class="gb-ti"><span class="gb-orn" aria-hidden="true">✦</span> 졸업을 축하합니다 <span class="gb-orn" aria-hidden="true">✦</span></div>
-      <div class="gb-names">이민준 · 기경훈(이의준, 박재현, 손시헌, 김지호, 강현웅, 남한결)<br>옥지민(남은서) · 남예서 · 남예은</div>
+      <div class="gb-names"><span class="gb-pc">이민준 · 기경훈 · 이의준 · 박재현 · 손시헌 · 김지호<br>강현웅 · 남한결 · 옥지민 · 남은서 · 남예서 · 남예은</span><span class="gb-mo">이민준 · 기경훈 · 이의준 · 박재현<br>손시헌 · 김지호 · 강현웅 · 남한결<br>옥지민 · 남은서 · 남예서 · 남예은</span></div>
       <p class="gb-de">새로운 내일을 향해 걸어가는 모든 이의 졸업을 축하하며, 하나님의 인도하심을 빕니다.</p>
     </div>
     <ul class="news-list" style="margin:0;padding-left:0;line-height:1.8;font-size:.94em;list-style:none">
