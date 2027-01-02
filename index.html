@@ -1101,6 +1101,19 @@
     display:block; margin-top:1px; font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
     font-size:.82em; font-weight:700; color:#9a7b3c; letter-spacing:0;
   }
+  #family-pledges .fp-tile figcaption .fp-name{
+    display:table; margin:0 auto 4px; padding:2px 10px 2.5px; border-radius:999px;
+    background:linear-gradient(135deg,#16384f 0%,#21506e 62%,#2e6889 100%);
+    border:1px solid rgba(226,200,140,.82); color:#f7e6b8;
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Nanum Gothic",sans-serif;
+    font-size:.88em; font-weight:800; line-height:1.3; letter-spacing:.005em;
+    word-break:keep-all; box-shadow:0 1px 4px rgba(16,44,68,.24);
+  }
+  #family-pledges .fp-video-name{
+    display:inline-block; margin:4px 0 1px; padding:2px 11px 3px; border-radius:999px;
+    background:rgba(240,217,158,.16); border:1px solid rgba(240,217,158,.62);
+    color:#fff3d6; font-size:.82em; font-weight:800; letter-spacing:.02em; line-height:1.32;
+  }
   #family-pledges .fp-video{
     position:relative; z-index:3; margin:0 0 12px; padding:12px 13px; border-radius:16px;
     border:1px solid #e2c88c;
@@ -1156,6 +1169,8 @@
     #family-pledges .fp-tile{transform:none !important; margin-bottom:7px; padding:4px 4px 3px; box-shadow:none; border:1px solid #d9c79a;}
     #family-pledges .fp-tile figcaption{font-size:.6em; padding:3px 1px 0;}
     #family-pledges .fp-tile figcaption small{font-size:.76em;}
+    #family-pledges .fp-tile figcaption .fp-name{font-size:1.02em; padding:1.5px 8px 2px; margin-bottom:3px; border-width:.6px;}
+    #family-pledges .fp-video-name{font-size:.9em; padding:1.5px 9px 2px;}
     #family-pledges .fp-video-el{display:none !important;}
     #family-pledges .fp-video-print{display:block !important;}
     #family-pledges .fp-video{margin-bottom:9px; padding:9px 12px; gap:14px;}
@@ -1516,53 +1531,54 @@
     <div class="fp-board">
       <div class="fp-grid">
       <figure class="fp-tile" style="--tilt:-.55deg">
-        <img src="assets/family_2027/01_look_high.jpg" width="864" height="1152" loading="lazy" alt="‘저 높은 곳을 향하여’ — 바다가 내려다보이는 전망대에서 부부가 손을 들어 올리며 ‘광양 사랑의 교회 2026·12·31’ 푯말 곁에 서 있다">
-        <figcaption>저 높은 곳을 향하여<small>2026.12.31</small></figcaption>
+        <img src="assets/family_2027/01_look_high.jpg" width="864" height="1152" loading="lazy" alt="김삼형 집사님 가정 — ‘저 높은 곳을 향하여’ — 바다가 내려다보이는 전망대에서 부부가 손을 들어 올리며 ‘광양 사랑의 교회 2026·12·31’ 푯말 곁에 서 있다">
+        <figcaption><span class="fp-name">김삼형 집사님 가정</span>저 높은 곳을 향하여<small>2026.12.31</small></figcaption>
       </figure>
       <figure class="fp-tile" style="--tilt:.45deg">
-        <img src="assets/family_2027/02_fear_god.jpg" width="864" height="1152" loading="lazy" alt="‘하나님을 경외하는 가정’ — 온 가족이 식탁에 둘러앉아 성경을 펼쳐 놓고 함께 읽는다">
-        <figcaption>하나님을 경외하는 가정</figcaption>
+        <img src="assets/family_2027/02_fear_god.jpg" width="864" height="1152" loading="lazy" alt="최영희 집사님 가정 — ‘하나님을 경외하는 가정’ — 온 가족이 식탁에 둘러앉아 성경을 펼쳐 놓고 함께 읽는다">
+        <figcaption><span class="fp-name">최영희 집사님 가정</span>하나님을 경외하는 가정</figcaption>
       </figure>
       <figure class="fp-tile" style="--tilt:.35deg">
-        <img src="assets/family_2027/04_with_god_2027.jpg" width="864" height="1152" loading="lazy" alt="‘2027년, 하나님과 함께하는 삶’ — 항상 기뻐하라, 쉬지 말고 기도하라, 범사에 감사하라 (살전 5:16~18)">
-        <figcaption>2027년, 하나님과 함께하는 삶<small>살전 5:16~18</small></figcaption>
+        <img src="assets/family_2027/04_with_god_2027.jpg" width="864" height="1152" loading="lazy" alt="최주영 집사님 가정 — ‘2027년, 하나님과 함께하는 삶’ — 항상 기뻐하라, 쉬지 말고 기도하라, 범사에 감사하라 (살전 5:16~18)">
+        <figcaption><span class="fp-name">최주영 집사님 가정</span>2027년, 하나님과 함께하는 삶<small>살전 5:16~18</small></figcaption>
       </figure>
       <figure class="fp-tile" style="--tilt:-.4deg">
-        <img src="assets/family_2027/03_closer_to_god.jpg" width="895" height="1120" loading="lazy" alt="‘하나님께 조금 더 가까이’ — 부모가 아이의 어깨에 손을 얹고 함께 기도한다">
-        <figcaption>하나님께 조금 더 가까이</figcaption>
+        <img src="assets/family_2027/03_closer_to_god.jpg" width="895" height="1120" loading="lazy" alt="강혜숙 집사님 가정 — ‘하나님께 조금 더 가까이’ — 부모가 아이의 어깨에 손을 얹고 함께 기도한다">
+        <figcaption><span class="fp-name">강혜숙 집사님 가정</span>하나님께 조금 더 가까이</figcaption>
       </figure>
       <figure class="fp-tile" style="--tilt:.8deg">
-        <img src="assets/family_2027/07_love_grow_family.jpg" width="1448" height="1086" loading="lazy" alt="‘하나님과 함께 더 사랑하고, 더 성장하는 우리 가족’ — 바다 위 배에서 네 가족이 다정하게 사진을 찍었다 (시편 37:4)">
-        <figcaption>하나님과 함께 더 사랑하고, 더 성장하는 우리 가족♡<small>시편 37:4</small></figcaption>
+        <img src="assets/family_2027/07_love_grow_family.jpg" width="1448" height="1086" loading="lazy" alt="이준암 집사님 가정 — ‘하나님과 함께 더 사랑하고, 더 성장하는 우리 가족’ — 바다 위 배에서 네 가족이 다정하게 사진을 찍었다 (시편 37:4)">
+        <figcaption><span class="fp-name">이준암 집사님 가정</span>하나님과 함께 더 사랑하고, 더 성장하는 우리 가족♡<small>시편 37:4</small></figcaption>
       </figure>
       <figure class="fp-tile" style="--tilt:-.45deg">
-        <img src="assets/family_2027/05_eyes_on_jesus.jpg" width="864" height="1152" loading="lazy" alt="‘주님만 바라보는 우리가정’ — 온실 앞에서 가족 셋이 나란히 서서 미소 짓는다 (고린도전서 10:31)">
-        <figcaption>주님만 바라보는 우리가정<small>고전 10:31</small></figcaption>
+        <img src="assets/family_2027/05_eyes_on_jesus.jpg" width="864" height="1152" loading="lazy" alt="라종렬 목사님 가정 — ‘주님만 바라보는 우리가정’ — 온실 앞에서 가족 셋이 나란히 서서 미소 짓는다 (고린도전서 10:31)">
+        <figcaption><span class="fp-name">라종렬 목사님 가정</span>주님만 바라보는 우리가정<small>고전 10:31</small></figcaption>
       </figure>
       <figure class="fp-tile" style="--tilt:.5deg">
-        <img src="assets/family_2027/06_grace_family.jpg" width="1254" height="1254" loading="lazy" alt="‘하나님의 은혜가 가득한 우리 가족’ — 십자가 아래 다섯 가족이 환하게 웃는 그림">
-        <figcaption>하나님의 은혜가 가득한 우리 가족♡</figcaption>
+        <img src="assets/family_2027/06_grace_family.jpg" width="1254" height="1254" loading="lazy" alt="전미진 집사님 가정 — ‘하나님의 은혜가 가득한 우리 가족’ — 십자가 아래 다섯 가족이 환하게 웃는 그림">
+        <figcaption><span class="fp-name">전미진 집사님 가정</span>하나님의 은혜가 가득한 우리 가족♡</figcaption>
       </figure>
       <figure class="fp-tile" style="--tilt:-.5deg">
-        <img src="assets/family_2027/08_wait_in_love.jpg" width="864" height="1152" loading="lazy" alt="‘조금씩 알아가는 믿음, 서로 사랑으로 기다리는 집’ — 네 가족이 어깨를 맞대고 서 있다 (고린도전서 13:4)">
-        <figcaption>조금씩 알아가는 믿음, 서로 사랑으로 기다리는 집<small>고전 13:4</small></figcaption>
+        <img src="assets/family_2027/08_wait_in_love.jpg" width="864" height="1152" loading="lazy" alt="박윤자 집사님 가정 — ‘조금씩 알아가는 믿음, 서로 사랑으로 기다리는 집’ — 네 가족이 어깨를 맞대고 서 있다 (고린도전서 13:4)">
+        <figcaption><span class="fp-name">박윤자 집사님 가정</span>조금씩 알아가는 믿음, 서로 사랑으로 기다리는 집<small>고전 13:4</small></figcaption>
       </figure>
       <figure class="fp-tile" style="--tilt:.75deg">
-        <img src="assets/family_2027/09_together_follow.jpg" width="1152" height="864" loading="lazy" alt="‘함께, 주님 따라’ — 바닷가 정류장 앞을 가족 넷이 나란히 걷는다">
-        <figcaption>함께, 주님 따라</figcaption>
+        <img src="assets/family_2027/09_together_follow.jpg" width="1152" height="864" loading="lazy" alt="정진식 집사님 가정 — ‘함께, 주님 따라’ — 바닷가 정류장 앞을 가족 넷이 나란히 걷는다">
+        <figcaption><span class="fp-name">정진식 집사님 가정</span>함께, 주님 따라</figcaption>
       </figure>
       </div>
     </div>
     <div class="fp-video">
       <div class="fp-video-frame">
-        <video class="fp-video-el" controls playsinline preload="metadata" poster="assets/family_2027/family_2027_poster.jpg" width="720" height="1280" aria-label="새해 우리 가족 다짐 영상">
+        <video class="fp-video-el" controls playsinline preload="metadata" poster="assets/family_2027/family_2027_poster.jpg" width="720" height="1280" aria-label="김병욱 집사님 가정 새해 우리 가족 다짐 영상">
           <source src="assets/family_2027/family_2027_video.mp4" type="video/mp4">
           이 브라우저에서는 동영상을 재생할 수 없습니다.
         </video>
-        <img class="fp-video-print" src="assets/family_2027/family_2027_poster.jpg" width="720" height="1280" alt="새해 우리 가족 다짐 — 매일 묵상의 자리와 화요 골방기도의 자리를 지키겠습니다">
+        <img class="fp-video-print" src="assets/family_2027/family_2027_poster.jpg" width="720" height="1280" alt="김병욱 집사님 가정 — 새해 우리 가족 다짐 — 매일 묵상의 자리와 화요 골방기도의 자리를 지키겠습니다">
       </div>
       <div class="fp-video-cap">
         <div class="fp-video-ey">FAMILY PLEDGE · VIDEO</div>
+        <div class="fp-video-name">김병욱 집사님 가정</div>
         <div class="fp-video-ti">새해 우리 가족 다짐</div>
         <p class="fp-video-de">매일 묵상의 자리와<br>화요 골방기도의 자리를<br>지키겠습니다.</p>
         <p class="fp-video-go">▶ 영상을 눌러 함께해 주세요</p>
@@ -1919,6 +1935,11 @@
         var fig = el.closest ? el.closest(".fp-tile") : null;
         var fc = fig ? fig.querySelector("figcaption") : null;
         var capText = fc ? (fc.innerText || fc.textContent).replace(/\s+/g, " ").trim() : "";
+        var nmEl = fig ? fig.querySelector(".fp-name") : null;
+        if (nmEl){
+          var nmText = (nmEl.innerText || nmEl.textContent).replace(/\s+/g, " ").trim();
+          if (nmText && capText.indexOf(nmText) === 0){ capText = nmText + " · " + capText.slice(nmText.length).trim(); }
+        }
         openLb(el.currentSrc || el.src, capText, el.alt);
       });
     });
