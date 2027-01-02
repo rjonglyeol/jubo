@@ -23,6 +23,10 @@ QUALITY = 78
 
 def data_uri(rel):
     p = os.path.join(HERE, rel)
+    if rel.lower().endswith((".mp4", ".webm", ".mov")):
+        # 동영상(가정 다짐 영상 등)은 그대로 data URI 로 넣는다
+        mime = "video/mp4" if rel.lower().endswith(".mp4") else "video/webm"
+        return "data:%s;base64,%s" % (mime, base64.b64encode(open(p, "rb").read()).decode())
     im = Image.open(p)
     keep_alpha = im.mode in ("RGBA", "LA", "P")
     im = im.convert("RGBA" if keep_alpha else "RGB")
@@ -75,11 +79,12 @@ def inline_font(html):
 def main():
     html = open(SRC, encoding="utf-8").read()
     cache = {}
-    for rel in sorted(set(re.findall(r'src="(assets/[^"]+)"', html))):
+    for rel in sorted(set(re.findall(r'(?:src|poster)="(assets/[^"]+)"', html))):
         cache[rel] = data_uri(rel)
         print("  %-42s %6.1f KB" % (rel, len(cache[rel]) / 1024))
     for rel, uri in cache.items():
         html = html.replace('src="%s"' % rel, 'src="%s"' % uri)
+        html = html.replace('poster="%s"' % rel, 'poster="%s"' % uri)
     # CSS 배경 그림(교회 로고 워터마크 등) url("assets/...")도 함께 넣는다
     for rel in sorted(set(re.findall(r'url\("(assets/[^"]+)"\)', html))):
         if not rel.startswith("assets/fonts/"):

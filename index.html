@@ -1072,6 +1072,96 @@
   .grad-box .gb-names{display:inline-block; padding:8px 14px; border-radius:12px; background:rgba(255,255,255,.8); border:1px solid #e3d2a4; color:#2c4257; font-weight:800; font-size:.95em; line-height:1.65; word-break:keep-all;}
   .grad-box .gb-de{margin:9px 0 0; font-size:.86em; color:#6b5a2e; line-height:1.6;}
   #worship .ws-note{margin-top:12px; font-size:.86em; color:#567086; line-height:1.6;}
+
+  /* ══════ 2027 가정 다짐 콜라주 (2027-01-03 추가 · 원본 비율 그대로, 자르기 없음) ══════ */
+  #family-pledges .fp-board{
+    position:relative; z-index:3; margin:0 0 14px; padding:14px 11px 3px; border-radius:16px;
+    background:
+      radial-gradient(circle at 8% 3%, rgba(226,200,140,.34), rgba(226,200,140,0) 44%),
+      radial-gradient(circle at 94% 97%, rgba(53,111,146,.18), rgba(53,111,146,0) 48%),
+      linear-gradient(155deg,#fbf7ec 0%,#f1f6fb 52%,#e8f1f9 100%);
+    border:1px solid #e6d9bd;
+    box-shadow:inset 0 0 0 3px rgba(255,255,255,.72), inset 0 0 0 4.5px rgba(226,200,140,.42), 0 3px 10px rgba(16,44,68,.06);
+  }
+  #family-pledges .fp-grid{display:block; column-count:2; column-gap:9px; -webkit-column-count:2; -webkit-column-gap:9px;}
+  #family-pledges .fp-tile{
+    display:inline-block; width:100%; margin:0 0 9px; padding:6px 6px 5px;
+    background:#fff; border-radius:5px; border:1px solid rgba(226,200,140,.55);
+    box-shadow:0 3px 9px rgba(16,44,68,.16);
+    break-inside:avoid; -webkit-column-break-inside:avoid; page-break-inside:avoid;
+    transform:rotate(var(--tilt,0deg));
+  }
+  #family-pledges .fp-tile img{display:block; width:100%; height:auto; border-radius:3px; cursor:zoom-in;}
+  #family-pledges .fp-tile figcaption{
+    padding:5px 1px 1px; text-align:center; line-height:1.34;
+    font-family:"Gowun Batang","Nanum Myeongjo","AppleMyungjo",serif; font-weight:700;
+    color:#183a53; font-size:.72em; letter-spacing:-.01em; word-break:keep-all;
+  }
+  #family-pledges .fp-tile figcaption small{
+    display:block; margin-top:1px; font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+    font-size:.82em; font-weight:700; color:#9a7b3c; letter-spacing:0;
+  }
+  #family-pledges .fp-video{
+    position:relative; z-index:3; margin:0 0 12px; padding:12px 13px; border-radius:16px;
+    border:1px solid #e2c88c;
+    background:linear-gradient(135deg,#16384f 0%,#21506e 58%,#2e6889 100%);
+    box-shadow:0 6px 18px rgba(16,48,72,.18);
+    display:flex; align-items:center; gap:14px;
+  }
+  #family-pledges .fp-video-frame{
+    flex:0 0 42%; max-width:186px; padding:5px; background:#fff; border-radius:8px;
+    box-shadow:0 6px 16px rgba(0,0,0,.28);
+  }
+  #family-pledges .fp-video-el{display:block; width:100%; height:auto; border-radius:4px; background:#0d2233;}
+  #family-pledges .fp-video-print{display:none; width:100%; height:auto; border-radius:4px;}
+  #family-pledges .fp-video-cap{flex:1 1 auto; min-width:0; color:#fff; text-align:left;}
+  #family-pledges .fp-video-ey{font-size:.68em; font-weight:800; letter-spacing:.1em; color:#f0d99e;}
+  #family-pledges .fp-video-ti{
+    margin:3px 0 6px; font-family:"Gowun Batang","Noto Serif KR","Nanum Myeongjo",serif;
+    font-size:1.08em; font-weight:700; color:#fff; line-height:1.35;
+  }
+  #family-pledges .fp-video-de{margin:0 0 8px; font-size:.88em; line-height:1.66; color:#eaf3fa;}
+  #family-pledges .fp-video-go{margin:0; font-size:.78em; font-weight:700; color:#f0d99e; line-height:1.5;}
+  #family-pledges .fp-note{margin:0; text-align:center; font-size:.84em; color:var(--muted); line-height:1.6;}
+  @media (max-width:400px){
+    #family-pledges .fp-tile figcaption{font-size:.68em;}
+    #family-pledges .fp-video{gap:11px; padding:10px 11px;}
+  }
+  /* ── 사진 크게 보기(라이트박스) ── */
+  .fp-lb{
+    position:fixed; inset:0; z-index:400; display:none; flex-direction:column;
+    align-items:center; justify-content:center; padding:18px 14px;
+    background:rgba(9,26,40,.93); -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px);
+  }
+  .fp-lb.show{display:flex;}
+  .fp-lb-img{
+    max-width:min(94vw,560px); max-height:80vh; width:auto; height:auto; display:block;
+    border-radius:8px; background:#fff; box-shadow:0 10px 40px rgba(0,0,0,.5);
+  }
+  .fp-lb-cap{
+    margin-top:10px; color:#f4ead0; font-size:.88em; font-weight:700; text-align:center; line-height:1.5;
+    font-family:"Gowun Batang","Nanum Myeongjo",serif;
+  }
+  .fp-lb-close{
+    position:fixed; top:14px; right:14px; width:38px; height:38px; border-radius:50%; cursor:pointer;
+    border:1px solid rgba(240,217,158,.6); background:rgba(22,56,79,.88); color:#f4ead0;
+    font:inherit; font-size:15px; font-weight:800; line-height:1;
+  }
+  @media print{
+    .fp-lb{display:none !important;}
+    #family-pledges .fp-note-tap, #family-pledges .fp-video-go{display:none !important;}
+    .card::after{width:min(160px,42%) !important;}
+    #family-pledges .fp-grid{column-count:3; -webkit-column-count:3; column-gap:7px; -webkit-column-gap:7px;}
+    #family-pledges .fp-board{padding:9px 8px 2px;}
+    #family-pledges .fp-tile{transform:none !important; margin-bottom:7px; padding:4px 4px 3px; box-shadow:none; border:1px solid #d9c79a;}
+    #family-pledges .fp-tile figcaption{font-size:.6em; padding:3px 1px 0;}
+    #family-pledges .fp-tile figcaption small{font-size:.76em;}
+    #family-pledges .fp-video-el{display:none !important;}
+    #family-pledges .fp-video-print{display:block !important;}
+    #family-pledges .fp-video{margin-bottom:9px; padding:9px 12px; gap:14px;}
+    #family-pledges .fp-video-frame{flex:0 0 20%; max-width:150px;}
+  }
+
 </style>
 
 </head>
@@ -1101,6 +1191,7 @@
       <a href="#sermon">설교</a>
       <a href="#bible">매일성경</a>
       <a href="#news">교회소식</a>
+      <a href="#family-pledges">가정다짐</a>
       <a href="#duty">제직담당</a>
       <a href="#giving">헌금</a>
       <a href="#camp-poster">캠프</a>
@@ -1415,7 +1506,72 @@
     </div>
   </section>
 
-<section class="card" id="giving" data-page="13">
+
+<section class="card" id="family-pledges" data-page="13">
+    <div class="card-head">
+      <div class="card-ey">2027 FAMILY PLEDGES</div>
+      <h2>2027년 우리 가정의 다짐과 기도</h2>
+      <p class="sub">광양사랑의교회 각 가정에서 올려 주신 새해 소망입니다</p>
+    </div>
+    <div class="fp-board">
+      <div class="fp-grid">
+      <figure class="fp-tile" style="--tilt:-.55deg">
+        <img src="assets/family_2027/01_look_high.jpg" width="864" height="1152" loading="lazy" alt="‘저 높은 곳을 향하여’ — 바다가 내려다보이는 전망대에서 부부가 손을 들어 올리며 ‘광양 사랑의 교회 2026·12·31’ 푯말 곁에 서 있다">
+        <figcaption>저 높은 곳을 향하여<small>2026.12.31</small></figcaption>
+      </figure>
+      <figure class="fp-tile" style="--tilt:.45deg">
+        <img src="assets/family_2027/02_fear_god.jpg" width="864" height="1152" loading="lazy" alt="‘하나님을 경외하는 가정’ — 온 가족이 식탁에 둘러앉아 성경을 펼쳐 놓고 함께 읽는다">
+        <figcaption>하나님을 경외하는 가정</figcaption>
+      </figure>
+      <figure class="fp-tile" style="--tilt:.35deg">
+        <img src="assets/family_2027/04_with_god_2027.jpg" width="864" height="1152" loading="lazy" alt="‘2027년, 하나님과 함께하는 삶’ — 항상 기뻐하라, 쉬지 말고 기도하라, 범사에 감사하라 (살전 5:16~18)">
+        <figcaption>2027년, 하나님과 함께하는 삶<small>살전 5:16~18</small></figcaption>
+      </figure>
+      <figure class="fp-tile" style="--tilt:-.4deg">
+        <img src="assets/family_2027/03_closer_to_god.jpg" width="895" height="1120" loading="lazy" alt="‘하나님께 조금 더 가까이’ — 부모가 아이의 어깨에 손을 얹고 함께 기도한다">
+        <figcaption>하나님께 조금 더 가까이</figcaption>
+      </figure>
+      <figure class="fp-tile" style="--tilt:.8deg">
+        <img src="assets/family_2027/07_love_grow_family.jpg" width="1448" height="1086" loading="lazy" alt="‘하나님과 함께 더 사랑하고, 더 성장하는 우리 가족’ — 바다 위 배에서 네 가족이 다정하게 사진을 찍었다 (시편 37:4)">
+        <figcaption>하나님과 함께 더 사랑하고, 더 성장하는 우리 가족♡<small>시편 37:4</small></figcaption>
+      </figure>
+      <figure class="fp-tile" style="--tilt:-.45deg">
+        <img src="assets/family_2027/05_eyes_on_jesus.jpg" width="864" height="1152" loading="lazy" alt="‘주님만 바라보는 우리가정’ — 온실 앞에서 가족 셋이 나란히 서서 미소 짓는다 (고린도전서 10:31)">
+        <figcaption>주님만 바라보는 우리가정<small>고전 10:31</small></figcaption>
+      </figure>
+      <figure class="fp-tile" style="--tilt:.5deg">
+        <img src="assets/family_2027/06_grace_family.jpg" width="1254" height="1254" loading="lazy" alt="‘하나님의 은혜가 가득한 우리 가족’ — 십자가 아래 다섯 가족이 환하게 웃는 그림">
+        <figcaption>하나님의 은혜가 가득한 우리 가족♡</figcaption>
+      </figure>
+      <figure class="fp-tile" style="--tilt:-.5deg">
+        <img src="assets/family_2027/08_wait_in_love.jpg" width="864" height="1152" loading="lazy" alt="‘조금씩 알아가는 믿음, 서로 사랑으로 기다리는 집’ — 네 가족이 어깨를 맞대고 서 있다 (고린도전서 13:4)">
+        <figcaption>조금씩 알아가는 믿음, 서로 사랑으로 기다리는 집<small>고전 13:4</small></figcaption>
+      </figure>
+      <figure class="fp-tile" style="--tilt:.75deg">
+        <img src="assets/family_2027/09_together_follow.jpg" width="1152" height="864" loading="lazy" alt="‘함께, 주님 따라’ — 바닷가 정류장 앞을 가족 넷이 나란히 걷는다">
+        <figcaption>함께, 주님 따라</figcaption>
+      </figure>
+      </div>
+    </div>
+    <div class="fp-video">
+      <div class="fp-video-frame">
+        <video class="fp-video-el" controls playsinline preload="metadata" poster="assets/family_2027/family_2027_poster.jpg" width="720" height="1280" aria-label="새해 우리 가족 다짐 영상">
+          <source src="assets/family_2027/family_2027_video.mp4" type="video/mp4">
+          이 브라우저에서는 동영상을 재생할 수 없습니다.
+        </video>
+        <img class="fp-video-print" src="assets/family_2027/family_2027_poster.jpg" width="720" height="1280" alt="새해 우리 가족 다짐 — 매일 묵상의 자리와 화요 골방기도의 자리를 지키겠습니다">
+      </div>
+      <div class="fp-video-cap">
+        <div class="fp-video-ey">FAMILY PLEDGE · VIDEO</div>
+        <div class="fp-video-ti">새해 우리 가족 다짐</div>
+        <p class="fp-video-de">매일 묵상의 자리와<br>화요 골방기도의 자리를<br>지키겠습니다.</p>
+        <p class="fp-video-go">▶ 영상을 눌러 함께해 주세요</p>
+      </div>
+    </div>
+    <p class="fp-note">각 가정에서 올려 주신 다짐과 기도를 한 해 동안 마음에 새기며 함께 기도합니다.<br><span class="fp-note-tap">사진을 누르면 크게 보실 수 있습니다.</span></p>
+  </section>
+
+<section class="card" id="giving" data-page="14">
     <div class="card-head">
       <div class="card-ey">ONLINE OFFERING</div>
       <h2>온라인 헌금 안내</h2>
@@ -1434,7 +1590,7 @@
     </div>
   </section>
 
-<section class="img-card img-bleed" id="camp-poster" data-page="14">
+<section class="img-card img-bleed" id="camp-poster" data-page="15">
     <div class="img-cap">
       <div class="card-ey">YOUTH &amp; YOUNG ADULT CAMP · 2027.1.25–28</div>
       <h2>2027 보라! 청소년 &amp; 청년 캠프</h2>
@@ -1444,7 +1600,7 @@
     <img class="full camp-poster-img" src="assets/poster_bora_camp_2.jpg" width="773" height="1093" alt="2027 보라! 청소년 및 청년 캠프 프로그램 상세 안내">
   </section>
 
-<section class="card" id="meetings" data-page="15">
+<section class="card" id="meetings" data-page="16">
     <div class="card-head">
       <div class="card-ey">WORSHIP &amp; MEETINGS</div>
       <h2>예배 및 모임 안내</h2>
@@ -1466,9 +1622,9 @@
     <div class="duty-box" style="margin-top:12px">수요오전묵상나눔은 <b>당분간 방학</b>합니다. 수요저녁묵상나눔은 매주 수요일 저녁 7:30에 정상 진행합니다.</div>
   </section>
 
-<section class="card" id="finance-week" data-page="16"><div class="card-head"><div class="card-ey">WEEKLY FINANCE</div><h2>이번 주 헌금 · 지출</h2><p class="sub">12월 넷째 주 · 12.27 ~ 1.2 (2026.12.27 주일)</p></div><div style="position:relative;z-index:3"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 14px"><div style="background:#fbf9fd;border:1px solid var(--line,#dbe8f2);border-radius:12px;padding:9px 11px"><div style="font-size:.78em;color:var(--muted,#5a6f82)">지난 이월</div><b style="font-size:1.12em">87,421원</b></div><div style="background:#fbf9fd;border:1px solid var(--line,#dbe8f2);border-radius:12px;padding:9px 11px"><div style="font-size:.78em;color:var(--muted,#5a6f82)">이번 주 수입</div><b style="font-size:1.12em;color:#2e7d4f">540,000원</b></div><div style="background:#fbf9fd;border:1px solid var(--line,#dbe8f2);border-radius:12px;padding:9px 11px"><div style="font-size:.78em;color:var(--muted,#5a6f82)">이번 주 지출</div><b style="font-size:1.12em;color:#b4553c">585,500원</b></div><div style="background:#fbf9fd;border:1px solid var(--line,#dbe8f2);border-radius:12px;padding:9px 11px;background:var(--gold-soft,#f7eed9)"><div style="font-size:.78em;color:var(--muted,#5a6f82)">잔액</div><b style="font-size:1.12em">41,921원</b></div></div><div style="font-weight:800;color:var(--deep,#3b2160);margin:0 0 4px;font-size:.95em">수입</div><table style="width:100%;border-collapse:collapse;font-size:.92em;margin:0 0 12px"><tr><td style="padding:6px 0;border-bottom:1px dashed var(--line,#dbe8f2)">십일조</td><td style="padding:6px 0;border-bottom:1px dashed var(--line,#dbe8f2);text-align:right;white-space:nowrap;vertical-align:top;font-weight:700;color:#2e7d4f">400,000원</td></tr><tr><td style="padding:6px 0;border-bottom:1px dashed var(--line,#dbe8f2)">주일헌금</td><td style="padding:6px 0;border-bottom:1px dashed var(--line,#dbe8f2);text-align:right;white-space:nowrap;vertical-align:top;font-weight:700;color:#2e7d4f">140,000원</td></tr></table><div style="font-weight:800;color:var(--deep,#3b2160);margin:0 0 4px;font-size:.95em">지출</div><table style="width:100%;border-collapse:collapse;font-size:.92em;margin:0 0 12px"><tr><td style="padding:6px 0;border-bottom:1px dashed var(--line,#dbe8f2)">교육비</td><td style="padding:6px 0;border-bottom:1px dashed var(--line,#dbe8f2);text-align:right;white-space:nowrap;vertical-align:top;font-weight:700;color:#b4553c">37,000원</td></tr><tr><td style="padding:6px 0;border-bottom:1px dashed var(--line,#dbe8f2)">목회비</td><td style="padding:6px 0;border-bottom:1px dashed var(--line,#dbe8f2);text-align:right;white-space:nowrap;vertical-align:top;font-weight:700;color:#b4553c">200,000원</td></tr><tr><td style="padding:6px 0;border-bottom:1px dashed var(--line,#dbe8f2)">부식비</td><td style="padding:6px 0;border-bottom:1px dashed var(--line,#dbe8f2);text-align:right;white-space:nowrap;vertical-align:top;font-weight:700;color:#b4553c">96,000원</td></tr><tr><td style="padding:6px 0;border-bottom:1px dashed var(--line,#dbe8f2)">관리비</td><td style="padding:6px 0;border-bottom:1px dashed var(--line,#dbe8f2);text-align:right;white-space:nowrap;vertical-align:top;font-weight:700;color:#b4553c">84,760원</td></tr><tr><td style="padding:6px 0;border-bottom:1px dashed var(--line,#dbe8f2)">차량비</td><td style="padding:6px 0;border-bottom:1px dashed var(--line,#dbe8f2);text-align:right;white-space:nowrap;vertical-align:top;font-weight:700;color:#b4553c">167,740원</td></tr></table><div style="font-size:.84em;color:var(--muted,#5a6f82);border-top:1px solid var(--line,#dbe8f2);padding-top:9px;line-height:1.7"><b style="color:var(--ink,#1c2a38)">2027회기 누계</b> · 수입 4,986,000원 (예산의 8%) · 지출 5,484,309원 (예산의 9%)<br>자세한 내용은 아래 버튼으로 확인하실 수 있습니다.</div><div class="fin-btns"><a class="fin-btn" href="https://kysarang.org/xe/finance/index.php?p=login" target="_blank" rel="noopener">상세내역 보기 (로그인)<span class="fin-ar">→</span></a><a class="fin-btn fin-claim" href="https://kysarang.org/xe/fin-claim.php" target="_blank" rel="noopener">재정청구<span class="fin-ar">→</span></a></div><p class="fin-note">성도 로그인 후 열람·청구 · 교회 홈페이지 「교회 재정」</p></div></section>
+<section class="card" id="finance-week" data-page="17"><div class="card-head"><div class="card-ey">WEEKLY FINANCE</div><h2>이번 주 헌금 · 지출</h2><p class="sub">12월 넷째 주 · 12.27 ~ 1.2 (2026.12.27 주일)</p></div><div style="position:relative;z-index:3"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 14px"><div style="background:#fbf9fd;border:1px solid var(--line,#dbe8f2);border-radius:12px;padding:9px 11px"><div style="font-size:.78em;color:var(--muted,#5a6f82)">지난 이월</div><b style="font-size:1.12em">87,421원</b></div><div style="background:#fbf9fd;border:1px solid var(--line,#dbe8f2);border-radius:12px;padding:9px 11px"><div style="font-size:.78em;color:var(--muted,#5a6f82)">이번 주 수입</div><b style="font-size:1.12em;color:#2e7d4f">540,000원</b></div><div style="background:#fbf9fd;border:1px solid var(--line,#dbe8f2);border-radius:12px;padding:9px 11px"><div style="font-size:.78em;color:var(--muted,#5a6f82)">이번 주 지출</div><b style="font-size:1.12em;color:#b4553c">585,500원</b></div><div style="background:#fbf9fd;border:1px solid var(--line,#dbe8f2);border-radius:12px;padding:9px 11px;background:var(--gold-soft,#f7eed9)"><div style="font-size:.78em;color:var(--muted,#5a6f82)">잔액</div><b style="font-size:1.12em">41,921원</b></div></div><div style="font-weight:800;color:var(--deep,#3b2160);margin:0 0 4px;font-size:.95em">수입</div><table style="width:100%;border-collapse:collapse;font-size:.92em;margin:0 0 12px"><tr><td style="padding:6px 0;border-bottom:1px dashed var(--line,#dbe8f2)">십일조</td><td style="padding:6px 0;border-bottom:1px dashed var(--line,#dbe8f2);text-align:right;white-space:nowrap;vertical-align:top;font-weight:700;color:#2e7d4f">400,000원</td></tr><tr><td style="padding:6px 0;border-bottom:1px dashed var(--line,#dbe8f2)">주일헌금</td><td style="padding:6px 0;border-bottom:1px dashed var(--line,#dbe8f2);text-align:right;white-space:nowrap;vertical-align:top;font-weight:700;color:#2e7d4f">140,000원</td></tr></table><div style="font-weight:800;color:var(--deep,#3b2160);margin:0 0 4px;font-size:.95em">지출</div><table style="width:100%;border-collapse:collapse;font-size:.92em;margin:0 0 12px"><tr><td style="padding:6px 0;border-bottom:1px dashed var(--line,#dbe8f2)">교육비</td><td style="padding:6px 0;border-bottom:1px dashed var(--line,#dbe8f2);text-align:right;white-space:nowrap;vertical-align:top;font-weight:700;color:#b4553c">37,000원</td></tr><tr><td style="padding:6px 0;border-bottom:1px dashed var(--line,#dbe8f2)">목회비</td><td style="padding:6px 0;border-bottom:1px dashed var(--line,#dbe8f2);text-align:right;white-space:nowrap;vertical-align:top;font-weight:700;color:#b4553c">200,000원</td></tr><tr><td style="padding:6px 0;border-bottom:1px dashed var(--line,#dbe8f2)">부식비</td><td style="padding:6px 0;border-bottom:1px dashed var(--line,#dbe8f2);text-align:right;white-space:nowrap;vertical-align:top;font-weight:700;color:#b4553c">96,000원</td></tr><tr><td style="padding:6px 0;border-bottom:1px dashed var(--line,#dbe8f2)">관리비</td><td style="padding:6px 0;border-bottom:1px dashed var(--line,#dbe8f2);text-align:right;white-space:nowrap;vertical-align:top;font-weight:700;color:#b4553c">84,760원</td></tr><tr><td style="padding:6px 0;border-bottom:1px dashed var(--line,#dbe8f2)">차량비</td><td style="padding:6px 0;border-bottom:1px dashed var(--line,#dbe8f2);text-align:right;white-space:nowrap;vertical-align:top;font-weight:700;color:#b4553c">167,740원</td></tr></table><div style="font-size:.84em;color:var(--muted,#5a6f82);border-top:1px solid var(--line,#dbe8f2);padding-top:9px;line-height:1.7"><b style="color:var(--ink,#1c2a38)">2027회기 누계</b> · 수입 4,986,000원 (예산의 8%) · 지출 5,484,309원 (예산의 9%)<br>자세한 내용은 아래 버튼으로 확인하실 수 있습니다.</div><div class="fin-btns"><a class="fin-btn" href="https://kysarang.org/xe/finance/index.php?p=login" target="_blank" rel="noopener">상세내역 보기 (로그인)<span class="fin-ar">→</span></a><a class="fin-btn fin-claim" href="https://kysarang.org/xe/fin-claim.php" target="_blank" rel="noopener">재정청구<span class="fin-ar">→</span></a></div><p class="fin-note">성도 로그인 후 열람·청구 · 교회 홈페이지 「교회 재정」</p></div></section>
 
-<section class="img-card" id="channels" data-page="17">
+<section class="img-card" id="channels" data-page="18">
     <div class="img-cap">
       <div class="card-ey">ONLINE CHANNELS</div>
       <h2>광양사랑의교회 온라인 채널</h2>
@@ -1546,6 +1702,13 @@
 </footer>
 
 <div class="toast" id="toast">계좌번호가 복사되었습니다</div>
+
+<div class="fp-lb" id="fpLb" aria-hidden="true" role="dialog" aria-modal="true" aria-label="사진 크게 보기">
+  <button type="button" class="fp-lb-close" id="fpLbClose" aria-label="닫기">✕</button>
+  <img class="fp-lb-img" id="fpLbImg" src="" alt="">
+  <div class="fp-lb-cap" id="fpLbCap"></div>
+</div>
+
 
 <script>
 (function(){
@@ -1631,6 +1794,7 @@
     "hymn635": "주기도문송 · 새찬송가 635장",
     "bible": "이번 주 매일성경 본문표",
     "news": "교회 소식",
+    "family-pledges": "2027년 가정 다짐과 기도",
     "giving": "온라인 헌금",
     "camp-poster": "보라 캠프",
     "meetings": "예배·모임 안내",
@@ -1720,6 +1884,44 @@
   window.addEventListener("scroll", updatePager, { passive: true });
   window.addEventListener("resize", updatePager, { passive: true });
   updatePager();
+
+  /* ── 2027 가정 다짐 콜라주: 사진 누르면 크게 보기 ── */
+  (function(){
+    var lb = document.getElementById("fpLb");
+    if (!lb) return;
+    var lbImg = document.getElementById("fpLbImg");
+    var lbCap = document.getElementById("fpLbCap");
+    var lbClose = document.getElementById("fpLbClose");
+    function openLb(src, capText, alt){
+      lbImg.src = src;
+      lbImg.alt = alt || "";
+      lbCap.textContent = capText || "";
+      lb.classList.add("show");
+      lb.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    }
+    function closeLb(){
+      lb.classList.remove("show");
+      lb.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+      lbImg.removeAttribute("src");
+      lbImg.alt = "";
+    }
+    var tiles = document.querySelectorAll("#family-pledges .fp-tile img");
+    Array.prototype.forEach.call(tiles, function(el){
+      el.addEventListener("click", function(){
+        var fig = el.closest ? el.closest(".fp-tile") : null;
+        var fc = fig ? fig.querySelector("figcaption") : null;
+        var capText = fc ? (fc.innerText || fc.textContent).replace(/\s+/g, " ").trim() : "";
+        openLb(el.currentSrc || el.src, capText, el.alt);
+      });
+    });
+    if (lbClose) lbClose.addEventListener("click", closeLb);
+    lb.addEventListener("click", function(e){ if (e.target === lb) closeLb(); });
+    document.addEventListener("keydown", function(e){
+      if ((e.key === "Escape" || e.key === "Esc") && lb.classList.contains("show")) closeLb();
+    });
+  })();
 })();
 </script>
 </body>
