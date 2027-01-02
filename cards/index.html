@@ -146,30 +146,31 @@
 
 <script>
 /* 이번 주 주보 */
-var CURRENT = { dir: "../assets/2026-12-20", count: 24, hots: [
+var CURRENT = { dir: "../assets/2027-01-03", count: 22, hots: [
     /* 18번 카드(예배 담당·헌금) — 맨 아래 헌금 계좌 박스(QR 포함)를 탭하면 계좌 복사 페이지로 */
     { page: 18, spots: [
-      { t: "헌금 계좌 안내", u: "https://rjonglyeol.github.io/jubo/giving/", x: 5.333, y: 82.925, w: 89.333, h: 11.5 }
+      { t: "헌금 계좌 안내", u: "https://rjonglyeol.github.io/jubo/giving/", x: 5.333, y: 73.487, w: 89.333, h: 14.3 }
     ]},
-    /* 24번 카드(온라인 채널) — 배너마다 탭하면 해당 채널로 */
-    { page: 24, spots: [
-      { t: "교회 홈페이지", u: "http://kysarang.org", x: 5.333, y: 12.798, w: 89.333, h: 15.067 },
-      { t: "유튜브", u: "https://www.youtube.com/@gysarangch", x: 5.333, y: 29.51, w: 43.333, h: 10.982 },
-      { t: "네이버 밴드", u: "https://band.us/band/449229", x: 51.333, y: 29.51, w: 43.333, h: 10.982 },
-      { t: "페이스북 페이지", u: "https://www.facebook.com/gysarangch", x: 5.333, y: 42.135, w: 43.333, h: 10.982 },
-      { t: "페이스북 그룹", u: "https://www.facebook.com/groups/175117155948579", x: 51.333, y: 42.135, w: 43.333, h: 10.982 },
-      { t: "인스타그램", u: "https://www.instagram.com/gysarangch3927/", x: 5.333, y: 54.76, w: 43.333, h: 11.0 },
-      { t: "브런치", u: "https://brunch.co.kr/@smileman", x: 51.333, y: 54.76, w: 43.333, h: 11.0 },
-      { t: "네이버 블로그", u: "https://blog.naver.com/pilgrimofpeace", x: 5.333, y: 67.404, w: 43.333, h: 10.982 },
-      { t: "티스토리", u: "https://book-love-pl.tistory.com", x: 51.333, y: 67.404, w: 43.333, h: 10.982 },
-      { t: "카카오 스토리채널", u: "https://story.kakao.com/ch/daily-bible365", x: 5.333, y: 80.03, w: 43.333, h: 10.982 },
-      { t: "팟빵", u: "https://www.podbbang.com/channels/1775681", x: 51.333, y: 80.03, w: 43.333, h: 10.982 }
+    /* 22번 카드(온라인 채널) — 배너마다 탭하면 해당 채널로 */
+    { page: 22, spots: [
+      { t: "교회 홈페이지", u: "http://kysarang.org", x: 5.333, y: 12.8, w: 89.333, h: 15.069 },
+      { t: "유튜브", u: "https://www.youtube.com/@gysarangch", x: 5.333, y: 29.512, w: 43.333, h: 10.981 },
+      { t: "네이버 밴드", u: "https://band.us/band/449229", x: 51.333, y: 29.512, w: 43.333, h: 10.981 },
+      { t: "페이스북 페이지", u: "https://www.facebook.com/gysarangch", x: 5.333, y: 42.138, w: 43.333, h: 10.981 },
+      { t: "페이스북 그룹", u: "https://www.facebook.com/groups/175117155948579", x: 51.333, y: 42.138, w: 43.333, h: 10.981 },
+      { t: "인스타그램", u: "https://www.instagram.com/gysarangch3927/", x: 5.333, y: 54.763, w: 43.333, h: 11.0 },
+      { t: "브런치", u: "https://brunch.co.kr/@smileman", x: 51.333, y: 54.763, w: 43.333, h: 11.0 },
+      { t: "네이버 블로그", u: "https://blog.naver.com/pilgrimofpeace", x: 5.333, y: 67.406, w: 43.333, h: 10.981 },
+      { t: "티스토리", u: "https://book-love-pl.tistory.com", x: 51.333, y: 67.406, w: 43.333, h: 10.981 },
+      { t: "카카오 스토리채널", u: "https://story.kakao.com/ch/daily-bible365", x: 5.333, y: 80.031, w: 43.333, h: 10.981 },
+      { t: "팟빵", u: "https://www.podbbang.com/channels/1775681", x: 51.333, y: 80.031, w: 43.333, h: 10.981 }
     ]}
   ]
 };
 
 /* 지난 주보 — 새 주차가 쌓이면 맨 위에 한 줄만 추가하면 됩니다 (최신순) */
 var weekList = [
+  { id: "2026-12-20", label: "2026-12-20 주일낮예배", dir: "../assets/2026-12-20", count: 24 },
   { id: "2026-12-13", label: "2026-12-13 주일", dir: "../assets/2026-12-13", count: 25 },
   { id: "2026-12-06", label: "2026-12-06 주일", dir: "../assets/2026-12-06", count: 16 },
   { id: "2026-12-06-first", label: "2026-12-06 첫 시안", dir: "../assets/archives/2026-12-06-first", count: 8 }
